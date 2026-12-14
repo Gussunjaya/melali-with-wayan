@@ -71,6 +71,7 @@ export function Hero() {
 
             <Link
               href="/custom-tour"
+              prefetch={false}
               className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3 text-base font-semibold text-white backdrop-blur-xs hover:bg-white/20 transition-colors"
             >
               <Compass className="h-5 w-5 text-kamboja" />

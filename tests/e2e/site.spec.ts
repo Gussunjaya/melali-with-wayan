@@ -1,0 +1,215 @@
+import fs from "node:fs";
+import path from "node:path";
+import { expect, test } from "@playwright/test";
+
+const ROUTES = [
+  { slug: "home", path: "/" },
+  { slug: "about", path: "/about/" },
+  { slug: "tours", path: "/tours/" },
+  { slug: "custom-tour", path: "/custom-tour/" },
+  { slug: "airport-transfer", path: "/airport-transfer/" },
+  { slug: "contact", path: "/contact/" },
+] as const;
+
+const VIEWPORTS = [
+  { name: "mobile", width: 390, height: 844 },
+  { name: "desktop", width: 1440, height: 900 },
+] as const;
+
+test.describe("Visual & layout checks across all 6 routes", () => {
+  for (const vp of VIEWPORTS) {
+    for (const route of ROUTES) {
+      test(`${route.slug} renders cleanly at ${vp.name} (${vp.width}x${vp.height})`, async ({
+        page,
+      }) => {
+        const consoleErrors: string[] = [];
+        const pageErrors: string[] = [];
+        const failedRequests: string[] = [];
+
+        page.on("console", (msg) => {
+          if (msg.type() === "error") consoleErrors.push(msg.text());
+        });
+        page.on("pageerror", (err) => pageErrors.push(err.message));
+        page.on("response", (res) => {
+          if (res.status() >= 400 && !res.url().includes("google.com/maps")) {
+            failedRequests.push(`${res.status()} ${res.url()}`);
+          }
+        });
+
+        await page.setViewportSize({ width: vp.width, height: vp.height });
+        await page.goto(route.path, { waitUntil: "load" });
+
+        // Scroll through page so lazy-loaded images and reveal sections trigger cleanly
+        await page.evaluate(async () => {
+          const step = Math.max(300, window.innerHeight * 0.8);
+          for (let y = 0; y <= document.body.scrollHeight; y += step) {
+            window.scrollTo({ top: y, behavior: "instant" });
+            await new Promise((r) => setTimeout(r, 120));
+          }
+          window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+          await new Promise((r) => setTimeout(r, 200));
+          window.scrollTo({ top: 0, behavior: "instant" });
+        });
+
+        // Wait for all visible images to finish loading
+        await page.waitForFunction(() => {
+          const imgs = Array.from(document.querySelectorAll("img"));
+          return imgs.every((img) => {
+            const rect = img.getBoundingClientRect();
+            return rect.width === 0 || img.complete;
+          });
+        });
+        await page.waitForTimeout(300);
+
+        const overflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth
+        );
+        expect(overflow).toBe(false);
+
+        const brokenImages = await page.evaluate(() => {
+          const imgs = Array.from(document.querySelectorAll("img"));
+          return imgs
+            .filter((img) => {
+              const rect = img.getBoundingClientRect();
+              return rect.width > 0 && (!img.complete || img.naturalWidth === 0);
+            })
+            .map((img) => img.getAttribute("src"));
+        });
+        expect(brokenImages).toEqual([]);
+
+        const qaDir = path.join(process.cwd(), "test-results", "qa");
+        fs.mkdirSync(qaDir, { recursive: true });
+        await page.screenshot({
+          path: path.join(qaDir, `${route.slug}-${vp.name}.png`),
+          fullPage: true,
+        });
+
+        expect(failedRequests).toEqual([]);
+        expect(consoleErrors).toEqual([]);
+        expect(pageErrors).toEqual([]);
+      });
+    }
+  }
+});
+
+test.describe("Interactive user journeys", () => {
+  test("tours filter and two-step inquiry modal privacy & copy flow", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/tours/", { waitUntil: "load" });
+
+    await page.getByRole("button", { name: "East Bali" }).click();
+    await expect(
+      page.getByRole("heading", { name: /East Bali Gates/i })
+    ).toBeVisible();
+
+    await page
+      .getByRole("button", { name: "Ask Wayan for a Quote" })
+      .first()
+      .click();
+
+    await page.locator("#tour-date").fill("2099-07-15");
+    await page.locator("#tour-pickup").fill("Alila Ubud");
+    await page.getByRole("button", { name: "Next: Your Details" }).click();
+
+    await page.locator("#guest-name").fill("Sarah Miller");
+    await page.getByRole("button", { name: "Send on WhatsApp" }).click();
+    await expect(
+      page.getByText("Please add your WhatsApp number or email")
+    ).toBeVisible();
+
+    await page.locator("#guest-email").fill("sarah.secret@example.com");
+    await page.locator("#guest-phone").fill("+61 412 345 678");
+
+    const preview = page.locator("pre");
+    await expect(preview).toContainText("Hi Wayan! 👋 My name is Sarah Miller.");
+    await expect(preview).not.toContainText("sarah.secret@example.com");
+    await expect(preview).not.toContainText("+61 412 345 678");
+
+    await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.getByRole("button", { name: "Copy Message" }).click();
+    await expect(
+      page.getByText("Message copied — paste it into WhatsApp to Wayan")
+    ).toBeVisible();
+  });
+
+  test("custom tour route zone indicator flags distant regions", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/custom-tour/", { waitUntil: "load" });
+
+    await page
+      .getByRole("button", { name: /Pura Lempuyang \(Gates of Heaven\)/i })
+      .click();
+    await page
+      .getByRole("button", { name: /Pura Luhur Uluwatu/i })
+      .click();
+
+    const indicator = page.locator("[data-route-level='spread']");
+    await expect(indicator).toBeVisible();
+    await expect(indicator).toContainText("Covers multiple regions");
+
+    const preview = page.locator("pre");
+    await expect(preview).toContainText("Pura Lempuyang (Gates of Heaven)");
+    await expect(preview).toContainText("Pura Luhur Uluwatu");
+  });
+
+  test("airport capacity advisor appears and sticky mobile WA hides at submit zone", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/airport-transfer/", { waitUntil: "load" });
+    await page.waitForTimeout(300);
+
+    await expect(page.locator("[data-sticky-wa]")).toBeVisible();
+
+    const incPax = page.getByRole("button", { name: "Increase Passengers" });
+    await incPax.click();
+    await incPax.click();
+
+    const incLuggage = page.getByRole("button", {
+      name: "Increase Suitcases / Large Bags",
+    });
+    await incLuggage.click();
+    await incLuggage.click();
+
+    await expect(
+      page.locator("[data-capacity-advisory='caution']")
+    ).toBeVisible();
+
+    await page.locator("[data-submit-zone]").first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(350);
+    await expect(page.locator("[data-sticky-wa]")).toBeHidden();
+  });
+
+  test("contact page renders FAQ accordion, map, hides empty socials, and validates form", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/contact/", { waitUntil: "load" });
+
+    await expect(page.locator("iframe[title='Map of Ubud, Bali']")).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "TripAdvisor" })
+    ).toHaveCount(0);
+
+    await page
+      .getByRole("button", {
+        name: /How and when do I pay for my tour or airport transfer/i,
+      })
+      .click();
+    await expect(
+      page.getByText(/Indonesian Rupiah \/ IDR or major foreign currency/i)
+    ).toBeVisible();
+
+    await page
+      .locator("#contact-message")
+      .fill("We arrive in Ubud on Friday and would love a custom tour quote.");
+    await page.getByRole("button", { name: "Next: Your Details" }).click();
+    await expect(page.locator("#guest-name")).toBeVisible();
+  });
+});

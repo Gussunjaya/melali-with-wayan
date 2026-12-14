@@ -42,7 +42,7 @@ export default function AboutPage() {
                   alt={guideFleet.portrait.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover"
+                  className="object-cover object-top"
                 />
               </div>
             </div>
@@ -72,12 +72,14 @@ export default function AboutPage() {
               <div className="flex flex-wrap gap-3 pt-2">
                 <Link
                   href="/tours"
+                  prefetch={false}
                   className="inline-flex min-h-[44px] items-center rounded-full bg-segara px-5 py-2.5 text-sm font-semibold text-white hover:bg-segara-dark transition-colors"
                 >
                   Explore Tour Packages
                 </Link>
                 <Link
                   href="/custom-tour"
+                  prefetch={false}
                   className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-paper-deep transition-colors"
                 >
                   Build a Custom Itinerary
