@@ -27,6 +27,7 @@ export function QuickEntry() {
               <div>
                 <Link
                   href="/custom-tour"
+                  prefetch={false}
                   className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-senja px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-[#994414] transition-colors"
                 >
                   Open Custom Tour Builder
@@ -51,6 +52,7 @@ export function QuickEntry() {
               <div>
                 <Link
                   href="/airport-transfer"
+                  prefetch={false}
                   className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-segara px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-segara-dark transition-colors"
                 >
                   Plan Airport Transfer

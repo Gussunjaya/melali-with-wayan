@@ -94,6 +94,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
                     <li key={item.href}>
                       <Link
                         href={item.href}
+                        prefetch={false}
                         onClick={onClose}
                         className={`flex min-h-[46px] items-center rounded-xl px-3.5 text-base font-medium transition-colors ${
                           active

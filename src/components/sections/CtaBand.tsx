@@ -48,6 +48,7 @@ export function CtaBand({
           </a>
           <Link
             href="/custom-tour"
+            prefetch={false}
             className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center rounded-full border border-white/30 px-6 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
           >
             Design a Custom Tour

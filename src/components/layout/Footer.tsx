@@ -72,27 +72,27 @@ export function Footer() {
             </h2>
             <ul className="space-y-2 text-sm text-paper/80">
               <li>
-                <Link href="/tours" className="hover:text-white underline-offset-4 hover:underline">
+                <Link href="/tours" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
                   Tour Packages
                 </Link>
               </li>
               <li>
-                <Link href="/custom-tour" className="hover:text-white underline-offset-4 hover:underline">
+                <Link href="/custom-tour" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
                   Custom Tour Builder
                 </Link>
               </li>
               <li>
-                <Link href="/airport-transfer" className="hover:text-white underline-offset-4 hover:underline">
+                <Link href="/airport-transfer" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
                   Airport Transfer (DPS)
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-white underline-offset-4 hover:underline">
+                <Link href="/about" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
                   About Wayan &amp; Suzuki APV
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="hover:text-white underline-offset-4 hover:underline">
+                <Link href="/contact" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
                   Contact &amp; FAQ
                 </Link>
               </li>
