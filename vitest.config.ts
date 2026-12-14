@@ -5,6 +5,8 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    pool: "threads",
+    maxWorkers: 2,
     include: ["src/__tests__/**/*.test.ts", "src/__tests__/**/*.test.tsx"],
   },
   resolve: {

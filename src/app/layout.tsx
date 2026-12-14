@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { AppProviders } from "@/components/layout/AppProviders";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { StickyWhatsAppCTA } from "@/components/layout/StickyWhatsAppCTA";
 import "./globals.css";
 
 const fraunces = localFont({
   src: [
-    { path: "./fonts/fraunces-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
-    { path: "./fonts/fraunces-latin-wght-italic.woff2", weight: "100 900", style: "italic" },
+    {
+      path: "./fonts/fraunces-latin-wght-normal.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+    {
+      path: "./fonts/fraunces-latin-wght-italic.woff2",
+      weight: "100 900",
+      style: "italic",
+    },
   ],
   variable: "--font-display",
   display: "swap",
@@ -13,17 +25,25 @@ const fraunces = localFont({
 
 const plusJakartaSans = localFont({
   src: [
-    { path: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2", weight: "200 800", style: "normal" },
-    { path: "./fonts/plus-jakarta-sans-latin-wght-italic.woff2", weight: "200 800", style: "italic" },
+    {
+      path: "./fonts/plus-jakarta-sans-latin-wght-normal.woff2",
+      weight: "200 800",
+      style: "normal",
+    },
+    {
+      path: "./fonts/plus-jakarta-sans-latin-wght-italic.woff2",
+      weight: "200 800",
+      style: "italic",
+    },
   ],
   variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Melali With Wayan | Ubud Private Driver & Bali Tour Guide",
+  title: "Ubud Private Driver & Bali Tour Guide | Melali With Wayan",
   description:
-    "Explore Bali with Wayan — your Ubud-based private driver and local tour guide in a clean, air-conditioned Suzuki APV.",
+    "Explore Bali directly with Wayan, your local Ubud private driver and tour guide in a clean air-conditioned Suzuki APV. Quote-based via WhatsApp.",
 };
 
 export default function RootLayout({
@@ -36,8 +56,13 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8F4EC] text-[#152538] font-sans">
-        {children}
+      <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
+        <AppProviders>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <StickyWhatsAppCTA />
+        </AppProviders>
       </body>
     </html>
   );
