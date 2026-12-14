@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #F8F4EC;
+  --color-paper-deep: #EFE8DA;
+  --color-surface: #FFFDF9;
+  --color-border: #DDD3C1;
+  --color-ink: #152538;
+  --color-ink-muted: #445364;
+  --color-segara: #185E5B;
+  --color-segara-dark: #114745;
+  --color-senja: #B4531A;
+  --color-senja-bright: #D97E2B;
+  --color-kamboja: #E5B94E;
+  --color-whatsapp: #15803D;
+  --color-whatsapp-dark: #166534;
+  --color-danger: #B91C1C;
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
