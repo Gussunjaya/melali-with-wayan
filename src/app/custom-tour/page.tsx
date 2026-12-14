@@ -1,9 +1,23 @@
 import { CustomTourBuilder } from "@/components/interactive/CustomTourBuilder";
 import { PageHero } from "@/components/sections/PageHero";
+import { ViewContentTracker } from "@/components/tracking/ViewContentTracker";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Custom Bali Day Tour Builder | Melali With Wayan",
+  description:
+    "Plan your own single-day or multi-day Bali tour across Ubud, South, East, North, and West Bali with live route zone advice and instant WhatsApp quote requests.",
+  path: "/custom-tour",
+  image: "/images/tours/east-lempuyang.jpg",
+});
 
 export default function CustomTourPage() {
   return (
     <>
+      <ViewContentTracker
+        contentName="Custom Bali Tour Builder"
+        category="custom_tour"
+      />
       <PageHero
         badge="Single-Day & Multi-Day"
         title="Custom Bali tour builder"

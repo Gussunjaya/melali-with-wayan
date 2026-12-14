@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Suspense } from "react";
 import { AppProviders } from "@/components/layout/AppProviders";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { StickyWhatsAppCTA } from "@/components/layout/StickyWhatsAppCTA";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { MetaPixelScript } from "@/components/tracking/MetaPixelScript";
+import { PixelRouteTracker } from "@/components/tracking/PixelRouteTracker";
+import { siteConfig } from "@/data/site-config";
+import { buildLocalBusinessSchema, getSiteUrl } from "@/lib/seo-schema";
 import "./globals.css";
 
 const fraunces = localFont({
@@ -41,9 +47,14 @@ const plusJakartaSans = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Ubud Private Driver & Bali Tour Guide | Melali With Wayan",
+  metadataBase: new URL(getSiteUrl()),
+  title: {
+    default: "Ubud Private Driver & Bali Tour Guide | Melali With Wayan",
+    template: "%s",
+  },
   description:
-    "Explore Bali directly with Wayan, your local Ubud private driver and tour guide in a clean air-conditioned Suzuki APV. Quote-based via WhatsApp.",
+    "Book directly with Wayan, your local Ubud private driver and Bali tour guide in a clean air-conditioned Suzuki APV. Honest quotes on WhatsApp.",
+  applicationName: siteConfig.brandName,
 };
 
 export default function RootLayout({
@@ -57,7 +68,12 @@ export default function RootLayout({
       className={`${fraunces.variable} ${plusJakartaSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink font-sans">
+        <JsonLd data={buildLocalBusinessSchema()} />
+        <MetaPixelScript />
         <AppProviders>
+          <Suspense fallback={null}>
+            <PixelRouteTracker />
+          </Suspense>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />

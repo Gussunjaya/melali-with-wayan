@@ -8,6 +8,15 @@ import { PageHero } from "@/components/sections/PageHero";
 import { TestimonialGrid } from "@/components/sections/TestimonialGrid";
 import { Card } from "@/components/ui/Card";
 import { guideFleet } from "@/data/guide-fleet";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Meet Wayan — Local Ubud Driver & Suzuki APV | Melali With Wayan",
+  description:
+    "Get to know Wayan, your English-speaking private driver based in Ubud, Bali, plus Suzuki APV comfort capacity for day tours and DPS airport transfers.",
+  path: "/about",
+  image: "/images/about/apv-placeholder.jpg",
+});
 
 export default function AboutPage() {
   return (

@@ -1,7 +1,17 @@
 import { Check, Clock, Luggage, ShieldCheck } from "lucide-react";
 import { AirportTransferForm } from "@/components/interactive/AirportTransferForm";
 import { PageHero } from "@/components/sections/PageHero";
+import { ViewContentTracker } from "@/components/tracking/ViewContentTracker";
 import { Card } from "@/components/ui/Card";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata = buildMetadata({
+  title: "Bali Airport Transfer (DPS) — Private Pickup & Drop-off | Melali With Wayan",
+  description:
+    "Reliable private Bali airport pickup and drop-off at Ngurah Rai (DPS) to Ubud, Seminyak, Canggu, and Uluwatu in a clean AC Suzuki APV. Request a WhatsApp quote.",
+  path: "/airport-transfer",
+  image: "/images/about/apv-placeholder.jpg",
+});
 
 const MEET_STEPS = [
   {
@@ -27,6 +37,10 @@ const MEET_STEPS = [
 export default function AirportTransferPage() {
   return (
     <>
+      <ViewContentTracker
+        contentName="Bali Airport Transfer (DPS)"
+        category="airport_transfer"
+      />
       <PageHero
         badge="Ngurah Rai Airport (DPS)"
         title="Private Bali airport pickup & drop-off"
