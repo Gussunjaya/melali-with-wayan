@@ -1,0 +1,157 @@
+"use client";
+
+import { MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { guideFleet } from "@/data/guide-fleet";
+import { siteConfig } from "@/data/site-config";
+import { trackConversion } from "@/lib/meta-pixel";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
+
+const SOCIAL_LINKS = [
+  { key: "instagram", label: "Instagram" },
+  { key: "facebook", label: "Facebook" },
+  { key: "googleMaps", label: "Google Maps" },
+  { key: "tripadvisor", label: "TripAdvisor" },
+] as const;
+
+export function Footer() {
+  const activeSocials = SOCIAL_LINKS.map((item) => ({
+    ...item,
+    url: siteConfig.socials[item.key]?.trim() ?? "",
+  })).filter((item) => item.url.length > 0);
+
+  const directWaUrl = buildWhatsAppUrl(
+    siteConfig.whatsappNumber,
+    "Hi Wayan! 👋 I would like to ask about booking a private driver in Bali."
+  );
+
+  return (
+    <footer className="bg-ink text-paper border-t border-white/10">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-16">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-5 space-y-4">
+            <div className="flex items-center gap-3">
+              <Image
+                src="/images/brand/logo.jpeg"
+                alt="Melali With Wayan badge"
+                width={52}
+                height={52}
+                className="h-13 w-13 rounded-full object-cover border border-white/20"
+              />
+              <div>
+                <p className="font-display text-xl font-semibold text-paper">
+                  {siteConfig.brandName}
+                </p>
+                <p className="text-sm text-paper/75">{siteConfig.tagline}</p>
+              </div>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-paper/80">
+              Personal, direct-booking private Bali driver and local guide based
+              in Ubud—traveling in a clean, air-conditioned{" "}
+              {guideFleet.vehicle.model} with zero agency middlemen.
+            </p>
+            <div className="flex items-start gap-2.5 text-sm text-paper/80">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-senja-bright" />
+              <span>
+                {siteConfig.baseLocation} — {siteConfig.operatingHours}
+              </span>
+            </div>
+            <div className="flex items-start gap-2.5 text-sm text-paper/80">
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-kamboja" />
+              <span>
+                Quote-based via WhatsApp. Flexible payment in cash (IDR or
+                foreign currency) or bank transfer as agreed with Wayan.
+              </span>
+            </div>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <h2 className="font-display text-base font-semibold text-paper">
+              Plan Your Ride
+            </h2>
+            <ul className="space-y-2 text-sm text-paper/80">
+              <li>
+                <Link href="/tours" className="hover:text-white underline-offset-4 hover:underline">
+                  Tour Packages
+                </Link>
+              </li>
+              <li>
+                <Link href="/custom-tour" className="hover:text-white underline-offset-4 hover:underline">
+                  Custom Tour Builder
+                </Link>
+              </li>
+              <li>
+                <Link href="/airport-transfer" className="hover:text-white underline-offset-4 hover:underline">
+                  Airport Transfer (DPS)
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white underline-offset-4 hover:underline">
+                  About Wayan &amp; Suzuki APV
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white underline-offset-4 hover:underline">
+                  Contact &amp; FAQ
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-4 space-y-4">
+            <h2 className="font-display text-base font-semibold text-paper">
+              Talk Directly With Wayan
+            </h2>
+            <p className="text-sm text-paper/80">{siteConfig.responsePromise}</p>
+            <a
+              href={directWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() =>
+                trackConversion({
+                  contentName: "Footer WhatsApp CTA",
+                  category: "general_contact",
+                  method: "whatsapp",
+                })
+              }
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Message Wayan on WhatsApp
+            </a>
+
+            {activeSocials.length > 0 ? (
+              <div className="pt-2">
+                <p className="mb-2 text-xs font-medium text-paper/65">
+                  Profiles &amp; Reviews
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {activeSocials.map((social) => (
+                    <a
+                      key={social.key}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-paper/90 hover:bg-white/10"
+                    >
+                      {social.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-paper/65 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} {siteConfig.brandName}. Ubud,
+            Bali.
+          </p>
+          <p>Direct local service — no online checkout, no hidden agency fees.</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
