@@ -8,6 +8,7 @@ import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Stepper } from "@/components/ui/Stepper";
 import type { TourPackage } from "@/data/types";
+import { focusFirstFieldError } from "@/lib/focus-error";
 import { evaluateDayTourCapacity } from "@/lib/fleet-capacity";
 import {
   contactDetailsSchema,
@@ -30,6 +31,17 @@ const INITIAL_CONTACT: ContactStepValue = {
   phone: "",
   email: "",
   botcheck: "",
+};
+
+const STEP1_FIELD_IDS: Record<string, string> = {
+  date: "tour-date",
+  pickupLocation: "tour-pickup",
+};
+
+const STEP2_FIELD_IDS: Record<string, string> = {
+  name: "guest-name",
+  phone: "guest-phone",
+  email: "guest-email",
 };
 
 function TourInquiryModalBody({
@@ -84,14 +96,18 @@ function TourInquiryModalBody({
       pickupLocation: nextValues?.pickupLocation ?? pickupLocation,
       notes: nextValues?.notes ?? notes,
     });
-    setStep1Errors(getFieldErrors(res));
-    return res.success;
+    const errors = getFieldErrors(res);
+    setStep1Errors(errors);
+    return { ok: res.success, errors };
   };
 
   const handleNext = () => {
     setAttempted1(true);
-    if (validateStep1()) {
+    const { ok, errors } = validateStep1();
+    if (ok) {
       setStep(2);
+    } else {
+      focusFirstFieldError(errors, STEP1_FIELD_IDS);
     }
   };
 
@@ -117,8 +133,10 @@ function TourInquiryModalBody({
       phone: contact.phone,
       email: contact.email,
     });
-    setStep2Errors(getFieldErrors(contactRes));
+    const errors = getFieldErrors(contactRes);
+    setStep2Errors(errors);
     if (!contactRes.success) {
+      focusFirstFieldError(errors, STEP2_FIELD_IDS);
       return { ok: false, message: previewMessage };
     }
     const finalMsg = buildFixedTourMessage({

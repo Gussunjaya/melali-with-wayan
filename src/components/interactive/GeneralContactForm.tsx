@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
+import { focusFirstFieldError } from "@/lib/focus-error";
 import {
   contactDetailsSchema,
   generalContactSchema,
@@ -19,6 +20,17 @@ const INITIAL_CONTACT: ContactStepValue = {
   phone: "",
   email: "",
   botcheck: "",
+};
+
+const STEP1_FIELD_IDS: Record<string, string> = {
+  preferredDate: "contact-date",
+  message: "contact-message",
+};
+
+const STEP2_FIELD_IDS: Record<string, string> = {
+  name: "guest-name",
+  phone: "guest-phone",
+  email: "guest-email",
 };
 
 export function GeneralContactForm() {
@@ -56,14 +68,18 @@ export function GeneralContactForm() {
       preferredDate: overrides?.preferredDate ?? preferredDate,
       message: overrides?.message ?? message,
     });
-    setStep1Errors(getFieldErrors(res));
-    return res.success;
+    const errors = getFieldErrors(res);
+    setStep1Errors(errors);
+    return { ok: res.success, errors };
   };
 
   const handleNext = () => {
     setAttempted1(true);
-    if (validateStep1()) {
+    const { ok, errors } = validateStep1();
+    if (ok) {
       setStep(2);
+    } else {
+      focusFirstFieldError(errors, STEP1_FIELD_IDS);
     }
   };
 
@@ -74,8 +90,10 @@ export function GeneralContactForm() {
       phone: contact.phone,
       email: contact.email,
     });
-    setStep2Errors(getFieldErrors(contactRes));
+    const errors = getFieldErrors(contactRes);
+    setStep2Errors(errors);
     if (!contactRes.success) {
+      focusFirstFieldError(errors, STEP2_FIELD_IDS);
       return { ok: false, message: previewMessage };
     }
     const finalMsg = buildGeneralContactMessage({

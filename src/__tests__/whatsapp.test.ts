@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { siteConfig } from "@/data/site-config";
 import {
   buildAirportTransferMessage,
   buildCustomTourMessage,
@@ -6,6 +7,7 @@ import {
   buildGeneralContactMessage,
   buildWhatsAppUrl,
   formatDisplayDate,
+  sanitizeWhatsAppNumber,
 } from "@/lib/whatsapp";
 
 describe("whatsapp message builders", () => {
@@ -123,12 +125,68 @@ describe("whatsapp message builders", () => {
     );
   });
 
-  it("round-trips special characters, emoji, and newlines in wa.me URL", () => {
-    const rawMsg =
-      "Hi Wayan! 👋\nHotel: Villa & Spa #2? Yes!\nDestinations:\n• Ubud 🌴";
-    const url = buildWhatsAppUrl("+62 812-3456-7890", rawMsg);
-    expect(url.startsWith("https://wa.me/6281234567890?text=")).toBe(true);
-    const parsed = new URL(url);
-    expect(parsed.searchParams.get("text")).toBe(rawMsg);
+  it("sanitizes formatted WhatsApp numbers to E.164 digits and builds active wa.me URLs", () => {
+    expect(siteConfig.whatsappNumber).toBe("6283142749328");
+    expect(sanitizeWhatsAppNumber("+62 831-4274-9328")).toBe("6283142749328");
+    expect(sanitizeWhatsAppNumber("  (62) 831 4274 9328 ")).toBe("6283142749328");
+  });
+
+  it("round-trips special characters, emoji, newlines, and active number across all 4 inquiry types", () => {
+    const fixedMsg = buildFixedTourMessage({
+      guestName: "Sarah & Tom",
+      packageTitle: "Ubud Rice Terraces & Sacred Springs",
+      date: "2026-12-20",
+      pax: 2,
+      pickupLocation: "Villa #2, Ubud",
+    });
+    const customSingleMsg = buildCustomTourMessage({
+      guestName: "Daniel",
+      tripType: "single",
+      days: 1,
+      startDate: "2026-12-21",
+      duration: "full",
+      pax: 3,
+      pickupLocation: "Seminyak",
+      destinations: ["Tegallalang Rice Terrace", "Pura Tirta Empul (Holy Springs)"],
+    });
+    const customMultiMsg = buildCustomTourMessage({
+      guestName: "Daniel",
+      tripType: "multi",
+      days: 3,
+      startDate: "2026-12-21",
+      duration: "flexible",
+      pax: 2,
+      pickupLocation: "Ubud",
+      destinations: ["Pura Lempuyang (Gates of Heaven)"],
+    });
+    const airportMsg = buildAirportTransferMessage({
+      guestName: "Anja",
+      direction: "pickup",
+      date: "2026-12-22",
+      time: "14:30",
+      flightNumber: "GA 404",
+      hotelArea: "Ubud",
+      pax: 2,
+      luggage: 2,
+    });
+    const contactMsg = buildGeneralContactMessage({
+      guestName: "Claire",
+      preferredDate: "2026-12-28",
+      message: "Can we leave at 7:00 AM? Thanks!",
+    });
+
+    for (const rawMsg of [
+      fixedMsg,
+      customSingleMsg,
+      customMultiMsg,
+      airportMsg,
+      contactMsg,
+    ]) {
+      const url = buildWhatsAppUrl(siteConfig.whatsappNumber, rawMsg);
+      expect(url.startsWith("https://wa.me/6283142749328?text=")).toBe(true);
+      const parsed = new URL(url);
+      expect(parsed.searchParams.get("text")).toBe(rawMsg);
+      expect(decodeURIComponent(url.split("?text=")[1])).toBe(rawMsg);
+    }
   });
 });

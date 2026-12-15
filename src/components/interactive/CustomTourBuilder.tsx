@@ -15,6 +15,7 @@ import type {
   TripType,
 } from "@/data/types";
 import { evaluateDayTourCapacity } from "@/lib/fleet-capacity";
+import { focusFirstFieldError } from "@/lib/focus-error";
 import { analyzeRoute, ZONE_LABELS } from "@/lib/route-zones";
 import {
   contactDetailsSchema,
@@ -50,6 +51,18 @@ const INITIAL_CONTACT: ContactStepValue = {
   phone: "",
   email: "",
   botcheck: "",
+};
+
+const STEP1_FIELD_IDS: Record<string, string> = {
+  startDate: "custom-date",
+  pickupLocation: "custom-pickup",
+  destinations: "custom-destinations-section",
+};
+
+const STEP2_FIELD_IDS: Record<string, string> = {
+  name: "guest-name",
+  phone: "guest-phone",
+  email: "guest-email",
 };
 
 export function CustomTourBuilder() {
@@ -158,14 +171,18 @@ export function CustomTourBuilder() {
       destinations: effNames,
       notes,
     });
-    setStep1Errors(getFieldErrors(res));
-    return res.success;
+    const errors = getFieldErrors(res);
+    setStep1Errors(errors);
+    return { ok: res.success, errors };
   };
 
   const handleNext = () => {
     setAttempted1(true);
-    if (validateStep1()) {
+    const { ok, errors } = validateStep1();
+    if (ok) {
       setStep(2);
+    } else {
+      focusFirstFieldError(errors, STEP1_FIELD_IDS);
     }
   };
 
@@ -176,8 +193,10 @@ export function CustomTourBuilder() {
       phone: contact.phone,
       email: contact.email,
     });
-    setStep2Errors(getFieldErrors(contactRes));
+    const errors = getFieldErrors(contactRes);
+    setStep2Errors(errors);
     if (!contactRes.success) {
+      focusFirstFieldError(errors, STEP2_FIELD_IDS);
       return { ok: false, message: previewMessage };
     }
     const finalMsg = buildCustomTourMessage({
@@ -340,7 +359,11 @@ export function CustomTourBuilder() {
               />
 
               {/* Destination selector grouped by zone */}
-              <div className="space-y-4 pt-1">
+              <div
+                id="custom-destinations-section"
+                tabIndex={-1}
+                className="space-y-4 pt-1 focus:outline-none"
+              >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-display text-lg font-semibold text-ink">

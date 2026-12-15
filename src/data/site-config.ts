@@ -3,8 +3,8 @@ import type { SiteConfig } from "./types";
 export const siteConfig: SiteConfig = {
   brandName: "Melali With Wayan",
   tagline: "Explore Bali With Local",
-  // PLACEHOLDER: Replace with Wayan's real WhatsApp number (digits only, starting with 62)
-  whatsappNumber: "6281234567890",
+  // Active WhatsApp number (E.164 digits only, starting with 62, no + or spaces)
+  whatsappNumber: "6283142749328",
   baseLocation: "Ubud, Bali, Indonesia",
   operatingHours: "Daily, 06:00 – 22:00 WITA (Bali Time)",
   responsePromise:
