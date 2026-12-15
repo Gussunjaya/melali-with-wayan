@@ -20,12 +20,6 @@ export function TestimonialGrid({
     <section className="py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
         <div className="max-w-2xl space-y-2.5">
-          <div className="flex items-center gap-3">
-            <span className="h-px w-8 bg-senja" aria-hidden="true" />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-segara">
-              Guest Notes
-            </span>
-          </div>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">
             {title}
           </h2>

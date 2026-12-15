@@ -50,50 +50,55 @@ export function TourCatalog() {
   const leadIsWide = filtered.length > 1 && filtered.length % 2 === 1;
 
   return (
-    <section className="py-10 sm:py-16">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
-        <div className="rounded-xl border border-border bg-surface p-4 sm:p-5 space-y-4">
-          <div className="space-y-2">
-            <span className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+    <section className="py-6 sm:py-14">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-6 sm:space-y-8">
+        <div className="rounded-xl border border-border bg-surface p-3.5 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
               Filter by Bali region
             </span>
-            <div
-              role="group"
-              aria-label="Filter by Bali region"
-              className="flex flex-wrap gap-1.5 border-b border-border/70 pb-3"
-            >
-              {ZONE_OPTIONS.map((opt) => {
-                const active = zone === opt.value;
-                return (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => setZone(opt.value)}
-                    className={`relative min-h-[40px] rounded-md px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${active
-                        ? "text-white font-semibold"
-                        : "text-ink hover:bg-paper-deep"
-                      }`}
-                  >
-                    {active ? (
-                      <motion.span
-                        layoutId="zone-filter-tab"
-                        transition={{
-                          type: "spring",
-                          stiffness: 450,
-                          damping: 32,
-                        }}
-                        className="absolute inset-0 rounded-md bg-segara"
-                      />
-                    ) : null}
-                    <span className="relative z-10">{opt.label}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <p className="hidden sm:block text-xs text-ink-muted">
+              All quotes sent directly on WhatsApp. Pay Wayan in cash or bank
+              transfer.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="group"
+            aria-label="Filter by Bali region"
+            className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 border-b border-border/70 pb-2.5"
+          >
+            {ZONE_OPTIONS.map((opt) => {
+              const active = zone === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setZone(opt.value)}
+                  className={`relative min-h-[44px] shrink-0 rounded-md px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${active
+                      ? "text-white font-semibold"
+                      : "text-ink hover:bg-paper-deep"
+                    }`}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="zone-filter-tab"
+                      transition={{
+                        type: "spring",
+                        stiffness: 450,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded-md bg-segara"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div
               role="group"
               aria-label="Filter by duration"
@@ -110,7 +115,7 @@ export function TourCatalog() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setDuration(opt.value)}
-                    className={`relative min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${active
+                    className={`relative min-h-[44px] rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${active
                         ? "text-white"
                         : "text-ink hover:bg-paper-deep border border-border bg-paper/60"
                       }`}
@@ -182,11 +187,8 @@ export function TourCatalog() {
                       src={tour.image.src}
                       alt={tour.image.alt}
                       fill
-                      sizes={
-                        isWide
-                          ? "(max-width: 768px) 100vw, 50vw"
-                          : "(max-width: 768px) 100vw, 50vw"
-                      }
+                      priority={index === 0}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
                   </div>
@@ -194,7 +196,7 @@ export function TourCatalog() {
                   <div
                     className={
                       isWide
-                        ? "flex flex-1 flex-col justify-between p-6 sm:p-7 md:col-span-6 space-y-5"
+                        ? "flex flex-1 flex-col justify-between p-5 sm:p-7 md:col-span-6 space-y-5"
                         : "flex flex-1 flex-col justify-between p-5 sm:p-6 space-y-5"
                     }
                   >
@@ -244,7 +246,7 @@ export function TourCatalog() {
                           onClick={() =>
                             setExpandedId(expanded ? null : tour.id)
                           }
-                          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-segara hover:text-segara-dark cursor-pointer min-h-[40px]"
+                          className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-segara hover:text-segara-dark cursor-pointer min-h-[44px]"
                         >
                           <span>What is included &amp; excluded</span>
                           <ChevronDown
@@ -313,7 +315,7 @@ export function TourCatalog() {
                       </div>
                     </div>
 
-                    <div className="pt-1 space-y-2">
+                    <div className="pt-1">
                       <Button
                         variant="primary"
                         size="lg"
@@ -322,10 +324,6 @@ export function TourCatalog() {
                       >
                         Ask Wayan for a Quote
                       </Button>
-                      <p className="text-center text-xs text-ink-muted">
-                        Quote sent directly via WhatsApp / Pay Wayan in cash or
-                        transfer
-                      </p>
                     </div>
                   </div>
                 </Card>

@@ -22,12 +22,6 @@ export function FeaturedTours() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-2.5">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-segara" aria-hidden="true" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-segara">
-                Regional Routes
-              </span>
-            </div>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">
               Popular private Bali day routes
             </h2>

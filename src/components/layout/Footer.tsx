@@ -76,16 +76,16 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3.5">
+          <div className="md:col-span-3 space-y-2">
             <h2 className="text-xs uppercase tracking-[0.16em] font-semibold text-paper/65">
               Plan Your Ride
             </h2>
-            <ul className="space-y-2.5 text-sm text-paper/85">
+            <ul className="space-y-0 text-sm text-paper/85">
               <li>
                 <Link
                   href="/tours"
                   prefetch={false}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[44px] items-center hover:text-white underline-offset-4 hover:underline"
                 >
                   Tour Packages
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
                 <Link
                   href="/custom-tour"
                   prefetch={false}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[44px] items-center hover:text-white underline-offset-4 hover:underline"
                 >
                   Custom Tour Builder
                 </Link>
@@ -103,7 +103,7 @@ export function Footer() {
                 <Link
                   href="/airport-transfer"
                   prefetch={false}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[44px] items-center hover:text-white underline-offset-4 hover:underline"
                 >
                   Airport Transfer (DPS)
                 </Link>
@@ -112,7 +112,7 @@ export function Footer() {
                 <Link
                   href="/about"
                   prefetch={false}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[44px] items-center hover:text-white underline-offset-4 hover:underline"
                 >
                   About Wayan &amp; Suzuki APV
                 </Link>
@@ -121,7 +121,7 @@ export function Footer() {
                 <Link
                   href="/contact"
                   prefetch={false}
-                  className="hover:text-white underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[44px] items-center hover:text-white underline-offset-4 hover:underline"
                 >
                   Contact &amp; FAQ
                 </Link>

@@ -32,12 +32,9 @@ export function WayanIntro() {
           </div>
 
           <Reveal className="lg:col-span-7 space-y-6">
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-senja" aria-hidden="true" />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-segara">
-                Local Host / {guideFleet.yearsExperience}+ Years Driving Bali
-              </span>
-            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-segara">
+              {guideFleet.yearsExperience}+ Years Driving Bali
+            </p>
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
               A friendly local host on Bali&apos;s roads, not a dispatcher

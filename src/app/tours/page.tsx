@@ -34,6 +34,10 @@ export default function ToursPage() {
           "Fuel & parking included",
           "Quote first on WhatsApp",
         ]}
+        accentImage={{
+          src: "/images/destinations/tirta-empul.webp",
+          alt: "Holy spring stone pools at Tirta Empul in Ubud, Bali",
+        }}
       />
       <TourCatalog />
       <CtaBand

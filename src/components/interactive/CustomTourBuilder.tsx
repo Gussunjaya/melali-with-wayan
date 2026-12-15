@@ -1,9 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, Sparkles } from "lucide-react";
+import { Check, ChevronDown, MessageCircle, Sparkles, X } from "lucide-react";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
@@ -47,6 +47,32 @@ const ZONE_ORDER: readonly RouteZone[] = [
   "west-tanah-lot",
 ];
 
+const ROUTE_PRESETS: readonly {
+  id: string;
+  label: string;
+  ids: readonly string[];
+  zones: readonly RouteZone[];
+}[] = [
+    {
+      id: "preset-ubud",
+      label: "Ubud Classics",
+      ids: ["dest-tegallalang", "dest-tirta-empul", "dest-tegenungan"],
+      zones: ["ubud-central"],
+    },
+    {
+      id: "preset-east",
+      label: "East Bali & Water Palaces",
+      ids: ["dest-lempuyang", "dest-tirta-gangga", "dest-virgin-beach"],
+      zones: ["east-karangasem"],
+    },
+    {
+      id: "preset-uluwatu",
+      label: "Uluwatu Beaches & Sunset",
+      ids: ["dest-melasti-beach", "dest-padang-padang", "dest-uluwatu-temple"],
+      zones: ["south-uluwatu"],
+    },
+  ];
+
 const INITIAL_CONTACT: ContactStepValue = {
   name: "",
   phone: "",
@@ -78,6 +104,7 @@ export function CustomTourBuilder() {
     "dest-tegallalang",
     "dest-tirta-empul",
   ]);
+  const [openZones, setOpenZones] = useState<RouteZone[]>(["ubud-central"]);
   const [categoryFilter, setCategoryFilter] = useState<
     "All" | DestinationCategory
   >("All");
@@ -87,7 +114,43 @@ export function CustomTourBuilder() {
   const [step2Errors, setStep2Errors] = useState<Record<string, string>>({});
   const [attempted1, setAttempted1] = useState(false);
   const [attempted2, setAttempted2] = useState(false);
+  const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
+  const [submitZoneVisible, setSubmitZoneVisible] = useState(false);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const nodes = document.querySelectorAll("[data-submit-zone]");
+    if (nodes.length === 0) return;
+
+    const intersecting = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) intersecting.add(entry.target);
+          else intersecting.delete(entry.target);
+        }
+        setSubmitZoneVisible(intersecting.size > 0);
+      },
+      { threshold: 0.08 }
+    );
+    nodes.forEach((n) => observer.observe(n));
+    return () => observer.disconnect();
+  }, [step]);
+
+  useEffect(() => {
+    if (!mobilePreviewOpen) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobilePreviewOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [mobilePreviewOpen]);
 
   const todayIso = useMemo(() => {
     const d = new Date();
@@ -143,6 +206,21 @@ export function CustomTourBuilder() {
       ? selectedIds.filter((item) => item !== id)
       : [...selectedIds, id];
     setSelectedIds(nextIds);
+    if (attempted1) {
+      validateStep1({ selectedIds: nextIds });
+    }
+  };
+
+  const toggleZoneAccordion = (zone: RouteZone) => {
+    setOpenZones((prev) =>
+      prev.includes(zone) ? prev.filter((z) => z !== zone) : [...prev, zone]
+    );
+  };
+
+  const applyPreset = (ids: readonly string[], zones: readonly RouteZone[]) => {
+    const nextIds = [...ids];
+    setSelectedIds(nextIds);
+    setOpenZones((prev) => Array.from(new Set([...prev, ...zones])));
     if (attempted1) {
       validateStep1({ selectedIds: nextIds });
     }
@@ -221,413 +299,575 @@ export function CustomTourBuilder() {
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-      <Card className="p-5 sm:p-7 lg:col-span-7">
-        <InquiryWizard
-          step={step}
-          onNext={handleNext}
-          onBack={() => setStep(1)}
-          step1Content={
-            <div className="space-y-6">
-              <div className="space-y-2">
-                <span className="block text-sm font-semibold text-ink">
-                  Trip length
-                </span>
-                <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-paper-deep p-1">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTripType("single");
-                      if (attempted1) validateStep1({ tripType: "single" });
-                    }}
-                    className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                      tripType === "single"
-                        ? "text-white"
-                        : "text-ink hover:bg-surface/60"
-                    }`}
-                  >
-                    {tripType === "single" ? (
-                      <motion.span
-                        layoutId="custom-trip-type"
-                        transition={{
-                          type: "spring",
-                          stiffness: 450,
-                          damping: 32,
-                        }}
-                        className="absolute inset-0 rounded-md bg-segara shadow-xs"
-                      />
-                    ) : null}
-                    <span className="relative z-10">Single-Day Tour</span>
-                  </button>
+    <>
+      <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+        <Card className="p-5 sm:p-7 lg:col-span-7">
+          <InquiryWizard
+            step={step}
+            onNext={handleNext}
+            onBack={() => setStep(1)}
+            step1Content={
+              <div className="space-y-6">
+                <div className="space-y-2">
+                  <span className="block text-sm font-semibold text-ink">
+                    Trip length
+                  </span>
+                  <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-paper-deep p-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTripType("single");
+                        if (attempted1) validateStep1({ tripType: "single" });
+                      }}
+                      className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${tripType === "single"
+                          ? "text-white"
+                          : "text-ink hover:bg-surface/60"
+                        }`}
+                    >
+                      {tripType === "single" ? (
+                        <motion.span
+                          layoutId="custom-trip-type"
+                          transition={{
+                            type: "spring",
+                            stiffness: 450,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                        />
+                      ) : null}
+                      <span className="relative z-10">Single-Day Tour</span>
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTripType("multi");
-                      if (attempted1) validateStep1({ tripType: "multi" });
-                    }}
-                    className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                      tripType === "multi"
-                        ? "text-white"
-                        : "text-ink hover:bg-surface/60"
-                    }`}
-                  >
-                    {tripType === "multi" ? (
-                      <motion.span
-                        layoutId="custom-trip-type"
-                        transition={{
-                          type: "spring",
-                          stiffness: 450,
-                          damping: 32,
-                        }}
-                        className="absolute inset-0 rounded-md bg-segara shadow-xs"
-                      />
-                    ) : null}
-                    <span className="relative z-10">
-                      Multi-Day (Consecutive)
-                    </span>
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTripType("multi");
+                        if (attempted1) validateStep1({ tripType: "multi" });
+                      }}
+                      className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${tripType === "multi"
+                          ? "text-white"
+                          : "text-ink hover:bg-surface/60"
+                        }`}
+                    >
+                      {tripType === "multi" ? (
+                        <motion.span
+                          layoutId="custom-trip-type"
+                          transition={{
+                            type: "spring",
+                            stiffness: 450,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                        />
+                      ) : null}
+                      <span className="relative z-10">
+                        Multi-Day (Consecutive)
+                      </span>
+                    </button>
+                  </div>
                 </div>
-              </div>
 
-              <div className="grid gap-4 sm:grid-cols-2">
-                {tripType === "multi" ? (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {tripType === "multi" ? (
+                    <Stepper
+                      id="custom-days"
+                      label="Consecutive Days"
+                      value={days}
+                      min={2}
+                      max={14}
+                      unitLabel="days"
+                      onChange={(next) => {
+                        setDays(next);
+                        if (attempted1) validateStep1({ days: next });
+                      }}
+                    />
+                  ) : null}
+
+                  <Field
+                    id="custom-date"
+                    label={tripType === "multi" ? "Start Date" : "Tour Date"}
+                    required
+                    error={attempted1 ? step1Errors.startDate : undefined}
+                  >
+                    <Input
+                      id="custom-date"
+                      type="date"
+                      min={todayIso}
+                      value={startDate}
+                      hasError={Boolean(attempted1 && step1Errors.startDate)}
+                      onChange={(e) => {
+                        const v = e.target.value;
+                        setStartDate(v);
+                        if (attempted1) validateStep1({ startDate: v });
+                      }}
+                    />
+                  </Field>
+
                   <Stepper
-                    id="custom-days"
-                    label="Consecutive Days"
-                    value={days}
-                    min={2}
-                    max={14}
-                    unitLabel="days"
+                    id="custom-pax"
+                    label="Guests"
+                    value={pax}
+                    min={1}
+                    max={8}
+                    unitLabel={pax === 1 ? "guest" : "guests"}
                     onChange={(next) => {
-                      setDays(next);
-                      if (attempted1) validateStep1({ days: next });
+                      setPax(next);
+                      if (attempted1) validateStep1({ pax: next });
                     }}
                   />
-                ) : null}
+                </div>
+
+                <div className="space-y-2">
+                  <span className="block text-sm font-semibold text-ink">
+                    Daily duration preference
+                  </span>
+                  <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-paper-deep p-1">
+                    {(["half", "full", "flexible"] as const).map((pref) => {
+                      const active = duration === pref;
+                      return (
+                        <button
+                          key={pref}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setDuration(pref)}
+                          className={`relative min-h-[44px] rounded-md px-2.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${active
+                              ? "text-white"
+                              : "text-ink hover:bg-surface/60"
+                            }`}
+                        >
+                          {active ? (
+                            <motion.span
+                              layoutId="custom-duration"
+                              transition={{
+                                type: "spring",
+                                stiffness: 450,
+                                damping: 32,
+                              }}
+                              className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                            />
+                          ) : null}
+                          <span className="relative z-10">
+                            {DURATION_LABELS[pref]}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
 
                 <Field
-                  id="custom-date"
-                  label={tripType === "multi" ? "Start Date" : "Tour Date"}
+                  id="custom-pickup"
+                  label="Pickup Hotel or Bali Area"
                   required
-                  error={attempted1 ? step1Errors.startDate : undefined}
+                  error={attempted1 ? step1Errors.pickupLocation : undefined}
                 >
                   <Input
-                    id="custom-date"
-                    type="date"
-                    min={todayIso}
-                    value={startDate}
-                    hasError={Boolean(attempted1 && step1Errors.startDate)}
+                    id="custom-pickup"
+                    type="text"
+                    placeholder="e.g. Ubud, Canggu, Seminyak, or Sanur"
+                    value={pickupLocation}
+                    hasError={Boolean(attempted1 && step1Errors.pickupLocation)}
                     onChange={(e) => {
                       const v = e.target.value;
-                      setStartDate(v);
-                      if (attempted1) validateStep1({ startDate: v });
+                      setPickupLocation(v);
+                      if (attempted1) validateStep1({ pickupLocation: v });
                     }}
                   />
                 </Field>
 
-                <Stepper
-                  id="custom-pax"
-                  label="Guests"
-                  value={pax}
-                  min={1}
-                  max={8}
-                  unitLabel={pax === 1 ? "guest" : "guests"}
-                  onChange={(next) => {
-                    setPax(next);
-                    if (attempted1) validateStep1({ pax: next });
-                  }}
+                <RouteZoneIndicator
+                  analysis={routeAnalysis}
+                  onSwitchToFullDay={() => setDuration("full")}
                 />
-              </div>
-
-              <div className="space-y-2">
-                <span className="block text-sm font-semibold text-ink">
-                  Daily duration preference
-                </span>
-                <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-paper-deep p-1">
-                  {(["half", "full", "flexible"] as const).map((pref) => {
-                    const active = duration === pref;
-                    return (
-                      <button
-                        key={pref}
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setDuration(pref)}
-                        className={`relative min-h-[40px] rounded-md px-2.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
-                          active
-                            ? "text-white"
-                            : "text-ink hover:bg-surface/60"
-                        }`}
-                      >
-                        {active ? (
-                          <motion.span
-                            layoutId="custom-duration"
-                            transition={{
-                              type: "spring",
-                              stiffness: 450,
-                              damping: 32,
-                            }}
-                            className="absolute inset-0 rounded-md bg-segara shadow-xs"
-                          />
-                        ) : null}
-                        <span className="relative z-10">
-                          {DURATION_LABELS[pref]}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <Field
-                id="custom-pickup"
-                label="Pickup Hotel or Bali Area"
-                required
-                error={attempted1 ? step1Errors.pickupLocation : undefined}
-              >
-                <Input
-                  id="custom-pickup"
-                  type="text"
-                  placeholder="e.g. Ubud, Canggu, Seminyak, or Sanur"
-                  value={pickupLocation}
-                  hasError={Boolean(attempted1 && step1Errors.pickupLocation)}
-                  onChange={(e) => {
-                    const v = e.target.value;
-                    setPickupLocation(v);
-                    if (attempted1) validateStep1({ pickupLocation: v });
-                  }}
-                />
-              </Field>
-
-              <RouteZoneIndicator
-                analysis={routeAnalysis}
-                onSwitchToFullDay={() => setDuration("full")}
-              />
-
-              <div
-                id="custom-destinations-section"
-                tabIndex={-1}
-                className="space-y-4 pt-1 focus:outline-none"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
-                      <span>Choose destinations</span>
-                      <span className="inline-flex items-center gap-1 rounded-md border border-border bg-paper-deep px-2 py-0.5 font-sans text-xs font-semibold text-segara tabular-nums">
-                        <AnimatePresence mode="popLayout" initial={false}>
-                          <motion.span
-                            key={selectedIds.length}
-                            initial={
-                              prefersReduced ? { opacity: 0 } : { y: 6, opacity: 0 }
-                            }
-                            animate={{ y: 0, opacity: 1 }}
-                            exit={
-                              prefersReduced ? { opacity: 0 } : { y: -6, opacity: 0 }
-                            }
-                            transition={{ duration: 0.14 }}
-                          >
-                            {selectedIds.length}
-                          </motion.span>
-                        </AnimatePresence>
-                        <span>selected</span>
-                      </span>
-                    </h3>
-                    <p className="text-xs text-ink-muted">
-                      Grouped by Bali region so you can combine nearby stops.
-                    </p>
-                  </div>
-                  {selectedIds.length > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => setSelectedIds([])}
-                      className="text-xs font-semibold text-senja hover:underline cursor-pointer"
-                    >
-                      Clear all
-                    </button>
-                  ) : null}
-                </div>
 
                 <div
-                  className="flex flex-wrap gap-1.5 border-b border-border/70 pb-3"
-                  role="group"
-                  aria-label="Filter destinations by category"
+                  id="custom-destinations-section"
+                  tabIndex={-1}
+                  className="space-y-4 pt-1 focus:outline-none"
                 >
-                  {CATEGORIES.map((cat) => {
-                    const active = categoryFilter === cat;
-                    return (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 className="font-display text-lg sm:text-xl font-semibold text-ink flex items-center gap-2">
+                        <span>Choose destinations</span>
+                        <span className="inline-flex items-center gap-1 rounded-md border border-border bg-paper-deep px-2 py-0.5 font-sans text-xs font-semibold text-segara tabular-nums">
+                          <AnimatePresence mode="popLayout" initial={false}>
+                            <motion.span
+                              key={selectedIds.length}
+                              initial={
+                                prefersReduced
+                                  ? { opacity: 0 }
+                                  : { y: 6, opacity: 0 }
+                              }
+                              animate={{ y: 0, opacity: 1 }}
+                              exit={
+                                prefersReduced
+                                  ? { opacity: 0 }
+                                  : { y: -6, opacity: 0 }
+                              }
+                              transition={{ duration: 0.14 }}
+                            >
+                              {selectedIds.length}
+                            </motion.span>
+                          </AnimatePresence>
+                          <span>selected</span>
+                        </span>
+                      </h2>
+                      <p className="text-xs text-ink-muted">
+                        Pick a quick starter below or mix spots by Bali region.
+                      </p>
+                    </div>
+                    {selectedIds.length > 0 ? (
                       <button
-                        key={cat}
                         type="button"
-                        aria-pressed={active}
-                        onClick={() => setCategoryFilter(cat)}
-                        className={`relative min-h-[36px] rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                          active
-                            ? "text-white"
-                            : "text-ink hover:bg-paper-deep border border-border bg-surface"
-                        }`}
+                        onClick={() => setSelectedIds([])}
+                        className="inline-flex min-h-[44px] items-center px-2.5 text-xs font-semibold text-senja hover:underline cursor-pointer"
                       >
-                        {active ? (
-                          <motion.span
-                            layoutId="custom-category"
-                            transition={{
-                              type: "spring",
-                              stiffness: 450,
-                              damping: 32,
-                            }}
-                            className="absolute inset-0 rounded-md bg-ink"
-                          />
-                        ) : null}
-                        <span className="relative z-10">{cat}</span>
+                        Clear all
                       </button>
-                    );
-                  })}
-                </div>
+                    ) : null}
+                  </div>
 
-                {attempted1 && step1Errors.destinations ? (
-                  <p role="alert" className="text-sm font-medium text-danger">
-                    {step1Errors.destinations}
-                  </p>
-                ) : null}
+                  <div
+                    role="group"
+                    aria-label="Quick route starters"
+                    className="space-y-1.5"
+                  >
+                    <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                      Quick starters
+                    </span>
+                    <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-2 pb-1">
+                      {ROUTE_PRESETS.map((preset) => {
+                        const isMatched =
+                          selectedIds.length === preset.ids.length &&
+                          preset.ids.every((id) => selectedIds.includes(id));
+                        return (
+                          <button
+                            key={preset.id}
+                            type="button"
+                            onClick={() =>
+                              applyPreset(preset.ids, preset.zones)
+                            }
+                            className={`inline-flex min-h-[44px] shrink-0 items-center rounded-md border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${isMatched
+                                ? "border-segara bg-segara/10 text-segara"
+                                : "border-border bg-paper hover:bg-paper-deep text-ink"
+                              }`}
+                          >
+                            {preset.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
 
-                <div className="space-y-6">
-                  {ZONE_ORDER.map((zone) => {
-                    const items = customDestinations.filter(
-                      (d) =>
-                        d.zone === zone &&
-                        (categoryFilter === "All" ||
-                          d.category === categoryFilter)
-                    );
-                    if (items.length === 0) return null;
+                  <div
+                    className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5 border-b border-border/70 pb-3"
+                    role="group"
+                    aria-label="Filter destinations by category"
+                  >
+                    {CATEGORIES.map((cat) => {
+                      const active = categoryFilter === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setCategoryFilter(cat)}
+                          className={`relative min-h-[44px] shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${active
+                              ? "text-white"
+                              : "text-ink hover:bg-paper-deep border border-border bg-surface"
+                            }`}
+                        >
+                          {active ? (
+                            <motion.span
+                              layoutId="custom-category"
+                              transition={{
+                                type: "spring",
+                                stiffness: 450,
+                                damping: 32,
+                              }}
+                              className="absolute inset-0 rounded-md bg-ink"
+                            />
+                          ) : null}
+                          <span className="relative z-10">{cat}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                    return (
-                      <div key={zone} className="space-y-2.5">
-                        <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-segara border-b border-border/70 pb-1.5">
-                          {ZONE_LABELS[zone]}
-                        </h4>
-                        <div className="grid gap-2.5 sm:grid-cols-2">
-                          {items.map((dest) => {
-                            const selected = selectedIds.includes(dest.id);
-                            return (
-                              <motion.button
-                                key={dest.id}
-                                type="button"
-                                aria-pressed={selected}
-                                whileTap={
-                                  prefersReduced ? undefined : { scale: 0.985 }
-                                }
-                                onClick={() => toggleDestination(dest.id)}
-                                className={`flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer min-h-[64px] ${
-                                  selected
-                                    ? "border-segara bg-segara/8 shadow-xs"
-                                    : "border-border bg-surface hover:bg-paper-deep/65"
-                                }`}
-                              >
-                                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-paper-deep">
-                                  <Image
-                                    src={dest.image.src}
-                                    alt={dest.image.alt}
-                                    fill
-                                    sizes="48px"
-                                    className="object-cover"
-                                  />
-                                </div>
+                  {attempted1 && step1Errors.destinations ? (
+                    <p role="alert" className="text-sm font-medium text-danger">
+                      {step1Errors.destinations}
+                    </p>
+                  ) : null}
 
-                                <span className="min-w-0 flex-1">
-                                  <span className="block text-sm font-semibold text-ink leading-snug">
-                                    {dest.name}
-                                  </span>
-                                  <span className="block text-xs text-ink-muted line-clamp-2">
-                                    {dest.category} / {dest.shortNote}
-                                  </span>
+                  <div className="space-y-4 sm:space-y-6">
+                    {ZONE_ORDER.map((zone) => {
+                      const items = customDestinations.filter(
+                        (d) =>
+                          d.zone === zone &&
+                          (categoryFilter === "All" ||
+                            d.category === categoryFilter)
+                      );
+                      if (items.length === 0) return null;
+
+                      const zonePickedCount = items.filter((d) =>
+                        selectedIds.includes(d.id)
+                      ).length;
+                      const isExpanded =
+                        categoryFilter !== "All" || openZones.includes(zone);
+
+                      return (
+                        <div key={zone} className="space-y-2.5">
+                          <button
+                            type="button"
+                            aria-expanded={isExpanded}
+                            onClick={() => toggleZoneAccordion(zone)}
+                            className="flex md:hidden w-full min-h-[48px] items-center justify-between border-b border-border pb-1.5 text-left cursor-pointer"
+                          >
+                            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-segara">
+                              {ZONE_LABELS[zone]}
+                            </span>
+                            <span className="inline-flex items-center gap-2 text-xs font-medium text-ink-muted">
+                              {zonePickedCount > 0 ? (
+                                <span className="text-segara font-semibold">
+                                  {zonePickedCount} picked
                                 </span>
-
-                                <motion.span
-                                  animate={{
-                                    scale: selected && !prefersReduced ? 1.05 : 1,
-                                  }}
-                                  transition={{
-                                    type: "spring",
-                                    stiffness: 500,
-                                    damping: 26,
-                                  }}
-                                  className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors ${
-                                    selected
-                                      ? "border-segara bg-segara text-white"
-                                      : "border-border bg-paper text-transparent"
+                              ) : (
+                                <span>{items.length} spots</span>
+                              )}
+                              <ChevronDown
+                                className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180 text-segara" : ""
                                   }`}
+                                aria-hidden="true"
+                              />
+                            </span>
+                          </button>
+
+                          <h3 className="hidden md:flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-segara border-b border-border/70 pb-1.5">
+                            <span>{ZONE_LABELS[zone]}</span>
+                            {zonePickedCount > 0 ? (
+                              <span className="font-sans text-[11px] font-medium normal-case tracking-normal text-ink-muted">
+                                {zonePickedCount} selected
+                              </span>
+                            ) : null}
+                          </h3>
+
+                          <div
+                            className={
+                              isExpanded
+                                ? "grid gap-2.5 sm:grid-cols-2"
+                                : "hidden md:grid gap-2.5 sm:grid-cols-2"
+                            }
+                          >
+                            {items.map((dest) => {
+                              const selected = selectedIds.includes(dest.id);
+                              return (
+                                <motion.button
+                                  key={dest.id}
+                                  type="button"
+                                  aria-pressed={selected}
+                                  whileTap={
+                                    prefersReduced
+                                      ? undefined
+                                      : { scale: 0.985 }
+                                  }
+                                  onClick={() => toggleDestination(dest.id)}
+                                  className={`flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer min-h-[64px] ${selected
+                                      ? "border-segara bg-segara/8 shadow-xs"
+                                      : "border-border bg-surface hover:bg-paper-deep/65"
+                                    }`}
                                 >
-                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                                </motion.span>
-                              </motion.button>
-                            );
-                          })}
+                                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-paper-deep">
+                                    <Image
+                                      src={dest.image.src}
+                                      alt={dest.image.alt}
+                                      fill
+                                      sizes="48px"
+                                      className="object-cover"
+                                    />
+                                  </div>
+
+                                  <span className="min-w-0 flex-1">
+                                    <span className="block text-sm font-semibold text-ink leading-snug">
+                                      {dest.name}
+                                    </span>
+                                    <span className="block text-xs text-ink-muted line-clamp-2">
+                                      {dest.category} / {dest.shortNote}
+                                    </span>
+                                  </span>
+
+                                  <motion.span
+                                    animate={{
+                                      scale:
+                                        selected && !prefersReduced ? 1.05 : 1,
+                                    }}
+                                    transition={{
+                                      type: "spring",
+                                      stiffness: 500,
+                                      damping: 26,
+                                    }}
+                                    className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors ${selected
+                                        ? "border-segara bg-segara text-white"
+                                        : "border-border bg-paper text-transparent"
+                                      }`}
+                                  >
+                                    <Check
+                                      className="h-3.5 w-3.5"
+                                      aria-hidden="true"
+                                    />
+                                  </motion.span>
+                                </motion.button>
+                              );
+                            })}
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              <Field
-                id="custom-notes"
-                label="Custom Notes or Requests"
-                hint="Any specific coffee farm, swing, sunset dinner spot, or accessibility need."
-              >
-                <Textarea
+                <Field
                   id="custom-notes"
-                  rows={3}
-                  placeholder="e.g. Prefer an early 7:30 AM departure to beat traffic."
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                />
-              </Field>
+                  label="Custom Notes or Requests"
+                  hint="Any specific coffee farm, swing, sunset dinner spot, or accessibility need."
+                >
+                  <Textarea
+                    id="custom-notes"
+                    rows={3}
+                    placeholder="e.g. Prefer an early 7:30 AM departure to beat traffic."
+                    value={notes}
+                    onChange={(e) => setNotes(e.target.value)}
+                  />
+                </Field>
 
-              <CapacityAdvisory advice={capacityAdvice} />
-            </div>
-          }
-          contact={contact}
-          contactErrors={attempted2 ? step2Errors : {}}
-          onContactChange={(next) => {
-            setContact(next);
-            if (attempted2) {
-              setStep2Errors(
-                getFieldErrors(contactDetailsSchema.safeParse(next))
-              );
+                <CapacityAdvisory advice={capacityAdvice} />
+              </div>
             }
-          }}
-          previewMessage={previewMessage}
-          category="custom_tour"
-          contentName={
-            tripType === "multi"
-              ? `Custom ${days}-Day Bali Tour`
-              : "Custom Single-Day Bali Tour"
-          }
-          validateAndPrepare={validateAndPrepare}
-        />
-      </Card>
-
-      <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-24">
-        {step === 1 ? (
-          <LiveWhatsAppPreview message={previewMessage} />
-        ) : (
-          <Card tone="deep" className="p-5 space-y-2.5">
-            <div className="flex items-center gap-2 text-segara">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <p className="text-sm font-semibold">Almost done</p>
-            </div>
-            <p className="text-sm text-ink-muted">
-              Fill in your name and WhatsApp number or email on the left, then
-              send your custom itinerary straight to Wayan for a quote and route
-              tips.
-            </p>
-          </Card>
-        )}
-
-        <Card tone="paper" className="p-4 text-xs leading-relaxed text-ink-muted">
-          No fixed price calculator or upfront deposit. Wayan replies with an
-          honest all-in car quote and practical timing advice for your stops.
+            contact={contact}
+            contactErrors={attempted2 ? step2Errors : {}}
+            onContactChange={(next) => {
+              setContact(next);
+              if (attempted2) {
+                setStep2Errors(
+                  getFieldErrors(contactDetailsSchema.safeParse(next))
+                );
+              }
+            }}
+            previewMessage={previewMessage}
+            category="custom_tour"
+            contentName={
+              tripType === "multi"
+                ? `Custom ${days}-Day Bali Tour`
+                : "Custom Single-Day Bali Tour"
+            }
+            validateAndPrepare={validateAndPrepare}
+          />
         </Card>
+
+        <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-24">
+          {step === 1 ? (
+            <LiveWhatsAppPreview message={previewMessage} />
+          ) : (
+            <Card tone="deep" className="p-5 space-y-2.5">
+              <div className="flex items-center gap-2 text-segara">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <p className="text-sm font-semibold">Almost done</p>
+              </div>
+              <p className="text-sm text-ink-muted">
+                Fill in your name and WhatsApp number or email on the left, then
+                send your custom itinerary straight to Wayan for a quote and
+                route tips.
+              </p>
+            </Card>
+          )}
+
+          <Card tone="paper" className="p-4 text-xs leading-relaxed text-ink-muted">
+            No fixed price calculator or upfront deposit. Wayan replies with an
+            honest all-in car quote and practical timing advice for your stops.
+          </Card>
+        </div>
       </div>
-    </div>
+
+      {/* Floating mobile summary bar for Custom Tour Step 1 */}
+      {step === 1 && !submitZoneVisible ? (
+        <div
+          data-custom-mobile-bar
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-paper/95 backdrop-blur-md px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-10px_rgba(18,33,48,0.16)] lg:hidden"
+        >
+          <div className="mx-auto flex max-w-xl items-center justify-between gap-2.5">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-ink tabular-nums">
+                {selectedIds.length}{" "}
+                {selectedIds.length === 1 ? "stop" : "stops"} selected
+              </p>
+              <p className="truncate text-[11px] text-ink-muted">
+                {routeAnalysis.title}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMobilePreviewOpen(true)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 text-xs font-semibold text-ink hover:bg-paper-deep cursor-pointer"
+              >
+                <MessageCircle
+                  className="h-3.5 w-3.5 text-whatsapp"
+                  aria-hidden="true"
+                />
+                <span>Preview WA</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                className="inline-flex min-h-[44px] items-center rounded-md bg-segara px-4 py-2 text-xs font-semibold text-white hover:bg-segara-dark cursor-pointer"
+              >
+                Next
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <AnimatePresence>
+        {mobilePreviewOpen ? (
+          <div
+            className="fixed inset-0 z-50 flex items-end justify-center lg:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="WhatsApp message preview"
+          >
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobilePreviewOpen(false)}
+              className="fixed inset-0 bg-ink/60 backdrop-blur-xs"
+            />
+            <motion.div
+              initial={{ y: "100%" }}
+              animate={{ y: 0 }}
+              exit={{ y: "100%" }}
+              transition={{ type: "spring", stiffness: 360, damping: 34 }}
+              className="relative z-10 w-full max-w-lg rounded-t-2xl border-t border-border bg-paper p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl space-y-3"
+            >
+              <div className="flex items-center justify-between">
+                <p className="font-display text-base font-semibold text-ink">
+                  Your WhatsApp itinerary draft
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setMobilePreviewOpen(false)}
+                  aria-label="Close message preview"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+              <LiveWhatsAppPreview message={previewMessage} />
+            </motion.div>
+          </div>
+        ) : null}
+      </AnimatePresence>
+    </>
   );
 }

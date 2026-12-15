@@ -30,6 +30,10 @@ export default function AboutPage() {
           "Zero agency middlemen",
           "Personal Suzuki APV",
         ]}
+        accentImage={{
+          src: "/images/gallery/guest-2.webp",
+          alt: "Morning views across Ubud hills and temples in Bali",
+        }}
       />
 
       <section className="py-12 sm:py-20">

@@ -4,7 +4,7 @@ import { ViewContentTracker } from "@/components/tracking/ViewContentTracker";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Bali Airport Transfer (DPS), Private Pickup & Drop-off | Melali With Wayan",
+  title: "Bali Airport Transfer (DPS) | Melali With Wayan",
   description:
     "Reliable private Bali airport pickup and drop-off at Ngurah Rai (DPS) to Ubud, Seminyak, Canggu, and Uluwatu in a clean AC Suzuki APV. Request a WhatsApp quote.",
   path: "/airport-transfer",
@@ -48,6 +48,10 @@ export default function AirportTransferPage() {
           "Flight delay tracking",
           "Quote agreed on WhatsApp",
         ]}
+        accentImage={{
+          src: "/images/about/apv-placeholder.webp",
+          alt: "Clean air-conditioned Suzuki APV private transfer car in Bali",
+        }}
       />
 
       <section className="py-10 sm:py-16">
@@ -62,13 +66,12 @@ export default function AirportTransferPage() {
               {MEET_STEPS.map((step, idx) => (
                 <div
                   key={step.title}
-                  className={`py-6 ${
-                    idx === 0
+                  className={`py-6 ${idx === 0
                       ? "md:pr-7"
                       : idx === MEET_STEPS.length - 1
-                      ? "md:pl-7"
-                      : "md:px-7"
-                  } space-y-2`}
+                        ? "md:pl-7"
+                        : "md:px-7"
+                    } space-y-2`}
                 >
                   <span className="block font-display text-xs font-semibold tracking-[0.16em] text-segara">
                     {step.numeral}

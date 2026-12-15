@@ -81,7 +81,7 @@ export function Header() {
                   href={link.href}
                   prefetch={false}
                   className={cn(
-                    "group relative py-2 text-sm font-medium transition-colors",
+                    "group relative inline-flex min-h-[44px] items-center py-2 text-sm font-medium transition-colors",
                     active ? "text-segara font-semibold" : "text-ink hover:text-segara"
                   )}
                 >

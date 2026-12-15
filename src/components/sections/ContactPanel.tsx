@@ -115,7 +115,7 @@ export function ContactPanel() {
             href="https://www.google.com/maps/search/?api=1&query=Ubud,Bali,Indonesia"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-segara hover:underline underline-offset-4 shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-1 px-2 text-xs font-semibold text-segara hover:underline underline-offset-4 shrink-0"
           >
             <span>Open in Maps</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
