@@ -7,7 +7,7 @@ export const customDestinations: CustomDestination[] = [
     name: "Tegallalang Rice Terrace",
     zone: "ubud-central",
     category: "Rice Terrace",
-    shortNote: "Iconic layered palm terraces just north of Ubud center.",
+    shortNote: "Steep palm-lined rice terraces just north of Ubud center.",
     image: {
       src: "/images/hero/ubud-terraces.jpg",
       alt: "Green terraced rice paddies surrounded by palms in Bali",
@@ -49,7 +49,7 @@ export const customDestinations: CustomDestination[] = [
     shortNote: "Easy-access jungle waterfall 25 minutes south of Ubud.",
     image: {
       src: "/images/tours/bali-waterfalls.jpg",
-      alt: "Lush waterfall surrounded by tropical jungle in Bali",
+      alt: "Forest waterfall surrounded by tropical palms in Bali",
       width: 1200,
       height: 800,
     },
@@ -208,7 +208,7 @@ export const customDestinations: CustomDestination[] = [
     name: "Pura Ulun Danu Beratan",
     zone: "north-bedugul",
     category: "Culture",
-    shortNote: "Iconic lakeside temple floating on cool Lake Beratan.",
+    shortNote: "Lakeside water temple sitting on cool Lake Beratan.",
     image: {
       src: "/images/tours/north-bedugul.jpg",
       alt: "Pura Ulun Danu Beratan on Lake Beratan in North Bali",
@@ -221,7 +221,7 @@ export const customDestinations: CustomDestination[] = [
     name: "Sekumpul Waterfall",
     zone: "north-bedugul",
     category: "Waterfall",
-    shortNote: "Lush multi-stream forest canyon cascade in northern Bali.",
+    shortNote: "Multi-stream forest canyon waterfall in northern Bali.",
     image: {
       src: "/images/destinations/sekumpul.jpg",
       alt: "Tall jungle waterfall in northern Bali",

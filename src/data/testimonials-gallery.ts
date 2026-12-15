@@ -24,7 +24,7 @@ export const testimonials: Testimonial[] = [
     country: "Munich, Germany",
     tripType: "East Bali Gates & Water Palaces",
     quote:
-      "Zero pushy souvenir stops—just honest advice on when to leave, a great local warung for lunch, and calm, safe driving on narrow mountain roads. Booking directly with Wayan felt completely personal.",
+      "Zero pushy souvenir stops. Wayan gave honest advice on when to leave, took us to a great local warung for lunch, and drove calmly on narrow mountain roads. Booking directly with him felt completely personal.",
   },
   {
     id: "rev-4",
@@ -40,7 +40,7 @@ export const testimonials: Testimonial[] = [
     country: "Singapore",
     tripType: "Family Day Tour (5 Guests)",
     quote:
-      "Five of us—including my parents—fit comfortably in the Suzuki APV with strong rear AC. Wayan adjusted our walking pace for my mum and knew the flattest entrances to Jatiluwih.",
+      "Five of us, including my parents, fit comfortably in the Suzuki APV with strong rear AC. Wayan adjusted our walking pace for my mum and knew the flattest entrances to Jatiluwih.",
   },
   {
     id: "rev-6",

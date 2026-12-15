@@ -73,11 +73,11 @@ export function WhatsAppActions({
     const ok = await copyText(result.message);
     if (ok) {
       setCopied(true);
-      showToast("Message copied — paste it into WhatsApp to Wayan");
+      showToast("Message copied. Paste it into WhatsApp to send to Wayan.");
       window.setTimeout(() => setCopied(false), 2600);
     } else {
       showToast(
-        "Could not auto-copy — please select the preview text above and copy it.",
+        "Could not auto-copy. Please select the preview text above and copy it.",
         "info"
       );
     }

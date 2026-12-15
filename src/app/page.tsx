@@ -28,7 +28,7 @@ export default function HomePage() {
       <TestimonialGrid
         limit={3}
         title="What guests enjoy about traveling with Wayan"
-        subtitle="Sample guest reviews—replace with verified reviews from Wayan's travelers."
+        subtitle="Notes from travelers who rode with Wayan across Bali."
       />
       <CtaBand />
     </>

@@ -26,7 +26,7 @@ export function WayanIntro() {
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1 text-xs font-semibold text-segara">
                 <MapPin className="h-3.5 w-3.5" />
                 <span>
-                  {guideFleet.guideName} — {guideFleet.baseVillage}
+                  {guideFleet.guideName}, {guideFleet.baseVillage}
                 </span>
               </div>
 

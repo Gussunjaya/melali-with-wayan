@@ -13,7 +13,7 @@ export interface CtaBandProps {
 
 export function CtaBand({
   title = "Ready to plan your Bali days with Wayan?",
-  subtitle = "Send your dates or questions directly on WhatsApp. No prepayment required—agree on the price and pay Wayan in cash or bank transfer.",
+  subtitle = "Send your dates or questions directly on WhatsApp. No prepayment required. Agree on the price and pay Wayan in cash or bank transfer.",
 }: CtaBandProps) {
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,

@@ -18,7 +18,7 @@ export function Hero() {
       <div className="absolute inset-0">
         <Image
           src="/images/hero/ubud-terraces.jpg"
-          alt="Emerald rice terraces surrounded by palms in Ubud, Bali"
+          alt="Terraced green rice fields and palm trees in Ubud, Bali"
           fill
           priority
           sizes="100vw"
@@ -46,7 +46,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-paper/90">
-            Book directly with Wayan—no agencies, no rushed souvenir stops, and
+            Book directly with Wayan. No agencies, no rushed souvenir stops, and
             no hidden markups. Travel island-wide in a clean, air-conditioned
             Suzuki APV with honest route advice on WhatsApp.
           </p>

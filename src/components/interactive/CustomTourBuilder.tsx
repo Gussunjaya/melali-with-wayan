@@ -447,7 +447,7 @@ export function CustomTourBuilder() {
                                     {dest.name}
                                   </span>
                                   <span className="block text-xs text-ink-muted">
-                                    {dest.category} — {dest.shortNote}
+                                    {dest.category} / {dest.shortNote}
                                   </span>
                                 </span>
                               </button>

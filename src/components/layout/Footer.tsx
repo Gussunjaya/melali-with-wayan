@@ -48,13 +48,13 @@ export function Footer() {
             </div>
             <p className="max-w-md text-sm leading-relaxed text-paper/80">
               Personal, direct-booking private Bali driver and local guide based
-              in Ubud—traveling in a clean, air-conditioned{" "}
+              in Ubud, traveling in a clean, air-conditioned{" "}
               {guideFleet.vehicle.model} with zero agency middlemen.
             </p>
             <div className="flex items-start gap-2.5 text-sm text-paper/80">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-senja-bright" />
               <span>
-                {siteConfig.baseLocation} — {siteConfig.operatingHours}
+                {siteConfig.baseLocation} / {siteConfig.operatingHours}
               </span>
             </div>
             <div className="flex items-start gap-2.5 text-sm text-paper/80">
@@ -149,7 +149,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {siteConfig.brandName}. Ubud,
             Bali.
           </p>
-          <p>Direct local service — no online checkout, no hidden agency fees.</p>
+          <p>Direct local service. No online checkout, no hidden agency fees.</p>
         </div>
       </div>
     </footer>

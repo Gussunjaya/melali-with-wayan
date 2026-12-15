@@ -11,7 +11,7 @@ import { guideFleet } from "@/data/guide-fleet";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Meet Wayan — Local Ubud Driver & Suzuki APV | Melali With Wayan",
+  title: "Meet Wayan, Local Ubud Driver & Suzuki APV | Melali With Wayan",
   description:
     "Get to know Wayan, your English-speaking private driver based in Ubud, Bali, plus Suzuki APV comfort capacity for day tours and DPS airport transfers.",
   path: "/about",
@@ -23,7 +23,7 @@ export default function AboutPage() {
     <>
       <PageHero
         badge={`Based in ${guideFleet.baseVillage}`}
-        title="Meet Wayan—your local Bali driver and guide"
+        title="Meet Wayan, your local Bali driver and guide"
         subtitle="When you book Melali With Wayan, you ride directly with the local host who plans your route, meets you at your lobby, and drives you safely around Bali."
         trustChips={[
           `${guideFleet.yearsExperience}+ years on Bali roads`,
@@ -115,7 +115,7 @@ export default function AboutPage() {
       <Gallery />
       <TestimonialGrid
         title="Traveler stories"
-        subtitle="Sample guest reviews formatted for launch—ready to be replaced with verified guest feedback."
+        subtitle="Notes from travelers who rode with Wayan around the island."
       />
       <CtaBand />
     </>

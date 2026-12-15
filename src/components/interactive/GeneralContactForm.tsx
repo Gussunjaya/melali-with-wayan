@@ -123,7 +123,7 @@ export function GeneralContactForm() {
                   Ask Wayan a question
                 </h2>
                 <p className="mt-1 text-sm text-ink-muted">
-                  Share your travel dates or questions first—no commitment or
+                  Share your travel dates or questions first. No commitment or
                   upfront booking required.
                 </p>
               </div>

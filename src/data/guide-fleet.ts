@@ -14,30 +14,30 @@ export const guideFleet: GuideAndFleetProfile = {
     height: 638,
   },
   story: [
-    "Born and raised near Ubud, I started driving visitors around Bali so travelers could see our island calmly, safely, and at their own pace—without feeling rushed through souvenir stops.",
-    "When you message Melali With Wayan, you talk directly to me. I help shape your route around real Bali traffic, temple ceremony times, and the quiet back-roads only locals use.",
-    "Every trip runs in my personal Suzuki APV—always clean, cool, and ready with cold water, phone chargers, and room to stretch out between stops.",
+    "I grew up just outside Ubud, and I started driving visitors around Bali so they could see the island calmly and safely, without getting pulled into rushed souvenir shops.",
+    "When you message Melali With Wayan, you talk directly with me. I help plan your timing around real Bali traffic, temple ceremony days, and the quiet village roads I drive every week.",
+    "Every trip runs in my own Suzuki APV. It stays clean, cool with strong AC, and stocked with cold water, phone chargers, and room to stretch out between stops.",
   ],
   directBenefits: [
     {
       title: "Zero Agency Middlemen",
       description:
-        "You message and confirm directly with Wayan—the same person who picks you up at your lobby or airport gate.",
+        "You message and confirm directly with Wayan, the same person who meets you at your hotel lobby or airport gate.",
     },
     {
       title: "Real Ubud Route Sense",
       description:
-        "Leave early for sunrise spots, avoid midday bottlenecks, and stop for local coffee or warung lunch whenever you like.",
+        "Leave early for sunrise spots, skip midday bottlenecks, and pull over for local coffee or a warung lunch whenever you feel hungry.",
     },
     {
       title: "Clear Quote & Flexible Payment",
       description:
-        "Receive a transparent all-in vehicle quote on WhatsApp before confirming. Pay Wayan directly in cash (IDR or foreign currency) or bank transfer as agreed in chat.",
+        "Get a clear all-in car quote on WhatsApp before you say yes. Pay Wayan directly in cash (IDR or foreign currency) or by bank transfer as agreed in chat.",
     },
     {
       title: "Unrushed Private Pace",
       description:
-        "Stay longer at a waterfall or skip a crowded viewpoint. It is your private car for the day.",
+        "Stay longer at a waterfall or skip a busy viewpoint. It is your private car for the day.",
     },
   ],
   vehicle: {
@@ -55,13 +55,13 @@ export const guideFleet: GuideAndFleetProfile = {
     airportTransferMaxComfortLuggage: 5,
     features: [
       "Dual-zone cold air conditioning (front & rear cabin)",
-      "Comfortable seating for up to 5–6 guests on day tours",
+      "Comfortable seating for 5 to 6 guests on day tours",
       "Roomy rear boot for up to 4 guests + suitcases on airport runs",
       "Complimentary bottled mineral water & tissues",
       "USB phone charging cables on board",
       "Sanitized daily & strictly non-smoking interior",
     ],
     summary:
-      "A tall-roof, reliable Suzuki APV ideal for couples, families, and small groups of up to 5–6 guests on Bali day tours (or up to 4 guests with luggage for airport transfers).",
+      "A tall-roof, reliable Suzuki APV built for couples, families, and small groups of 5 to 6 guests on Bali day tours, or up to 4 guests with suitcases for airport transfers.",
   },
 };
