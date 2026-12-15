@@ -4,7 +4,7 @@ const TRUST_ITEMS = [
   {
     icon: Handshake,
     title: "Direct With Wayan",
-    detail: "Message the person driving you—zero agency markups.",
+    detail: "Message the person driving you, with zero agency markups.",
   },
   {
     icon: MapPin,

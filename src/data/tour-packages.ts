@@ -7,14 +7,14 @@ export const tourPackages: TourPackage[] = [
     title: "Ubud Rice Terraces & Sacred Springs",
     zone: "ubud",
     durationType: "full",
-    durationLabel: "Full-Day (~8–10 hours)",
+    durationLabel: "Full-Day (about 8 to 10 hours)",
     shortDescription:
-      "Start early in cool Ubud air before crowds arrive: walk emerald Tegallalang terraces, visit Tirta Empul holy springs, and stroll quiet jungle paths.",
+      "Head out early in cool Ubud morning air before the tour buses arrive. Walk the Tegallalang rice paths, visit Tirta Empul holy springs, and stroll quiet jungle trails.",
     highlights: [
       "Tegallalang Rice Terrace morning walk",
       "Pura Tirta Empul holy water temple",
       "Sacred Monkey Forest or Ubud Palace",
-      "Local coffee tasting & hidden waterfall stop",
+      "Local coffee tasting & quiet waterfall stop",
     ],
     included: [
       "Private air-conditioned Suzuki APV",
@@ -30,7 +30,7 @@ export const tourPackages: TourPackage[] = [
     ],
     image: {
       src: "/images/tours/ubud-heart.jpg",
-      alt: "Lush greenery and sacred temple grounds in Ubud, Bali",
+      alt: "Stone temple carvings and tropical trees in Ubud, Bali",
       width: 1200,
       height: 801,
     },
@@ -42,7 +42,7 @@ export const tourPackages: TourPackage[] = [
     title: "East Bali Gates & Royal Water Palaces",
     zone: "east",
     durationType: "full",
-    durationLabel: "Full-Day (~10–11 hours)",
+    durationLabel: "Full-Day (about 10 to 11 hours)",
     shortDescription:
       "Head east toward Mount Agung for Bali's classic mountain gateway, koi-filled royal gardens at Tirta Gangga, and coastal quiet.",
     highlights: [
@@ -73,12 +73,12 @@ export const tourPackages: TourPackage[] = [
   {
     id: "south-uluwatu-sunset",
     slug: "uluwatu-cliffs-beaches-and-kecak-sunset",
-    title: "Uluwatu Cliffs, Hidden Coves & Sunset Kecak",
+    title: "Uluwatu Cliffs, Limestone Coves & Sunset Kecak",
     zone: "south",
     durationType: "full",
-    durationLabel: "Full-Day (~9–10 hours)",
+    durationLabel: "Full-Day (about 9 to 10 hours)",
     shortDescription:
-      "Spend a relaxed coastal day on the Bukit Peninsula—limestone beaches by afternoon, clifftop ocean views at sunset, and optional Jimbaran seafood.",
+      "Spend an easy coastal day on the Bukit Peninsula: swim at limestone beaches in the afternoon, watch the ocean from Uluwatu cliffs at sunset, and stop for Jimbaran seafood if you wish.",
     highlights: [
       "Melasti or Padang Padang limestone beach",
       "GWK Cultural Park or Uluwatu cliff walk",
@@ -144,9 +144,9 @@ export const tourPackages: TourPackage[] = [
     title: "Jatiluwih UNESCO Terraces & Tanah Lot Sunset",
     zone: "west",
     durationType: "full",
-    durationLabel: "Full-Day (~9 hours)",
+    durationLabel: "Full-Day (about 9 hours)",
     shortDescription:
-      "A calmer, greener side of Bali—walk endless UNESCO-protected rice paddies at Jatiluwih before ending at the sea temple of Tanah Lot.",
+      "See a quieter, greener side of Bali. Walk the wide UNESCO rice paddies at Jatiluwih before ending the afternoon at the sea temple of Tanah Lot.",
     highlights: [
       "Taman Ayun royal moated temple in Mengwi",
       "Jatiluwih UNESCO World Heritage rice terraces",
@@ -212,7 +212,7 @@ export const tourPackages: TourPackage[] = [
     title: "Kintamani Volcano Caldera & Besakih Temple",
     zone: "east",
     durationType: "full",
-    durationLabel: "Full-Day (~9–10 hours)",
+    durationLabel: "Full-Day (about 9 to 10 hours)",
     shortDescription:
       "Breathe crisp highland air overlooking Mount Batur's black lava valley, then visit Bali's grand Mother Temple on the slopes of Mount Agung.",
     highlights: [

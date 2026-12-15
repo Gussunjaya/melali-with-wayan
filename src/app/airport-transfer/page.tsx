@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Bali Airport Transfer (DPS) — Private Pickup & Drop-off | Melali With Wayan",
+  title: "Bali Airport Transfer (DPS), Private Pickup & Drop-off | Melali With Wayan",
   description:
     "Reliable private Bali airport pickup and drop-off at Ngurah Rai (DPS) to Ubud, Seminyak, Canggu, and Uluwatu in a clean AC Suzuki APV. Request a WhatsApp quote.",
   path: "/airport-transfer",
@@ -24,7 +24,7 @@ const MEET_STEPS = [
     icon: ShieldCheck,
     title: "Meet at Arrivals with a name sign",
     description:
-      "Walk past the taxi touts to the Arrivals pickup zone—Wayan waits with a clear sign and WhatsApp check-in.",
+      "Walk past the taxi touts to the Arrivals pickup hall. Wayan waits with a clear name sign and sends a quick WhatsApp message once you land.",
   },
   {
     icon: Luggage,
@@ -44,7 +44,7 @@ export default function AirportTransferPage() {
       <PageHero
         badge="Ngurah Rai Airport (DPS)"
         title="Private Bali airport pickup & drop-off"
-        subtitle="Start or end your Bali trip stress-free with a direct private transfer between DPS Airport and Ubud, Seminyak, Canggu, Sanur, or Uluwatu."
+        subtitle="Start or end your Bali trip calmly with a direct private transfer between DPS Airport and Ubud, Seminyak, Canggu, Sanur, or Uluwatu."
         trustChips={[
           "Direct meet & greet",
           "Flight delay tracking",

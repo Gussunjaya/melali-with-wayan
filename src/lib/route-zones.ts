@@ -73,7 +73,7 @@ export function analyzeRoute(
         zones,
         title: "Doable in one Full Day",
         message: suggestFullDay
-          ? `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} sit next to each other—switching to Full-Day (~10h) gives you enough breathing room.`
+          ? `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} sit next to each other. Switching to Full-Day (~10h) gives you enough breathing room.`
           : `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} pair well on a Full-Day loop with Wayan.`,
         suggestFullDay,
       };
@@ -86,8 +86,8 @@ export function analyzeRoute(
     title: "Covers multiple regions",
     message:
       opts.tripType === "multi"
-        ? "These spots span distinct Bali regions—Wayan will help split them neatly across your consecutive days."
-        : "These spots are in distant regions—consider a Full-Day or Multi-Day itinerary with Wayan so you spend less time in traffic.",
+        ? "These spots span distinct Bali regions. Wayan will help split them neatly across your consecutive days."
+        : "These spots are in distant regions. Consider a Full-Day or Multi-Day itinerary with Wayan so you spend less time in traffic.",
     suggestFullDay: opts.tripType === "single" && opts.duration === "half",
   };
 }

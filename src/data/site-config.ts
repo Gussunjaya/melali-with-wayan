@@ -6,9 +6,9 @@ export const siteConfig: SiteConfig = {
   // Active WhatsApp number (E.164 digits only, starting with 62, no + or spaces)
   whatsappNumber: "6283142749328",
   baseLocation: "Ubud, Bali, Indonesia",
-  operatingHours: "Daily, 06:00 – 22:00 WITA (Bali Time)",
+  operatingHours: "Daily, 06:00 to 22:00 WITA (Bali Time)",
   responsePromise:
-    "Wayan replies personally between drives — usually within 15 to 45 minutes.",
+    "Wayan replies personally between drives, usually within 15 to 45 minutes.",
   socials: {
     // Leave "" to hide any social/review link automatically; paste full https:// URL to display
     instagram: "",

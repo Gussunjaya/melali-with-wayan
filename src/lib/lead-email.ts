@@ -30,7 +30,7 @@ export function buildLeadEmailPayload(
   const label = CATEGORY_LABELS[input.category];
   const payload: Record<string, string> = {
     access_key: accessKey,
-    subject: `New ${label} inquiry from ${input.contact.name} — ${input.subject}`,
+    subject: `New ${label} inquiry from ${input.contact.name}: ${input.subject}`,
     from_name: "Melali With Wayan Website",
     name: input.contact.name,
     inquiry_type: label,

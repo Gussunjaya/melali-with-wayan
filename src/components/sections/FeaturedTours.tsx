@@ -24,7 +24,7 @@ export function FeaturedTours() {
               Popular private Bali day routes
             </h2>
             <p className="text-base text-ink-muted">
-              Start with a proven route or customize any stop—ask Wayan for a
+              Start with a proven route or customize any stop. Ask Wayan for a
               direct vehicle quote on WhatsApp.
             </p>
           </div>

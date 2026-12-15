@@ -27,7 +27,7 @@ export function FleetShowcase() {
                     <span className="text-xs font-semibold">Day Tours</span>
                   </div>
                   <p className="text-sm font-semibold text-ink">
-                    Up to {vehicle.dayTourOptimalPax}–
+                    {vehicle.dayTourOptimalPax} to{" "}
                     {vehicle.dayTourMaxComfortPax} guests
                   </p>
                   <p className="text-xs text-ink-muted">

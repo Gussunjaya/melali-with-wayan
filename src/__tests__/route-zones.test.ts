@@ -44,7 +44,7 @@ describe("Bali route zone analyzer", () => {
     expect(farPair.level).toBe("spread");
     expect(farPair.title).toBe("Covers multiple regions");
     expect(farPair.message).toContain(
-      "consider a Full-Day or Multi-Day itinerary with Wayan"
+      "Consider a Full-Day or Multi-Day itinerary with Wayan"
     );
 
     const threeZones = analyzeRoute(

@@ -32,7 +32,7 @@ export function evaluateDayTourCapacity(pax: number): CapacityAdvice | null {
     return {
       level: "info",
       title: "Comfort note for larger groups",
-      message: `The Suzuki APV rides most comfortably with up to ${dayTourOptimalPax}–${dayTourMaxComfortPax} guests on sightseeing tours (no luggage). Feel free to check seating details with Wayan on WhatsApp.`,
+      message: `The Suzuki APV rides most comfortably with ${dayTourOptimalPax} to ${dayTourMaxComfortPax} guests on sightseeing tours (no luggage). Feel free to check seating details with Wayan on WhatsApp.`,
     };
   }
   return null;

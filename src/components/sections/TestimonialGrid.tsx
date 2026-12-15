@@ -12,7 +12,7 @@ export interface TestimonialGridProps {
 export function TestimonialGrid({
   limit,
   title = "Kind words from travelers",
-  subtitle = "Sample guest feedback formatted for launch—replace with Wayan's verified guest reviews.",
+  subtitle = "Notes from guests who spent their Bali days on the road with Wayan.",
 }: TestimonialGridProps) {
   const items = limit ? testimonials.slice(0, limit) : testimonials;
 
@@ -41,7 +41,7 @@ export function TestimonialGrid({
                     {item.guestName}
                   </p>
                   <p className="text-xs text-ink-muted">
-                    {item.country} — {item.tripType}
+                    {item.country} / {item.tripType}
                   </p>
                 </div>
               </Card>

@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD) — Melali With Wayan
+# Product Requirements Document (PRD): Melali With Wayan
 
 ## 1. Overview & Value Proposition
 - **Brand Name:** Melali With Wayan (*"Explore Bali With Local"*)
@@ -15,18 +15,18 @@ International tourists (Australia, Europe, UK, US, Asia) planning a Bali trip or
 
 ## 4. Two-Step Inquiry & Email Lead Backup Flow
 Every inquiry form across the site (**Tour Packages**, **Custom Tour**, **Airport Transfer**, and **Contact**) follows a two-step wizard:
-1. **Step 1 — Trip / Inquiry Details:** Guest selects dates, passengers, destinations/package, and sees a **Live WhatsApp Message Preview** updating in real time. Clicking **Next** validates Step 1.
-2. **Step 2 — Your Details:** Guest enters **Name** (required, 2–80 characters) and **WhatsApp Number** and/or **Email** (at least one required), with a one-line privacy notice (*"We only use your details to reply to your inquiry."*).
+1. **Step 1, Trip / Inquiry Details:** Guest selects dates, passengers, destinations/package, and sees a **Live WhatsApp Message Preview** updating in real time. Clicking **Next** validates Step 1.
+2. **Step 2, Your Details:** Guest enters **Name** (required, 2 to 80 characters) and **WhatsApp Number** and/or **Email** (at least one required), with a one-line privacy notice (*"We only use your details to reply to your inquiry."*).
 3. **Conversion Actions (`Send on WhatsApp` & `Copy Message`):**
    - **Privacy Rule:** The compiled WhatsApp message includes the guest's **Name only** (`Hi Wayan! 👋 My name is <name>.`) and **never** includes their phone number or email.
    - **Synchronous UX:** Opening `https://wa.me/...` or copying the message to clipboard executes immediately on user click (never blocked by async network calls or iOS popup blockers).
-   - **Background Email Relay:** Full submission details (name, phone, email, compiled WhatsApp message, page path, UTM parameters) are sent asynchronously via **Web3Forms** (`fetch` with `keepalive: true`) using `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`. If the key is unset or the request fails, WhatsApp/copy still succeeds seamlessly.
+   - **Background Email Relay:** Full submission details (name, phone, email, compiled WhatsApp message, page path, UTM parameters) are sent asynchronously via **Web3Forms** (`fetch` with `keepalive: true`) using `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`. If the key is unset or the request fails, WhatsApp/copy still succeeds reliably.
 
 ## 5. Routes & User Flows (6 Pages)
 1. **Home (`/`):** Full-bleed editorial Ubud hero, direct WhatsApp & Custom Tour CTAs, Ubud local driver trust strip, Wayan introduction, featured tour packages preview (opening quick inquiry modal), Custom Tour & Airport Transfer entry points, Suzuki APV showcase, guest testimonials, and closing WhatsApp CTA.
 2. **About (`/about`):** Wayan's personal Ubud story, advantages of booking directly with a local driver, Suzuki APV comfort & passenger/luggage capacity specs, guest photo gallery, and testimonials.
 3. **Tour Packages (`/tours`):** Filterable catalog by geographic zone and duration, destination highlights, clear **Included vs. Excluded** breakdown, detail drawer, and two-step inquiry modal. Ad-landing ready above the fold.
-4. **Custom Tour Builder (`/custom-tour`):** Interactive builder supporting **Single-Day** or **Multi-Day (2–14 consecutive days)**, duration preference (**Half-Day ~5h**, **Full-Day ~10h**, **Flexible / Ask Wayan**), selectable Bali destinations grouped across 5 geographic zones with category filters, smart **Bali Route Zone Indicator**, custom notes, Live WhatsApp Preview, and Step 1 → Step 2 WhatsApp + Copy flow.
+4. **Custom Tour Builder (`/custom-tour`):** Interactive builder supporting **Single-Day** or **Multi-Day (2 to 14 consecutive days)**, duration preference (**Half-Day ~5h**, **Full-Day ~10h**, **Flexible / Ask Wayan**), selectable Bali destinations grouped across 5 geographic zones with category filters, smart **Bali Route Zone Indicator**, custom notes, Live WhatsApp Preview, and Step 1 to Step 2 WhatsApp + Copy flow.
 5. **Airport Transfer (`/airport-transfer`):** Dedicated Ngurah Rai International Airport (**DPS**) **Pickup / Drop-off** page with meet-and-greet process, proactive **Suzuki APV passenger + luggage capacity advisor**, form (direction, date, time, optional flight number, hotel/area, pax & luggage steppers), Live WhatsApp Preview, and Step 1 → Step 2 flow.
 6. **Contact & FAQ (`/contact`):** Two-step general inquiry form, direct WhatsApp card, operating hours, lightweight Ubud Google Maps link & lazy embed (no paid API key), conditional social/review links (hidden when empty), and categorized **FAQ** accordion (Booking & Payment, Tours & Custom Trips, Airport Transfer & Car).
 
@@ -42,7 +42,7 @@ Every inquiry form across the site (**Tour Packages**, **Custom Tour**, **Airpor
 
 ### Suzuki APV Capacity Rules (`src/lib/fleet-capacity.ts`)
 - **Airport Transfer:** Show non-blocking friendly advisory if `pax > 4 || (pax >= 4 && luggage >= 4) || luggage >= 6`, inviting the guest to confirm bag sizes with Wayan on WhatsApp.
-- **Day Tour:** Show non-blocking friendly comfort note if `pax > 5` (optimal comfort up to 5–6 guests in a Suzuki APV).
+- **Day Tour:** Show non-blocking friendly comfort note if `pax > 5` (optimal comfort for 5 to 6 guests in a Suzuki APV).
 
 ### WhatsApp Message Templates (`src/lib/whatsapp.ts`)
 Plain-text, emoji-light formatting encoded via `encodeURIComponent` for `https://wa.me/<digits>?text=...`:
@@ -53,7 +53,7 @@ Plain-text, emoji-light formatting encoded via `encodeURIComponent` for `https:/
 
 ## 7. Local SEO & Meta Ads Readiness
 - Static export (`output: 'export'`) hosted free on **Cloudflare Pages**.
-- Per-route unique Metadata (title, 140–160 char description, canonical URL, Open Graph, Twitter) targeting *Ubud Private Driver*, *Bali Private Tour Guide*, *Custom Bali Day Tour*, and *Bali Airport Transfer (DPS)*.
+- Per-route unique Metadata (title, 140 to 160 char description, canonical URL, Open Graph, Twitter) targeting *Ubud Private Driver*, *Bali Private Tour Guide*, *Custom Bali Day Tour*, and *Bali Airport Transfer (DPS)*.
 - JSON-LD structured data: `LocalBusiness`/`TravelAgency` (root), `TouristTrip` (`/tours`), `FAQPage` (`/contact`).
 - Static `sitemap.xml` and `robots.txt`.
 - **Meta Pixel (`NEXT_PUBLIC_META_PIXEL_ID`):** Safe no-op when unset. Captures `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` in `sessionStorage`. Fires `PageView` on route change, `ViewContent` on `/tours`, `/custom-tour`, `/airport-transfer`, and both `Contact` + `Lead` on WhatsApp / Copy Message clicks.

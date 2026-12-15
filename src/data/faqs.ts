@@ -20,21 +20,21 @@ export const faqs: FaqItem[] = [
     category: "Booking & Payment",
     question: "What happens after I submit an inquiry form?",
     answer:
-      "Your selections compile into a neat WhatsApp message addressed to Wayan (with your name only—your phone or email is kept private for confirmation). You can review the message, send it in WhatsApp, and Wayan will reply with availability, route tips, and your quote.",
+      "Your selections compile into a neat WhatsApp message addressed to Wayan with your name only. Your phone or email stays private for confirmation. Review the message, send it in WhatsApp, and Wayan replies with availability, route tips, and your quote.",
   },
   {
     id: "faq-cancel-reschedule",
     category: "Booking & Payment",
     question: "Can I change my pickup time or cancel if my plans shift?",
     answer:
-      "Yes. Just message Wayan on WhatsApp as early as possible if your plans or weather preferences change—adjusting a pickup time or swapping stops is easy and informal.",
+      "Yes. Just message Wayan on WhatsApp as early as possible if your plans or weather preferences change. Adjusting a pickup time or swapping stops is easy and informal.",
   },
   {
     id: "faq-included-excluded",
     category: "Tours & Custom Trips",
     question: "What is included and excluded in a private day tour?",
     answer:
-      "Included: private air-conditioned Suzuki APV, fuel, parking fees, bottled water, and Wayan as your English-speaking local driver-guide. Excluded: temple/attraction entrance tickets, meals, optional activities (such as swings or rafting), and personal expenses—unless agreed otherwise on WhatsApp.",
+      "Included: private air-conditioned Suzuki APV, fuel, parking fees, bottled water, and Wayan as your English-speaking local driver-guide. Excluded: temple and attraction entrance tickets, meals, optional activities such as swings or rafting, and personal expenses, unless agreed otherwise on WhatsApp.",
   },
   {
     id: "faq-custom-route",
@@ -77,7 +77,7 @@ export const faqs: FaqItem[] = [
     category: "Airport Transfer & Car",
     question: "How many passengers and suitcases fit comfortably in the Suzuki APV?",
     answer:
-      "For sightseeing day tours without luggage, up to 5–6 guests ride comfortably. For airport transfers with suitcases, 1–4 guests with standard luggage is ideal. If your group has 5+ guests or bulky bags/surfboards, let Wayan know on WhatsApp so he can advise honestly.",
+      "For sightseeing day tours without luggage, 5 to 6 guests ride comfortably. For airport transfers with suitcases, 1 to 4 guests with standard luggage is ideal. If your group has 5 or more guests or bulky bags and surfboards, let Wayan know on WhatsApp so he can advise honestly.",
   },
   {
     id: "faq-car-comfort",
