@@ -8,6 +8,7 @@ import { Input, Textarea } from "@/components/ui/Input";
 import { Stepper } from "@/components/ui/Stepper";
 import type { TransferDirection } from "@/data/types";
 import { evaluateAirportCapacity } from "@/lib/fleet-capacity";
+import { focusFirstFieldError } from "@/lib/focus-error";
 import {
   airportTransferSchema,
   contactDetailsSchema,
@@ -24,6 +25,19 @@ const INITIAL_CONTACT: ContactStepValue = {
   phone: "",
   email: "",
   botcheck: "",
+};
+
+const STEP1_FIELD_IDS: Record<string, string> = {
+  date: "airport-date",
+  time: "airport-time",
+  flightNumber: "airport-flight",
+  hotelArea: "airport-hotel",
+};
+
+const STEP2_FIELD_IDS: Record<string, string> = {
+  name: "guest-name",
+  phone: "guest-phone",
+  email: "guest-email",
 };
 
 export function AirportTransferForm() {
@@ -99,14 +113,18 @@ export function AirportTransferForm() {
       luggage: overrides?.luggage ?? luggage,
       notes,
     });
-    setStep1Errors(getFieldErrors(res));
-    return res.success;
+    const errors = getFieldErrors(res);
+    setStep1Errors(errors);
+    return { ok: res.success, errors };
   };
 
   const handleNext = () => {
     setAttempted1(true);
-    if (validateStep1()) {
+    const { ok, errors } = validateStep1();
+    if (ok) {
       setStep(2);
+    } else {
+      focusFirstFieldError(errors, STEP1_FIELD_IDS);
     }
   };
 
@@ -117,8 +135,10 @@ export function AirportTransferForm() {
       phone: contact.phone,
       email: contact.email,
     });
-    setStep2Errors(getFieldErrors(contactRes));
+    const errors = getFieldErrors(contactRes);
+    setStep2Errors(errors);
     if (!contactRes.success) {
+      focusFirstFieldError(errors, STEP2_FIELD_IDS);
       return { ok: false, message: previewMessage };
     }
     const finalMsg = buildAirportTransferMessage({

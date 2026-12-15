@@ -56,8 +56,11 @@ export function WhatsAppActions({
     if (!result.ok || !result.contact) return;
 
     const url = buildWhatsAppUrl(siteConfig.whatsappNumber, result.message);
-    window.open(url, "_blank", "noopener,noreferrer");
+    const popup = window.open(url, "_blank", "noopener,noreferrer");
     dispatchLead("whatsapp", result.message, result.contact, result.botcheck);
+    if (!popup) {
+      window.location.assign(url);
+    }
   };
 
   const handleCopy = async () => {

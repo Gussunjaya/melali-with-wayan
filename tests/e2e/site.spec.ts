@@ -95,11 +95,44 @@ test.describe("Visual & layout checks across all 6 routes", () => {
 });
 
 test.describe("Interactive user journeys", () => {
-  test("tours filter and two-step inquiry modal privacy & copy flow", async ({
+  test("direct WhatsApp links across home, header, footer, and sticky mobile CTA use 6283142749328", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+
+    const waLinks = page.locator('a[href*="wa.me/"]');
+    const count = await waLinks.count();
+    expect(count).toBeGreaterThanOrEqual(4);
+    for (let i = 0; i < count; i++) {
+      const href = await waLinks.nth(i).getAttribute("href");
+      expect(href).toBeTruthy();
+      expect(href).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(200);
+    const stickyHref = await page
+      .locator("[data-sticky-wa] a")
+      .getAttribute("href");
+    expect(stickyHref).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
+  });
+
+  test("tours filter and two-step inquiry modal privacy, focus, WA open & copy flow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/tours/", { waitUntil: "load" });
+
+    await page.evaluate(() => {
+      (window as unknown as { __waOpened: string[] }).__waOpened = [];
+      window.open = ((url?: string | URL) => {
+        (window as unknown as { __waOpened: string[] }).__waOpened.push(
+          String(url ?? "")
+        );
+        return {} as Window;
+      }) as typeof window.open;
+    });
 
     await page.getByRole("button", { name: "East Bali" }).click();
     await expect(
@@ -111,6 +144,9 @@ test.describe("Interactive user journeys", () => {
       .first()
       .click();
 
+    await page.getByRole("button", { name: "Next: Your Details" }).click();
+    await expect(page.locator("#tour-date")).toBeFocused();
+
     await page.locator("#tour-date").fill("2099-07-15");
     await page.locator("#tour-pickup").fill("Alila Ubud");
     await page.getByRole("button", { name: "Next: Your Details" }).click();
@@ -120,6 +156,7 @@ test.describe("Interactive user journeys", () => {
     await expect(
       page.getByText("Please add your WhatsApp number or email")
     ).toBeVisible();
+    await expect(page.locator("#guest-phone")).toBeFocused();
 
     await page.locator("#guest-email").fill("sarah.secret@example.com");
     await page.locator("#guest-phone").fill("+61 412 345 678");
@@ -129,18 +166,38 @@ test.describe("Interactive user journeys", () => {
     await expect(preview).not.toContainText("sarah.secret@example.com");
     await expect(preview).not.toContainText("+61 412 345 678");
 
+    await page.getByRole("button", { name: "Send on WhatsApp" }).click();
+    const openedUrls = await page.evaluate(
+      () => (window as unknown as { __waOpened: string[] }).__waOpened
+    );
+    expect(openedUrls.length).toBe(1);
+    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
+    const decoded = new URL(openedUrls[0]).searchParams.get("text") ?? "";
+    expect(decoded).toContain("Sarah Miller");
+    expect(decoded).toContain("Alila Ubud");
+
     await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.getByRole("button", { name: "Copy Message" }).click();
     await expect(
-      page.getByText("Message copied — paste it into WhatsApp to Wayan")
+      page.getByText(/Copied to Clipboard/i)
     ).toBeVisible();
   });
 
-  test("custom tour route zone indicator flags distant regions", async ({
+  test("custom tour route zone indicator and single/multi-day WA flow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/custom-tour/", { waitUntil: "load" });
+
+    await page.evaluate(() => {
+      (window as unknown as { __waOpened: string[] }).__waOpened = [];
+      window.open = ((url?: string | URL) => {
+        (window as unknown as { __waOpened: string[] }).__waOpened.push(
+          String(url ?? "")
+        );
+        return {} as Window;
+      }) as typeof window.open;
+    });
 
     await page
       .getByRole("button", { name: /Pura Lempuyang \(Gates of Heaven\)/i })
@@ -156,14 +213,44 @@ test.describe("Interactive user journeys", () => {
     const preview = page.locator("pre");
     await expect(preview).toContainText("Pura Lempuyang (Gates of Heaven)");
     await expect(preview).toContainText("Pura Luhur Uluwatu");
+
+    await page.getByRole("button", { name: /Multi-Day/i }).click();
+    await expect(preview).toContainText("2 Consecutive Days");
+
+    await page.locator("#custom-date").fill("2099-08-10");
+    await page.locator("#custom-pickup").fill("Ubud Center");
+    await page.getByRole("button", { name: "Next: Your Details" }).click();
+
+    await page.locator("#guest-name").fill("Daniel");
+    await page.locator("#guest-email").fill("daniel@example.com");
+    await page.getByRole("button", { name: "Send on WhatsApp" }).click();
+
+    const openedUrls = await page.evaluate(
+      () => (window as unknown as { __waOpened: string[] }).__waOpened
+    );
+    expect(openedUrls.length).toBe(1);
+    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
+    const decoded = new URL(openedUrls[0]).searchParams.get("text") ?? "";
+    expect(decoded).toContain("2 Consecutive Days");
+    expect(decoded).toContain("Pura Lempuyang (Gates of Heaven)");
   });
 
-  test("airport capacity advisor appears and sticky mobile WA hides at submit zone", async ({
+  test("airport capacity advisor, sticky mobile WA hide, and WA submit flow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/airport-transfer/", { waitUntil: "load" });
     await page.waitForTimeout(300);
+
+    await page.evaluate(() => {
+      (window as unknown as { __waOpened: string[] }).__waOpened = [];
+      window.open = ((url?: string | URL) => {
+        (window as unknown as { __waOpened: string[] }).__waOpened.push(
+          String(url ?? "")
+        );
+        return {} as Window;
+      }) as typeof window.open;
+    });
 
     await expect(page.locator("[data-sticky-wa]")).toBeVisible();
 
@@ -184,6 +271,19 @@ test.describe("Interactive user journeys", () => {
     await page.locator("[data-submit-zone]").first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(350);
     await expect(page.locator("[data-sticky-wa]")).toBeHidden();
+
+    await page.locator("#airport-date").fill("2099-09-01");
+    await page.locator("#airport-hotel").fill("Canggu");
+    await page.getByRole("button", { name: "Next: Your Details" }).click();
+    await page.locator("#guest-name").fill("Anja");
+    await page.locator("#guest-phone").fill("+49 170 1234567");
+    await page.getByRole("button", { name: "Send on WhatsApp" }).click();
+
+    const openedUrls = await page.evaluate(
+      () => (window as unknown as { __waOpened: string[] }).__waOpened
+    );
+    expect(openedUrls.length).toBe(1);
+    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
   });
 
   test("contact page renders FAQ accordion, map, hides empty socials, and validates form", async ({
@@ -191,6 +291,16 @@ test.describe("Interactive user journeys", () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/contact/", { waitUntil: "load" });
+
+    await page.evaluate(() => {
+      (window as unknown as { __waOpened: string[] }).__waOpened = [];
+      window.open = ((url?: string | URL) => {
+        (window as unknown as { __waOpened: string[] }).__waOpened.push(
+          String(url ?? "")
+        );
+        return {} as Window;
+      }) as typeof window.open;
+    });
 
     await expect(page.locator("iframe[title='Map of Ubud, Bali']")).toBeVisible();
     await expect(
@@ -211,5 +321,15 @@ test.describe("Interactive user journeys", () => {
       .fill("We arrive in Ubud on Friday and would love a custom tour quote.");
     await page.getByRole("button", { name: "Next: Your Details" }).click();
     await expect(page.locator("#guest-name")).toBeVisible();
+
+    await page.locator("#guest-name").fill("Claire");
+    await page.locator("#guest-email").fill("claire@example.com");
+    await page.getByRole("button", { name: "Send on WhatsApp" }).click();
+
+    const openedUrls = await page.evaluate(
+      () => (window as unknown as { __waOpened: string[] }).__waOpened
+    );
+    expect(openedUrls.length).toBe(1);
+    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
   });
 });

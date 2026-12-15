@@ -187,7 +187,11 @@ export function buildGeneralContactMessage(
   return lines.join("\n");
 }
 
+export function sanitizeWhatsAppNumber(phone: string): string {
+  return phone.replace(/\D/g, "");
+}
+
 export function buildWhatsAppUrl(phone: string, message: string): string {
-  const digits = phone.replace(/\D/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+  const cleanNumber = sanitizeWhatsAppNumber(phone);
+  return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }

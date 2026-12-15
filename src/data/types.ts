@@ -45,8 +45,8 @@ export interface SiteConfig {
   brandName: string;
   tagline: string;
   /**
-   * PLACEHOLDER: Replace with Wayan's real active WhatsApp number before launch.
-   * Digits only with country code (e.g. "6281234567890", no "+" or spaces).
+   * Active WhatsApp number in E.164 digits-only format with country code
+   * (e.g. "6283142749328", no "+" or spaces).
    */
   whatsappNumber: string;
   baseLocation: string;
