@@ -68,7 +68,7 @@ export function ContactPanel() {
               method: "whatsapp",
             })
           }
-          className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors"
+          className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark hover:-translate-y-[1px] hover:shadow-md transition-[background-color,box-shadow,transform] duration-200"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           <span>Open WhatsApp Chat</span>

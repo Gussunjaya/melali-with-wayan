@@ -75,7 +75,7 @@ export function Hero() {
                   method: "whatsapp",
                 })
               }
-              className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-md bg-whatsapp px-6 py-3 text-base font-semibold text-white shadow-md hover:bg-whatsapp-dark transition-colors"
+              className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-md bg-whatsapp px-6 py-3 text-base font-semibold text-white shadow-md hover:bg-whatsapp-dark hover:-translate-y-[1px] hover:shadow-lg transition-[background-color,box-shadow,transform] duration-200"
             >
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               <span>Chat With Wayan on WhatsApp</span>
@@ -88,7 +88,7 @@ export function Hero() {
             <Link
               href="/custom-tour"
               prefetch={false}
-              className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-md border border-white/35 bg-ink/45 px-6 py-3 text-base font-semibold text-white backdrop-blur-xs hover:bg-white/15 transition-colors"
+              className="group inline-flex min-h-[50px] items-center justify-center gap-2 rounded-md border border-white/35 bg-ink/45 px-6 py-3 text-base font-semibold text-white backdrop-blur-xs hover:bg-white/15 hover:-translate-y-[1px] hover:shadow-md transition-[background-color,border-color,box-shadow,transform] duration-200"
             >
               <Compass
                 className="h-5 w-5 text-kamboja transition-transform duration-300 group-hover:rotate-12"

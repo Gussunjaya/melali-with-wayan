@@ -26,9 +26,9 @@ export function IslandShowcase() {
   return (
     <section
       aria-label="Bali road highlights"
-      className="border-t border-border bg-ink text-paper py-16 sm:py-24"
+      className="border-t border-border bg-ink text-paper py-11 sm:py-18"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-6 sm:space-y-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-xl space-y-2.5">
             <div className="flex items-center gap-3">
@@ -133,11 +133,10 @@ export function IslandShowcase() {
                     alt={item.image.alt}
                     fill
                     sizes="192px"
-                    className={`object-cover transition-all duration-300 ${
-                      isActive
+                    className={`object-cover transition-all duration-300 ${isActive
                         ? "opacity-100 scale-[1.03]"
                         : "opacity-60 group-hover:opacity-90"
-                    }`}
+                      }`}
                   />
                   {isActive ? (
                     <motion.div
@@ -152,9 +151,8 @@ export function IslandShowcase() {
                   ) : null}
                 </div>
                 <p
-                  className={`mt-2 truncate text-xs font-medium transition-colors ${
-                    isActive ? "text-white" : "text-paper/65 group-hover:text-paper"
-                  }`}
+                  className={`mt-2 truncate text-xs font-medium transition-colors ${isActive ? "text-white" : "text-paper/65 group-hover:text-paper"
+                    }`}
                 >
                   {String(idx + 1).padStart(2, "0")} / {item.location}
                 </p>

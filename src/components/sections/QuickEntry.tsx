@@ -5,13 +5,13 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function QuickEntry() {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-11 sm:py-18">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal>
           <div className="grid gap-6 lg:grid-cols-12">
             <Card
               tone="ink"
-              className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 space-y-8"
+              className="flex flex-col justify-between p-6 sm:p-9 lg:col-span-7 space-y-6 sm:space-y-8"
             >
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -37,7 +37,7 @@ export function QuickEntry() {
                 <Link
                   href="/custom-tour"
                   prefetch={false}
-                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-senja px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-[#933F12] transition-colors"
+                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-senja px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-[#933F12] hover:-translate-y-[1px] hover:shadow-md transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <span>Open Custom Tour Builder</span>
                   <ArrowUpRight
@@ -72,7 +72,7 @@ export function QuickEntry() {
                 <Link
                   href="/airport-transfer"
                   prefetch={false}
-                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-segara px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-segara-dark transition-colors"
+                  className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-segara px-6 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-segara-dark hover:-translate-y-[1px] hover:shadow-md transition-[background-color,box-shadow,transform] duration-200"
                 >
                   <span>Plan Airport Transfer</span>
                   <ArrowUpRight

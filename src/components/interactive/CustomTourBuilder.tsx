@@ -301,13 +301,13 @@ export function CustomTourBuilder() {
   return (
     <>
       <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-        <Card className="p-5 sm:p-7 lg:col-span-7">
+        <Card className="min-w-0 p-5 sm:p-7 lg:col-span-7">
           <InquiryWizard
             step={step}
             onNext={handleNext}
             onBack={() => setStep(1)}
             step1Content={
-              <div className="space-y-6">
+              <div className="min-w-0 space-y-6">
                 <div className="space-y-2">
                   <span className="block text-sm font-semibold text-ink">
                     Trip length
@@ -483,7 +483,7 @@ export function CustomTourBuilder() {
                 <div
                   id="custom-destinations-section"
                   tabIndex={-1}
-                  className="space-y-4 pt-1 focus:outline-none"
+                  className="min-w-0 space-y-4 pt-1 focus:outline-none"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -764,7 +764,7 @@ export function CustomTourBuilder() {
           />
         </Card>
 
-        <div className="space-y-4 lg:col-span-5 lg:sticky lg:top-24">
+        <div className="min-w-0 space-y-4 lg:col-span-5 lg:sticky lg:top-24">
           {step === 1 ? (
             <LiveWhatsAppPreview message={previewMessage} />
           ) : (

@@ -21,7 +21,7 @@ export function CtaBand({
   );
 
   return (
-    <section className="bg-ink text-paper py-16 sm:py-22 border-t border-white/10">
+    <section className="bg-ink text-paper py-12 sm:py-18 border-t border-white/10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6 space-y-4">
@@ -45,7 +45,7 @@ export function CtaBand({
                   method: "whatsapp",
                 })
               }
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-md bg-whatsapp px-6 py-3 text-base font-semibold text-white hover:bg-whatsapp-dark transition-colors"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-md bg-whatsapp px-6 py-3 text-base font-semibold text-white hover:bg-whatsapp-dark hover:-translate-y-[1px] hover:shadow-md transition-[background-color,box-shadow,transform] duration-200"
             >
               <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>Message Wayan on WhatsApp</span>
@@ -57,7 +57,7 @@ export function CtaBand({
             <Link
               href="/custom-tour"
               prefetch={false}
-              className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-md border border-white/30 px-6 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-md border border-white/30 px-6 py-3 text-base font-semibold text-white hover:bg-white/10 hover:-translate-y-[1px] hover:shadow-sm transition-[background-color,border-color,box-shadow,transform] duration-200"
             >
               Design a Custom Tour
             </Link>

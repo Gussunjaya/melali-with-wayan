@@ -90,6 +90,24 @@ test.describe("Visual & layout checks across all 6 routes", () => {
         });
         expect(brokenImages).toEqual([]);
 
+        if (route.slug === "home") {
+          const heroMetrics = await page.evaluate(() => {
+            const img = document.querySelector("[data-hero-wa] img") as HTMLImageElement | null;
+            const h1 = document.querySelector("[data-hero-wa] h1");
+            const skip = document.querySelector('a[href="#main-content"]');
+            return {
+              heroImgNaturalWidth: img?.naturalWidth ?? 0,
+              heroImgHeight: img ? img.getBoundingClientRect().height : 0,
+              h1Text: h1?.textContent ?? "",
+              hasSkipLink: Boolean(skip),
+            };
+          });
+          expect(heroMetrics.heroImgNaturalWidth).toBeGreaterThan(0);
+          expect(heroMetrics.heroImgHeight).toBeGreaterThanOrEqual(300);
+          expect(heroMetrics.h1Text).toContain("pace with");
+          expect(heroMetrics.hasSkipLink).toBe(true);
+        }
+
         const qaDir = path.join(process.cwd(), "test-results", "qa");
         fs.mkdirSync(qaDir, { recursive: true });
         await page.screenshot({
@@ -362,5 +380,34 @@ test.describe("Interactive user journeys", () => {
     );
     expect(openedUrls.length).toBe(1);
     expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
+  });
+
+  test("mobile custom tour quick preset, Preview WA sheet, and custom 404 work cleanly", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/custom-tour/", { waitUntil: "load" });
+    await page.waitForTimeout(250);
+
+    await expect(page.locator("[data-sticky-wa]")).toBeHidden();
+    await page.getByRole("button", { name: /Ubud Classics/i }).click();
+
+    const mobileBar = page.locator("[data-custom-mobile-bar]");
+    await expect(mobileBar).toBeVisible();
+    await expect(mobileBar).toContainText("3 stops");
+
+    await mobileBar.getByRole("button", { name: /Preview WA/i }).click();
+    const previewDialog = page.getByRole("dialog", {
+      name: "WhatsApp message preview",
+    });
+    await expect(previewDialog).toBeVisible();
+    await expect(previewDialog).toContainText("Your WhatsApp itinerary draft");
+    await expect(previewDialog.locator("pre")).toContainText("Tegenungan Waterfall");
+
+    await page.goto("/non-existent-bali-road/", { waitUntil: "load" });
+    await expect(page.getByText("404 / Off the Map")).toBeVisible();
+    await expect(
+      page.locator('#main-content a[href^="https://wa.me/6283142749328?text="]')
+    ).toBeVisible();
   });
 });

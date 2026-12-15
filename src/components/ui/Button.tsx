@@ -56,7 +56,8 @@ export function Button({
       whileTap={disabled || prefersReduced ? undefined : { scale: 0.98 }}
       transition={{ type: "spring", stiffness: 460, damping: 30 }}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-[-0.01em] transition-colors duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation",
+        "inline-flex items-center justify-center gap-2 rounded-md font-semibold tracking-[-0.01em] transition-[background-color,border-color,box-shadow,transform] duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed touch-manipulation",
+        !disabled && "hover:-translate-y-[1px] hover:shadow-sm",
         VARIANT_CLASSES[variant],
         SIZE_CLASSES[size],
         fullWidth && "w-full",
