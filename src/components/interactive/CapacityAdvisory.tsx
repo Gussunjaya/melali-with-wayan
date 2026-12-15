@@ -10,7 +10,7 @@ export function CapacityAdvisory({ advice }: { advice: CapacityAdvice | null }) 
     <div
       role="status"
       data-capacity-advisory={advice.level}
-      className={`rounded-2xl border p-4 ${
+      className={`rounded-lg border p-4 ${
         isCaution
           ? "border-senja/40 bg-senja/8 text-ink"
           : "border-segara/30 bg-segara/8 text-ink"

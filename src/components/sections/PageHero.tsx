@@ -1,50 +1,55 @@
-import { Check } from "lucide-react";
-
 export interface PageHeroProps {
   title: string;
   subtitle: string;
-  trustChips?: string[];
-  badge?: string;
+  kicker?: string;
+  metaItems?: string[];
 }
 
 export function PageHero({
   title,
   subtitle,
-  trustChips = [],
-  badge,
+  kicker,
+  metaItems = [],
 }: PageHeroProps) {
   return (
-    <section className="border-b border-border bg-paper-deep/65">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 sm:py-14">
-        <div className="max-w-3xl space-y-3.5">
-          {badge ? (
-            <span className="inline-flex items-center rounded-full border border-segara/25 bg-segara/10 px-3 py-1 text-xs font-semibold text-segara">
-              {badge}
-            </span>
+    <section className="border-b border-border bg-paper-deep/55">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 pb-9 sm:pt-14 sm:pb-12">
+        <div className="max-w-3xl space-y-4">
+          {kicker ? (
+            <div className="flex items-center gap-3">
+              <span className="h-px w-7 bg-segara" aria-hidden="true" />
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-segara">
+                {kicker}
+              </span>
+            </div>
           ) : null}
 
-          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
+          <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
             {title}
           </h1>
 
           <p className="max-w-2xl text-base sm:text-lg leading-relaxed text-ink-muted">
             {subtitle}
           </p>
-
-          {trustChips.length > 0 ? (
-            <ul className="flex flex-wrap gap-2 pt-1">
-              {trustChips.map((item) => (
-                <li
-                  key={item}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1.5 text-xs sm:text-sm font-medium text-ink"
-                >
-                  <Check className="h-3.5 w-3.5 text-segara" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          ) : null}
         </div>
+
+        {metaItems.length > 0 ? (
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-xs sm:text-sm font-medium text-ink">
+            {metaItems.map((item, idx) => (
+              <span key={item} className="inline-flex items-center gap-6">
+                <span>{item}</span>
+                {idx < metaItems.length - 1 ? (
+                  <span
+                    aria-hidden="true"
+                    className="text-ink-muted/50 select-none"
+                  >
+                    /
+                  </span>
+                ) : null}
+              </span>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );

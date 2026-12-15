@@ -1,8 +1,6 @@
-import { Check, Clock, Luggage, ShieldCheck } from "lucide-react";
 import { AirportTransferForm } from "@/components/interactive/AirportTransferForm";
 import { PageHero } from "@/components/sections/PageHero";
 import { ViewContentTracker } from "@/components/tracking/ViewContentTracker";
-import { Card } from "@/components/ui/Card";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -15,19 +13,19 @@ export const metadata = buildMetadata({
 
 const MEET_STEPS = [
   {
-    icon: Clock,
+    numeral: "01",
     title: "Share your flight number",
     description:
       "Wayan monitors Ngurah Rai (DPS) arrival updates and adjusts pickup timing if your flight lands early or late.",
   },
   {
-    icon: ShieldCheck,
+    numeral: "02",
     title: "Meet at Arrivals with a name sign",
     description:
       "Walk past the taxi touts to the Arrivals pickup hall. Wayan waits with a clear name sign and sends a quick WhatsApp message once you land.",
   },
   {
-    icon: Luggage,
+    numeral: "03",
     title: "Honest Suzuki APV luggage fit",
     description:
       "Up to 4 passengers with standard suitcases ride comfortably. Larger groups get an upfront space check before booking.",
@@ -42,40 +40,51 @@ export default function AirportTransferPage() {
         category="airport_transfer"
       />
       <PageHero
-        badge="Ngurah Rai Airport (DPS)"
+        kicker="Ngurah Rai Airport (DPS)"
         title="Private Bali airport pickup & drop-off"
         subtitle="Start or end your Bali trip calmly with a direct private transfer between DPS Airport and Ubud, Seminyak, Canggu, Sanur, or Uluwatu."
-        trustChips={[
+        metaItems={[
           "Direct meet & greet",
           "Flight delay tracking",
           "Quote agreed on WhatsApp",
         ]}
       />
 
-      <section className="py-10 sm:py-14">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-12">
+      <section className="py-10 sm:py-16">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-14">
           <AirportTransferForm />
 
-          <div className="grid gap-5 md:grid-cols-3 pt-4">
-            {MEET_STEPS.map((step) => {
-              const Icon = step.icon;
-              return (
-                <Card key={step.title} tone="deep" className="p-6 space-y-2.5">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-segara/12 text-segara">
-                    <Icon className="h-5 w-5" />
+          <div className="border-t border-border pt-12 space-y-8">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+              How your Ngurah Rai (DPS) pickup works
+            </h2>
+            <div className="grid divide-y divide-border border-y border-border md:grid-cols-3 md:divide-x md:divide-y-0">
+              {MEET_STEPS.map((step, idx) => (
+                <div
+                  key={step.title}
+                  className={`py-6 ${
+                    idx === 0
+                      ? "md:pr-7"
+                      : idx === MEET_STEPS.length - 1
+                      ? "md:pl-7"
+                      : "md:px-7"
+                  } space-y-2`}
+                >
+                  <span className="block font-display text-xs font-semibold tracking-[0.16em] text-segara">
+                    {step.numeral}
                   </span>
-                  <h2 className="font-display text-lg font-semibold text-ink">
+                  <h3 className="font-display text-xl font-semibold text-ink">
                     {step.title}
-                  </h2>
+                  </h3>
                   <p className="text-sm leading-relaxed text-ink-muted">
                     {step.description}
                   </p>
-                </Card>
-              );
-            })}
+                </div>
+              ))}
+            </div>
           </div>
 
-          <Card tone="paper" className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-border bg-paper-deep/65 p-6">
             <div className="space-y-1">
               <p className="font-display text-lg font-semibold text-ink">
                 Included in every DPS transfer
@@ -85,11 +94,10 @@ export default function AirportTransferPage() {
                 airport parking fee, and cold drinking water.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-segara/30 bg-segara/10 px-4 py-2 text-xs font-semibold text-segara shrink-0">
-              <Check className="h-4 w-4" />
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-segara shrink-0">
               No prepayment needed
-            </span>
-          </Card>
+            </p>
+          </div>
         </div>
       </section>
     </>

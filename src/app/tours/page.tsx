@@ -26,10 +26,10 @@ export default function ToursPage() {
         <JsonLd key={pkg.id} data={buildTouristTripSchema(pkg)} />
       ))}
       <PageHero
-        badge="Private Bali Day Tours"
+        kicker="Private Bali Day Tours"
         title="Bali tour packages from Ubud"
         subtitle="Choose a regional route below and ask Wayan for a clear vehicle quote on WhatsApp. No hidden markups, flexible departure times, and zero rushed stops."
-        trustChips={[
+        metaItems={[
           "Private AC Suzuki APV",
           "Fuel & parking included",
           "Quote first on WhatsApp",

@@ -1,6 +1,7 @@
 "use client";
 
-import { Menu, MessageCircle } from "lucide-react";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { ArrowUpRight, Menu, MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,6 +23,13 @@ const NAV_LINKS: readonly NavLink[] = [
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const next = latest > 16;
+    if (next !== scrolled) setScrolled(next);
+  });
 
   const directWaUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
@@ -30,7 +38,14 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/80 bg-paper/95 backdrop-blur-md">
+      <header
+        className={cn(
+          "sticky top-0 z-40 border-b transition-colors duration-200",
+          scrolled
+            ? "border-border bg-paper/95 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(18,33,48,0.12)]"
+            : "border-border/75 bg-paper/92 backdrop-blur-sm"
+        )}
+      >
         <div className="mx-auto flex h-16 sm:h-18 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link
             href="/"
@@ -42,13 +57,13 @@ export function Header() {
               alt="Melali With Wayan logo"
               width={44}
               height={44}
-              className="h-10 w-10 sm:h-11 sm:w-11 rounded-full object-cover border border-border shadow-xs"
+              className="h-10 w-10 sm:h-11 sm:w-11 rounded-lg object-cover border border-border transition-transform duration-300 group-hover:scale-[1.03]"
             />
             <div className="leading-tight">
               <span className="block font-display text-base sm:text-lg font-semibold text-ink tracking-tight">
                 {siteConfig.brandName}
               </span>
-              <span className="hidden sm:block text-xs text-ink-muted">
+              <span className="hidden sm:block text-[11px] uppercase tracking-[0.14em] text-ink-muted">
                 {siteConfig.tagline}
               </span>
             </div>
@@ -56,7 +71,7 @@ export function Header() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1"
+            className="hidden lg:flex items-center gap-6"
           >
             {NAV_LINKS.map((link) => {
               const active = pathname.startsWith(link.href);
@@ -66,13 +81,23 @@ export function Header() {
                   href={link.href}
                   prefetch={false}
                   className={cn(
-                    "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
-                    active
-                      ? "bg-segara/12 text-segara font-semibold"
-                      : "text-ink hover:bg-paper-deep"
+                    "group relative py-2 text-sm font-medium transition-colors",
+                    active ? "text-segara font-semibold" : "text-ink hover:text-segara"
                   )}
                 >
-                  {link.label}
+                  <span>{link.label}</span>
+                  {active ? (
+                    <motion.span
+                      layoutId="header-active-indicator"
+                      transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                      className="absolute inset-x-0 -bottom-[1px] h-[2px] bg-segara"
+                    />
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-[1px] h-[2px] origin-left scale-x-0 bg-ink/35 transition-transform duration-200 group-hover:scale-x-100"
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -90,10 +115,14 @@ export function Header() {
                   method: "whatsapp",
                 })
               }
-              className="hidden sm:inline-flex min-h-[42px] items-center gap-2 rounded-full bg-whatsapp px-4 py-2 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors shadow-xs"
+              className="group hidden sm:inline-flex min-h-[42px] items-center gap-2 rounded-md bg-whatsapp px-4 py-2 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors shadow-xs"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>WhatsApp Wayan</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             <button
@@ -101,9 +130,9 @@ export function Header() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
-              className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-paper-deep cursor-pointer"
+              className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-md border border-border bg-surface text-ink hover:bg-paper-deep cursor-pointer transition-colors"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { guideFleet } from "@/data/guide-fleet";
@@ -28,22 +28,24 @@ export function Footer() {
 
   return (
     <footer className="bg-ink text-paper border-t border-white/10">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-16">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-18">
         <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
+          <div className="md:col-span-5 space-y-5">
+            <div className="flex items-center gap-3.5">
               <Image
                 src="/images/brand/logo.jpeg"
-                alt="Melali With Wayan badge"
+                alt="Melali With Wayan mark"
                 width={52}
                 height={52}
-                className="h-13 w-13 rounded-full object-cover border border-white/20"
+                className="h-13 w-13 rounded-lg object-cover border border-white/20"
               />
               <div>
                 <p className="font-display text-xl font-semibold text-paper">
                   {siteConfig.brandName}
                 </p>
-                <p className="text-sm text-paper/75">{siteConfig.tagline}</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-paper/70">
+                  {siteConfig.tagline}
+                </p>
               </div>
             </div>
             <p className="max-w-md text-sm leading-relaxed text-paper/80">
@@ -51,48 +53,76 @@ export function Footer() {
               in Ubud, traveling in a clean, air-conditioned{" "}
               {guideFleet.vehicle.model} with zero agency middlemen.
             </p>
-            <div className="flex items-start gap-2.5 text-sm text-paper/80">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-senja-bright" />
-              <span>
-                {siteConfig.baseLocation} / {siteConfig.operatingHours}
-              </span>
-            </div>
-            <div className="flex items-start gap-2.5 text-sm text-paper/80">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-kamboja" />
-              <span>
-                Quote-based via WhatsApp. Flexible payment in cash (IDR or
-                foreign currency) or bank transfer as agreed with Wayan.
-              </span>
+            <div className="space-y-2.5 border-t border-white/12 pt-4">
+              <div className="flex items-start gap-2.5 text-sm text-paper/80">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-senja-bright"
+                  aria-hidden="true"
+                />
+                <span>
+                  {siteConfig.baseLocation} / {siteConfig.operatingHours}
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5 text-sm text-paper/80">
+                <ShieldCheck
+                  className="mt-0.5 h-4 w-4 shrink-0 text-kamboja"
+                  aria-hidden="true"
+                />
+                <span>
+                  Quote-based via WhatsApp. Flexible payment in cash (IDR or
+                  foreign currency) or bank transfer as agreed with Wayan.
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h2 className="font-display text-base font-semibold text-paper">
+          <div className="md:col-span-3 space-y-3.5">
+            <h2 className="text-xs uppercase tracking-[0.16em] font-semibold text-paper/65">
               Plan Your Ride
             </h2>
-            <ul className="space-y-2 text-sm text-paper/80">
+            <ul className="space-y-2.5 text-sm text-paper/85">
               <li>
-                <Link href="/tours" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
+                <Link
+                  href="/tours"
+                  prefetch={false}
+                  className="hover:text-white underline-offset-4 hover:underline"
+                >
                   Tour Packages
                 </Link>
               </li>
               <li>
-                <Link href="/custom-tour" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
+                <Link
+                  href="/custom-tour"
+                  prefetch={false}
+                  className="hover:text-white underline-offset-4 hover:underline"
+                >
                   Custom Tour Builder
                 </Link>
               </li>
               <li>
-                <Link href="/airport-transfer" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
+                <Link
+                  href="/airport-transfer"
+                  prefetch={false}
+                  className="hover:text-white underline-offset-4 hover:underline"
+                >
                   Airport Transfer (DPS)
                 </Link>
               </li>
               <li>
-                <Link href="/about" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
+                <Link
+                  href="/about"
+                  prefetch={false}
+                  className="hover:text-white underline-offset-4 hover:underline"
+                >
                   About Wayan &amp; Suzuki APV
                 </Link>
               </li>
               <li>
-                <Link href="/contact" prefetch={false} className="hover:text-white underline-offset-4 hover:underline">
+                <Link
+                  href="/contact"
+                  prefetch={false}
+                  className="hover:text-white underline-offset-4 hover:underline"
+                >
                   Contact &amp; FAQ
                 </Link>
               </li>
@@ -100,10 +130,12 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4 space-y-4">
-            <h2 className="font-display text-base font-semibold text-paper">
+            <h2 className="text-xs uppercase tracking-[0.16em] font-semibold text-paper/65">
               Talk Directly With Wayan
             </h2>
-            <p className="text-sm text-paper/80">{siteConfig.responsePromise}</p>
+            <p className="text-sm text-paper/80 leading-relaxed">
+              {siteConfig.responsePromise}
+            </p>
             <a
               href={directWaUrl}
               target="_blank"
@@ -115,10 +147,14 @@ export function Footer() {
                   method: "whatsapp",
                 })
               }
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors"
+              className="group inline-flex min-h-[46px] items-center gap-2 rounded-md bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors"
             >
-              <MessageCircle className="h-4 w-4" />
-              Message Wayan on WhatsApp
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Message Wayan on WhatsApp</span>
+              <ArrowUpRight
+                className="h-3.5 w-3.5 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
             </a>
 
             {activeSocials.length > 0 ? (
@@ -126,16 +162,17 @@ export function Footer() {
                 <p className="mb-2 text-xs font-medium text-paper/65">
                   Profiles &amp; Reviews
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-4">
                   {activeSocials.map((social) => (
                     <a
                       key={social.key}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium text-paper/90 hover:bg-white/10"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-paper/90 underline underline-offset-4 hover:text-white"
                     >
-                      {social.label}
+                      <span>{social.label}</span>
+                      <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                     </a>
                   ))}
                 </div>
@@ -144,7 +181,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 text-xs text-paper/65 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/12 pt-6 text-xs text-paper/65 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {siteConfig.brandName}. Ubud,
             Bali.

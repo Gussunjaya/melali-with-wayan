@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { PlaneLanding, PlaneTakeoff } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
@@ -173,30 +174,56 @@ export function AirportTransferForm() {
                 <span className="block text-sm font-semibold text-ink">
                   Transfer direction
                 </span>
-                <div className="grid gap-2.5 sm:grid-cols-2">
+                <div className="grid gap-1.5 rounded-lg bg-paper-deep p-1 sm:grid-cols-2">
                   <button
                     type="button"
                     onClick={() => setDirection("pickup")}
-                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                       direction === "pickup"
-                        ? "border-segara bg-segara text-white"
-                        : "border-border bg-surface text-ink hover:bg-paper-deep"
+                        ? "text-white"
+                        : "text-ink hover:bg-surface/60"
                     }`}
                   >
-                    <PlaneLanding className="h-4 w-4" />
-                    Airport Pickup (DPS to Hotel)
+                    {direction === "pickup" ? (
+                      <motion.span
+                        layoutId="airport-direction"
+                        transition={{
+                          type: "spring",
+                          stiffness: 450,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                      />
+                    ) : null}
+                    <PlaneLanding className="relative z-10 h-4 w-4" aria-hidden="true" />
+                    <span className="relative z-10">
+                      Airport Pickup (DPS to Hotel)
+                    </span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setDirection("dropoff")}
-                    className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                       direction === "dropoff"
-                        ? "border-segara bg-segara text-white"
-                        : "border-border bg-surface text-ink hover:bg-paper-deep"
+                        ? "text-white"
+                        : "text-ink hover:bg-surface/60"
                     }`}
                   >
-                    <PlaneTakeoff className="h-4 w-4" />
-                    Airport Drop-off (Hotel to DPS)
+                    {direction === "dropoff" ? (
+                      <motion.span
+                        layoutId="airport-direction"
+                        transition={{
+                          type: "spring",
+                          stiffness: 450,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                      />
+                    ) : null}
+                    <PlaneTakeoff className="relative z-10 h-4 w-4" aria-hidden="true" />
+                    <span className="relative z-10">
+                      Airport Drop-off (Hotel to DPS)
+                    </span>
                   </button>
                 </div>
               </div>

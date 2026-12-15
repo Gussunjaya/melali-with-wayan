@@ -6,10 +6,11 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const TONE_CLASSES = {
-  surface: "bg-surface border border-border text-ink shadow-[0_8px_28px_-8px_rgba(21,37,56,0.08)]",
+  surface:
+    "bg-surface border border-border text-ink shadow-[0_10px_30px_-10px_rgba(18,33,48,0.08)]",
   paper: "bg-paper border border-border text-ink",
   deep: "bg-paper-deep border border-border text-ink",
-  ink: "bg-ink border border-white/10 text-paper",
+  ink: "bg-ink border border-white/12 text-paper",
 };
 
 export function Card({
@@ -19,7 +20,7 @@ export function Card({
   ...props
 }: CardProps) {
   return (
-    <div className={cn("rounded-2xl", TONE_CLASSES[tone], className)} {...props}>
+    <div className={cn("rounded-xl", TONE_CLASSES[tone], className)} {...props}>
       {children}
     </div>
   );

@@ -1,9 +1,10 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Sparkles } from "lucide-react";
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
 import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Stepper } from "@/components/ui/Stepper";
@@ -86,6 +87,7 @@ export function CustomTourBuilder() {
   const [step2Errors, setStep2Errors] = useState<Record<string, string>>({});
   const [attempted1, setAttempted1] = useState(false);
   const [attempted2, setAttempted2] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   const todayIso = useMemo(() => {
     const d = new Date();
@@ -227,39 +229,63 @@ export function CustomTourBuilder() {
           onBack={() => setStep(1)}
           step1Content={
             <div className="space-y-6">
-              {/* Trip length toggle */}
               <div className="space-y-2">
                 <span className="block text-sm font-semibold text-ink">
                   Trip length
                 </span>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-1.5 rounded-lg bg-paper-deep p-1">
                   <button
                     type="button"
                     onClick={() => {
                       setTripType("single");
                       if (attempted1) validateStep1({ tripType: "single" });
                     }}
-                    className={`min-h-[46px] rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                       tripType === "single"
-                        ? "border-segara bg-segara text-white"
-                        : "border-border bg-surface text-ink hover:bg-paper-deep"
+                        ? "text-white"
+                        : "text-ink hover:bg-surface/60"
                     }`}
                   >
-                    Single-Day Tour
+                    {tripType === "single" ? (
+                      <motion.span
+                        layoutId="custom-trip-type"
+                        transition={{
+                          type: "spring",
+                          stiffness: 450,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                      />
+                    ) : null}
+                    <span className="relative z-10">Single-Day Tour</span>
                   </button>
+
                   <button
                     type="button"
                     onClick={() => {
                       setTripType("multi");
                       if (attempted1) validateStep1({ tripType: "multi" });
                     }}
-                    className={`min-h-[46px] rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
+                    className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                       tripType === "multi"
-                        ? "border-segara bg-segara text-white"
-                        : "border-border bg-surface text-ink hover:bg-paper-deep"
+                        ? "text-white"
+                        : "text-ink hover:bg-surface/60"
                     }`}
                   >
-                    Multi-Day (Consecutive)
+                    {tripType === "multi" ? (
+                      <motion.span
+                        layoutId="custom-trip-type"
+                        transition={{
+                          type: "spring",
+                          stiffness: 450,
+                          damping: 32,
+                        }}
+                        className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                      />
+                    ) : null}
+                    <span className="relative z-10">
+                      Multi-Day (Consecutive)
+                    </span>
                   </button>
                 </div>
               </div>
@@ -314,21 +340,42 @@ export function CustomTourBuilder() {
                 />
               </div>
 
-              {/* Duration preference */}
               <div className="space-y-2">
                 <span className="block text-sm font-semibold text-ink">
                   Daily duration preference
                 </span>
-                <div className="flex flex-wrap gap-2">
-                  {(["half", "full", "flexible"] as const).map((pref) => (
-                    <Chip
-                      key={pref}
-                      active={duration === pref}
-                      onClick={() => setDuration(pref)}
-                    >
-                      {DURATION_LABELS[pref]}
-                    </Chip>
-                  ))}
+                <div className="grid grid-cols-3 gap-1.5 rounded-lg bg-paper-deep p-1">
+                  {(["half", "full", "flexible"] as const).map((pref) => {
+                    const active = duration === pref;
+                    return (
+                      <button
+                        key={pref}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setDuration(pref)}
+                        className={`relative min-h-[40px] rounded-md px-2.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? "text-white"
+                            : "text-ink hover:bg-surface/60"
+                        }`}
+                      >
+                        {active ? (
+                          <motion.span
+                            layoutId="custom-duration"
+                            transition={{
+                              type: "spring",
+                              stiffness: 450,
+                              damping: 32,
+                            }}
+                            className="absolute inset-0 rounded-md bg-segara shadow-xs"
+                          />
+                        ) : null}
+                        <span className="relative z-10">
+                          {DURATION_LABELS[pref]}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -352,13 +399,11 @@ export function CustomTourBuilder() {
                 />
               </Field>
 
-              {/* Route Zone Indicator */}
               <RouteZoneIndicator
                 analysis={routeAnalysis}
                 onSwitchToFullDay={() => setDuration("full")}
               />
 
-              {/* Destination selector grouped by zone */}
               <div
                 id="custom-destinations-section"
                 tabIndex={-1}
@@ -366,8 +411,26 @@ export function CustomTourBuilder() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-ink">
-                      Choose destinations ({selectedIds.length} selected)
+                    <h3 className="font-display text-lg font-semibold text-ink flex items-center gap-2">
+                      <span>Choose destinations</span>
+                      <span className="inline-flex items-center gap-1 rounded-md border border-border bg-paper-deep px-2 py-0.5 font-sans text-xs font-semibold text-segara tabular-nums">
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          <motion.span
+                            key={selectedIds.length}
+                            initial={
+                              prefersReduced ? { opacity: 0 } : { y: 6, opacity: 0 }
+                            }
+                            animate={{ y: 0, opacity: 1 }}
+                            exit={
+                              prefersReduced ? { opacity: 0 } : { y: -6, opacity: 0 }
+                            }
+                            transition={{ duration: 0.14 }}
+                          >
+                            {selectedIds.length}
+                          </motion.span>
+                        </AnimatePresence>
+                        <span>selected</span>
+                      </span>
                     </h3>
                     <p className="text-xs text-ink-muted">
                       Grouped by Bali region so you can combine nearby stops.
@@ -384,17 +447,40 @@ export function CustomTourBuilder() {
                   ) : null}
                 </div>
 
-                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter destinations by category">
-                  {CATEGORIES.map((cat) => (
-                    <Chip
-                      key={cat}
-                      active={categoryFilter === cat}
-                      onClick={() => setCategoryFilter(cat)}
-                      className="min-h-[36px] px-3 py-1 text-xs"
-                    >
-                      {cat}
-                    </Chip>
-                  ))}
+                <div
+                  className="flex flex-wrap gap-1.5 border-b border-border/70 pb-3"
+                  role="group"
+                  aria-label="Filter destinations by category"
+                >
+                  {CATEGORIES.map((cat) => {
+                    const active = categoryFilter === cat;
+                    return (
+                      <button
+                        key={cat}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setCategoryFilter(cat)}
+                        className={`relative min-h-[36px] rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                          active
+                            ? "text-white"
+                            : "text-ink hover:bg-paper-deep border border-border bg-surface"
+                        }`}
+                      >
+                        {active ? (
+                          <motion.span
+                            layoutId="custom-category"
+                            transition={{
+                              type: "spring",
+                              stiffness: 450,
+                              damping: 32,
+                            }}
+                            className="absolute inset-0 rounded-md bg-ink"
+                          />
+                        ) : null}
+                        <span className="relative z-10">{cat}</span>
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {attempted1 && step1Errors.destinations ? (
@@ -403,7 +489,7 @@ export function CustomTourBuilder() {
                   </p>
                 ) : null}
 
-                <div className="space-y-5">
+                <div className="space-y-6">
                   {ZONE_ORDER.map((zone) => {
                     const items = customDestinations.filter(
                       (d) =>
@@ -415,42 +501,64 @@ export function CustomTourBuilder() {
 
                     return (
                       <div key={zone} className="space-y-2.5">
-                        <h4 className="text-sm font-semibold text-segara border-b border-border/70 pb-1">
+                        <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-segara border-b border-border/70 pb-1.5">
                           {ZONE_LABELS[zone]}
                         </h4>
-                        <div className="grid gap-2 sm:grid-cols-2">
+                        <div className="grid gap-2.5 sm:grid-cols-2">
                           {items.map((dest) => {
                             const selected = selectedIds.includes(dest.id);
                             return (
-                              <button
+                              <motion.button
                                 key={dest.id}
                                 type="button"
                                 aria-pressed={selected}
+                                whileTap={
+                                  prefersReduced ? undefined : { scale: 0.985 }
+                                }
                                 onClick={() => toggleDestination(dest.id)}
-                                className={`flex items-start gap-2.5 rounded-xl border p-3 text-left transition-colors cursor-pointer min-h-[48px] ${
+                                className={`flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer min-h-[64px] ${
                                   selected
-                                    ? "border-segara bg-segara/10"
-                                    : "border-border bg-surface hover:bg-paper-deep/70"
+                                    ? "border-segara bg-segara/8 shadow-xs"
+                                    : "border-border bg-surface hover:bg-paper-deep/65"
                                 }`}
                               >
-                                <span
-                                  className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                                <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-paper-deep">
+                                  <Image
+                                    src={dest.image.src}
+                                    alt={dest.image.alt}
+                                    fill
+                                    sizes="48px"
+                                    className="object-cover"
+                                  />
+                                </div>
+
+                                <span className="min-w-0 flex-1">
+                                  <span className="block text-sm font-semibold text-ink leading-snug">
+                                    {dest.name}
+                                  </span>
+                                  <span className="block text-xs text-ink-muted line-clamp-2">
+                                    {dest.category} / {dest.shortNote}
+                                  </span>
+                                </span>
+
+                                <motion.span
+                                  animate={{
+                                    scale: selected && !prefersReduced ? 1.05 : 1,
+                                  }}
+                                  transition={{
+                                    type: "spring",
+                                    stiffness: 500,
+                                    damping: 26,
+                                  }}
+                                  className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors ${
                                     selected
                                       ? "border-segara bg-segara text-white"
                                       : "border-border bg-paper text-transparent"
                                   }`}
                                 >
-                                  <Check className="h-3.5 w-3.5" />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="block text-sm font-semibold text-ink">
-                                    {dest.name}
-                                  </span>
-                                  <span className="block text-xs text-ink-muted">
-                                    {dest.category} / {dest.shortNote}
-                                  </span>
-                                </span>
-                              </button>
+                                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                                </motion.span>
+                              </motion.button>
                             );
                           })}
                         </div>
@@ -504,7 +612,7 @@ export function CustomTourBuilder() {
         ) : (
           <Card tone="deep" className="p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-segara">
-              <Sparkles className="h-4 w-4" />
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
               <p className="text-sm font-semibold">Almost done</p>
             </div>
             <p className="text-sm text-ink-muted">

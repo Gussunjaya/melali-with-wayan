@@ -39,9 +39,9 @@ export function ContactStep({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper-deep cursor-pointer min-h-[40px]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper-deep cursor-pointer min-h-[40px] transition-colors"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Edit trip
         </button>
       </div>

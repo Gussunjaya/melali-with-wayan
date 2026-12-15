@@ -2,7 +2,7 @@ import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes 
 import { cn } from "@/lib/cn";
 
 const BASE_CONTROL =
-  "w-full rounded-xl border bg-surface px-3.5 py-2.5 min-h-[44px] text-base text-ink placeholder:text-ink-muted/65 transition-colors focus:border-segara focus:outline-none";
+  "w-full rounded-lg border bg-surface px-3.5 py-2.5 min-h-[44px] text-base text-ink placeholder:text-ink-muted/65 transition-colors focus:border-segara focus:outline-none";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   hasError?: boolean;
