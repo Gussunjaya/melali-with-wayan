@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import type { ConversionCategory } from "@/data/types";
@@ -42,29 +43,29 @@ export function InquiryWizard({
   contentName,
   validateAndPrepare,
 }: InquiryWizardProps) {
+  const prefersReduced = useReducedMotion();
+
   return (
-    <div className="space-y-5">
-      <div className="flex items-center gap-3" aria-label="Inquiry progress">
-        <div
-          className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
-            step === 1
-              ? "bg-segara text-white"
-              : "bg-segara/12 text-segara"
-          }`}
-        >
-          <span>1</span>
-          <span>Trip details</span>
+    <div className="space-y-6">
+      <div className="space-y-2.5" aria-label="Inquiry progress">
+        <div className="flex items-center justify-between text-xs font-semibold">
+          <span className={step === 1 ? "text-segara" : "text-ink-muted"}>
+            01 / Trip details
+          </span>
+          <span className={step === 2 ? "text-segara" : "text-ink-muted"}>
+            02 / Your details &amp; send
+          </span>
         </div>
-        <div className="h-px flex-1 bg-border" />
-        <div
-          className={`flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${
-            step === 2
-              ? "bg-segara text-white"
-              : "bg-paper-deep text-ink-muted"
-          }`}
-        >
-          <span>2</span>
-          <span>Your details &amp; send</span>
+        <div className="relative h-1 w-full overflow-hidden rounded-sm bg-paper-deep">
+          <motion.div
+            initial={false}
+            animate={{ width: step === 1 ? "50%" : "100%" }}
+            transition={{
+              duration: prefersReduced ? 0.1 : 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="h-full bg-segara"
+          />
         </div>
       </div>
 

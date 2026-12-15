@@ -19,17 +19,17 @@ export default function CustomTourPage() {
         category="custom_tour"
       />
       <PageHero
-        badge="Single-Day & Multi-Day"
+        kicker="Single-Day & Multi-Day"
         title="Custom Bali tour builder"
         subtitle="Pick your Bali wishlist across Ubud, South, East, North, or West Bali. Check how smoothly your stops fit together, then send your plan to Wayan for a quote."
-        trustChips={[
+        metaItems={[
           "Single-day or multi-day",
           "Live Bali Route Zone check",
           "Pay Wayan directly in cash or transfer",
         ]}
       />
 
-      <section className="py-10 sm:py-14">
+      <section className="py-10 sm:py-16">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <CustomTourBuilder />
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, ExternalLink, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, MessageCircle } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { siteConfig } from "@/data/site-config";
 import { trackConversion } from "@/lib/meta-pixel";
@@ -26,21 +26,32 @@ export function ContactPanel() {
 
   return (
     <div className="grid gap-6 md:grid-cols-2 pt-8">
-      <Card tone="deep" className="p-6 space-y-4">
-        <h2 className="font-display text-2xl font-semibold text-ink">
-          Direct WhatsApp &amp; hours
-        </h2>
+      <Card tone="deep" className="p-6 sm:p-7 space-y-5">
+        <div className="space-y-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-segara">
+            Direct Contact
+          </p>
+          <h2 className="font-display text-2xl font-semibold text-ink">
+            Direct WhatsApp &amp; hours
+          </h2>
+        </div>
 
         <div className="space-y-2.5 text-sm text-ink-muted">
           <p className="flex items-start gap-2.5">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-segara" />
+            <MapPin
+              className="mt-0.5 h-4 w-4 shrink-0 text-segara"
+              aria-hidden="true"
+            />
             <span>
               Base location:{" "}
               <strong className="text-ink">{siteConfig.baseLocation}</strong>
             </span>
           </p>
           <p className="flex items-start gap-2.5">
-            <Clock className="mt-0.5 h-4 w-4 shrink-0 text-segara" />
+            <Clock
+              className="mt-0.5 h-4 w-4 shrink-0 text-segara"
+              aria-hidden="true"
+            />
             <span>{siteConfig.operatingHours}</span>
           </p>
           <p>{siteConfig.responsePromise}</p>
@@ -57,10 +68,14 @@ export function ContactPanel() {
               method: "whatsapp",
             })
           }
-          className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors"
+          className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-whatsapp px-5 py-2.5 text-sm font-semibold text-white hover:bg-whatsapp-dark transition-colors"
         >
-          <MessageCircle className="h-4 w-4" />
-          Open WhatsApp Chat
+          <MessageCircle className="h-4 w-4" aria-hidden="true" />
+          <span>Open WhatsApp Chat</span>
+          <ArrowUpRight
+            className="h-3.5 w-3.5 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            aria-hidden="true"
+          />
         </a>
 
         {activeSocials.length > 0 ? (
@@ -68,17 +83,17 @@ export function ContactPanel() {
             <p className="text-xs font-semibold text-ink">
               Social &amp; review profiles
             </p>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-4">
               {activeSocials.map((item) => (
                 <a
                   key={item.key}
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-paper"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-segara underline underline-offset-4 hover:text-segara-dark"
                 >
                   <span>{item.label}</span>
-                  <ExternalLink className="h-3 w-3" />
+                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -100,10 +115,10 @@ export function ContactPanel() {
             href="https://www.google.com/maps/search/?api=1&query=Ubud,Bali,Indonesia"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-segara hover:underline shrink-0"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-segara hover:underline underline-offset-4 shrink-0"
           >
-            Open in Maps
-            <ExternalLink className="h-3.5 w-3.5" />
+            <span>Open in Maps</span>
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
         <div className="relative h-64 w-full bg-paper-deep">

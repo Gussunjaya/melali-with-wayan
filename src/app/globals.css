@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #F8F4EC;
-  --color-paper-deep: #EFE8DA;
-  --color-surface: #FFFDF9;
-  --color-border: #DDD3C1;
-  --color-ink: #152538;
-  --color-ink-muted: #445364;
-  --color-segara: #185E5B;
-  --color-segara-dark: #114745;
-  --color-senja: #B4531A;
-  --color-senja-bright: #D97E2B;
-  --color-kamboja: #E5B94E;
+  --color-paper: #F4EFE6;
+  --color-paper-deep: #E8E0D1;
+  --color-surface: #FAF7F0;
+  --color-border: #D6CCB9;
+  --color-ink: #122130;
+  --color-ink-muted: #465564;
+  --color-segara: #165A56;
+  --color-segara-dark: #0E403D;
+  --color-senja: #B04E18;
+  --color-senja-bright: #DC8234;
+  --color-kamboja: #D4A53C;
   --color-whatsapp: #15803D;
   --color-whatsapp-dark: #166534;
   --color-danger: #B91C1C;
@@ -34,8 +34,28 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(22, 90, 86, 0.18);
+    color: var(--color-ink);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-segara);
     outline-offset: 2px;
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

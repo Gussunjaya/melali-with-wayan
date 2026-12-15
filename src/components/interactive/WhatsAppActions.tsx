@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -30,6 +31,7 @@ export function WhatsAppActions({
 }: WhatsAppActionsProps) {
   const { showToast } = useToast();
   const [copied, setCopied] = useState(false);
+  const prefersReduced = useReducedMotion();
 
   const dispatchLead = (
     method: "whatsapp" | "copy",
@@ -67,7 +69,6 @@ export function WhatsAppActions({
     const result = validateAndPrepare();
     if (!result.ok || !result.contact) return;
 
-    // Fire email & tracking synchronously on user gesture, copy text cleanly
     dispatchLead("copy", result.message, result.contact, result.botcheck);
 
     const ok = await copyText(result.message);
@@ -92,7 +93,7 @@ export function WhatsAppActions({
           fullWidth
           onClick={handleOpenWhatsApp}
         >
-          <MessageCircle className="h-5 w-5" />
+          <MessageCircle className="h-5 w-5" aria-hidden="true" />
           Send on WhatsApp
         </Button>
 
@@ -102,17 +103,33 @@ export function WhatsAppActions({
           fullWidth
           onClick={handleCopy}
         >
-          {copied ? (
-            <>
-              <Check className="h-4 w-4 text-segara" />
-              Copied to Clipboard
-            </>
-          ) : (
-            <>
-              <Copy className="h-4 w-4" />
-              Copy Message
-            </>
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {copied ? (
+              <motion.span
+                key="copied"
+                initial={{ opacity: 0, y: prefersReduced ? 0 : 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: prefersReduced ? 0 : -4 }}
+                transition={{ duration: 0.16 }}
+                className="inline-flex items-center gap-2 text-segara"
+              >
+                <Check className="h-4 w-4" aria-hidden="true" />
+                <span>Copied to Clipboard</span>
+              </motion.span>
+            ) : (
+              <motion.span
+                key="copy"
+                initial={{ opacity: 0, y: prefersReduced ? 0 : 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: prefersReduced ? 0 : -4 }}
+                transition={{ duration: 0.16 }}
+                className="inline-flex items-center gap-2"
+              >
+                <Copy className="h-4 w-4" aria-hidden="true" />
+                <span>Copy Message</span>
+              </motion.span>
+            )}
+          </AnimatePresence>
         </Button>
       </div>
       <p className="text-center text-xs text-ink-muted">

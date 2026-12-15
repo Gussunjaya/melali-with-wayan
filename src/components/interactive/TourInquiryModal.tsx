@@ -171,11 +171,11 @@ function TourInquiryModalBody({
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 24 }}
-        transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-paper p-5 sm:p-7 shadow-2xl border border-border"
+        initial={{ opacity: 0, y: 28, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 20, scale: 0.98 }}
+        transition={{ type: "spring", stiffness: 340, damping: 32 }}
+        className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-xl bg-paper p-5 sm:p-7 shadow-2xl border border-border"
       >
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-border pb-4">
           <div>
@@ -193,9 +193,9 @@ function TourInquiryModalBody({
             type="button"
             onClick={onClose}
             aria-label="Close quote drawer"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-ink hover:bg-paper-deep cursor-pointer"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink hover:bg-paper-deep cursor-pointer transition-colors"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 

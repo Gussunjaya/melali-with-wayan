@@ -2,6 +2,7 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { FeaturedTours } from "@/components/sections/FeaturedTours";
 import { FleetShowcase } from "@/components/sections/FleetShowcase";
 import { Hero } from "@/components/sections/Hero";
+import { IslandShowcase } from "@/components/sections/IslandShowcase";
 import { QuickEntry } from "@/components/sections/QuickEntry";
 import { TestimonialGrid } from "@/components/sections/TestimonialGrid";
 import { TrustStrip } from "@/components/sections/TrustStrip";
@@ -23,6 +24,7 @@ export default function HomePage() {
       <TrustStrip />
       <WayanIntro />
       <FeaturedTours />
+      <IslandShowcase />
       <QuickEntry />
       <FleetShowcase />
       <TestimonialGrid

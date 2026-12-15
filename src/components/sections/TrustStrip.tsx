@@ -1,25 +1,23 @@
-import { CarFront, Handshake, MapPin, Wallet } from "lucide-react";
-
 const TRUST_ITEMS = [
   {
-    icon: Handshake,
+    numeral: "01",
     title: "Direct With Wayan",
     detail: "Message the person driving you, with zero agency markups.",
   },
   {
-    icon: MapPin,
-    title: "Ubud-Based Local Sense",
-    detail: "Practical route timing around Bali traffic and ceremonies.",
+    numeral: "02",
+    title: "Ubud Route Sense",
+    detail: "Practical timing around Bali traffic, sunrise gates, and temple ceremonies.",
   },
   {
-    icon: CarFront,
+    numeral: "03",
     title: "Private Suzuki APV",
-    detail: "Clean, dual-AC cabin with bottled water and phone chargers.",
+    detail: "Clean, dual-AC cabin with bottled water and USB phone chargers.",
   },
   {
-    icon: Wallet,
-    title: "Flexible Off-Site Payment",
-    detail: "Quote via WhatsApp; pay in cash (IDR/foreign) or bank transfer.",
+    numeral: "04",
+    title: "Pay Directly Off-Site",
+    detail: "Agree on your quote on WhatsApp, then pay in cash or bank transfer.",
   },
 ] as const;
 
@@ -29,26 +27,30 @@ export function TrustStrip() {
       aria-label="Why travelers choose Melali With Wayan"
       className="border-b border-border bg-surface"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-8">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {TRUST_ITEMS.map((item) => {
-            const Icon = item.icon;
-            return (
-              <div key={item.title} className="flex items-start gap-3">
-                <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-segara/10 text-segara">
-                  <Icon className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="text-sm font-semibold text-ink">
-                    {item.title}
-                  </h2>
-                  <p className="mt-0.5 text-xs sm:text-sm leading-snug text-ink-muted">
-                    {item.detail}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          {TRUST_ITEMS.map((item, idx) => (
+            <div
+              key={item.title}
+              className={`py-6 sm:py-7 ${
+                idx === 0
+                  ? "lg:pr-6"
+                  : idx === TRUST_ITEMS.length - 1
+                  ? "lg:pl-6"
+                  : "lg:px-6"
+              } ${idx % 2 === 0 ? "sm:pr-6 lg:pr-6" : "sm:pl-6 lg:pl-6"}`}
+            >
+              <span className="block font-display text-xs font-semibold tracking-[0.16em] text-segara">
+                {item.numeral}
+              </span>
+              <h2 className="mt-1.5 text-base font-semibold text-ink">
+                {item.title}
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-ink-muted">
+                {item.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

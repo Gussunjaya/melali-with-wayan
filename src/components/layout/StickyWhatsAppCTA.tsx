@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site-config";
 import { trackConversion } from "@/lib/meta-pixel";
@@ -9,6 +9,7 @@ import { useSubmitZoneVisible } from "./useSubmitZoneVisible";
 
 export function StickyWhatsAppCTA() {
   const submitZoneVisible = useSubmitZoneVisible();
+  const prefersReduced = useReducedMotion();
 
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
@@ -19,9 +20,9 @@ export function StickyWhatsAppCTA() {
     <AnimatePresence>
       {!submitZoneVisible ? (
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 16 }}
+          exit={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
           transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           className="fixed bottom-4 right-4 z-30 md:hidden pb-[env(safe-area-inset-bottom)]"
           data-sticky-wa
@@ -37,9 +38,9 @@ export function StickyWhatsAppCTA() {
                 method: "whatsapp",
               })
             }
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-whatsapp px-5 py-3 text-sm font-semibold text-white shadow-lg ring-2 ring-paper hover:bg-whatsapp-dark"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/20 bg-whatsapp px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-6px_rgba(18,33,48,0.45)] hover:bg-whatsapp-dark transition-colors"
           >
-            <MessageCircle className="h-4 w-4" />
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Chat With Wayan</span>
           </a>
         </motion.div>
