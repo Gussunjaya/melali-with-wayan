@@ -20,10 +20,13 @@ export function Hero() {
   );
 
   return (
-    <section className="relative flex min-h-[78vh] sm:min-h-[84vh] flex-col justify-between overflow-hidden bg-ink text-paper">
+    <section
+      data-hero-wa
+      className="relative flex min-h-[78vh] sm:min-h-[84vh] flex-col justify-between overflow-hidden bg-ink text-paper"
+    >
       <ParallaxImage className="absolute inset-0" offset={32}>
         <Image
-          src="/images/hero/ubud-terraces.jpg"
+          src="/images/hero/ubud-terraces.webp"
           alt="Terraced green rice fields and palm trees in Ubud, Bali"
           fill
           priority

@@ -109,6 +109,7 @@ export function LineReveal({
             className={cn("block", lineClassName)}
           >
             {line}
+            {idx < lines.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}
@@ -139,7 +140,7 @@ export function ParallaxImage({
     <div ref={ref} className={cn("relative overflow-hidden", className)}>
       <motion.div
         style={prefersReduced ? undefined : { y }}
-        className="h-full w-full will-change-transform scale-[1.08]"
+        className="relative h-full w-full will-change-transform scale-[1.08]"
       >
         {children}
       </motion.div>

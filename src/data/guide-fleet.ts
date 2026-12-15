@@ -8,7 +8,7 @@ export const guideFleet: GuideAndFleetProfile = {
   languages: ["English (Fluent)", "Indonesian", "Balinese"],
   // PLACEHOLDER: Replace with a real smiling portrait of Wayan
   portrait: {
-    src: "/images/about/wayan-placeholder.jpg",
+    src: "/images/about/wayan-placeholder.webp",
     alt: "Wayan, your local private driver and tour guide in Ubud, Bali",
     width: 960,
     height: 638,
@@ -44,10 +44,10 @@ export const guideFleet: GuideAndFleetProfile = {
     model: "Suzuki APV",
     // PLACEHOLDER: Replace with a real photo of Wayan's Suzuki APV
     photo: {
-      src: "/images/about/apv-placeholder.jpg",
+      src: "/images/about/apv-placeholder.webp",
       alt: "Clean, air-conditioned Suzuki APV private tour car in Bali",
-      width: 1280,
-      height: 794,
+      width: 960,
+      height: 596,
     },
     dayTourOptimalPax: 5,
     dayTourMaxComfortPax: 6,

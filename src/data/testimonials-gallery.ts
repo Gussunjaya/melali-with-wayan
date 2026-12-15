@@ -59,10 +59,10 @@ export const galleryImages: GalleryItem[] = [
     caption: "Morning light over Bali's highland temple tiers",
     location: "Karangasem, East Bali",
     image: {
-      src: "/images/gallery/guest-1.jpg",
+      src: "/images/gallery/guest-1.webp",
       alt: "Balinese temple tiers in East Bali",
-      width: 1000,
-      height: 667,
+      width: 800,
+      height: 534,
     },
   },
   {
@@ -70,10 +70,10 @@ export const galleryImages: GalleryItem[] = [
     caption: "Quiet morning walks through Ubud's hills and palaces",
     location: "Ubud, Central Bali",
     image: {
-      src: "/images/gallery/guest-2.jpg",
+      src: "/images/gallery/guest-2.webp",
       alt: "Morning views in Ubud, Bali",
-      width: 1000,
-      height: 667,
+      width: 800,
+      height: 534,
     },
   },
   {
@@ -81,10 +81,10 @@ export const galleryImages: GalleryItem[] = [
     caption: "Golden hour along Bali's southern bays",
     location: "Jimbaran & Uluwatu",
     image: {
-      src: "/images/gallery/guest-3.jpg",
+      src: "/images/gallery/guest-3.webp",
       alt: "Warm sunset light on Bali's southern coast",
-      width: 1000,
-      height: 667,
+      width: 800,
+      height: 534,
     },
   },
   {
@@ -92,10 +92,10 @@ export const galleryImages: GalleryItem[] = [
     caption: "Calm royal temple gardens and lotus moats",
     location: "Mengwi, West Bali",
     image: {
-      src: "/images/gallery/guest-4.jpg",
+      src: "/images/gallery/guest-4.webp",
       alt: "Traditional Balinese temple garden and moat",
-      width: 1000,
-      height: 667,
+      width: 800,
+      height: 534,
     },
   },
   {
@@ -103,10 +103,10 @@ export const galleryImages: GalleryItem[] = [
     caption: "Misty mountain air around the Bedugul caldera lakes",
     location: "Bedugul, North Bali",
     image: {
-      src: "/images/gallery/guest-5.jpg",
+      src: "/images/gallery/guest-5.webp",
       alt: "Northern Bali mountain lake scenery",
-      width: 1000,
-      height: 667,
+      width: 800,
+      height: 534,
     },
   },
   {
@@ -114,10 +114,10 @@ export const galleryImages: GalleryItem[] = [
     caption: "Traditional Balinese dance & cultural storytelling",
     location: "Ubud & Uluwatu",
     image: {
-      src: "/images/gallery/guest-6.jpg",
+      src: "/images/gallery/guest-6.webp",
       alt: "Balinese cultural performance",
-      width: 1000,
-      height: 667,
+      width: 800,
+      height: 534,
     },
   },
 ];

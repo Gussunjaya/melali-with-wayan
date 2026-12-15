@@ -35,7 +35,7 @@ export function LiveWhatsAppPreview({
       <div className="flex items-center justify-between gap-3 bg-[#104441] px-4 py-3 text-white">
         <div className="flex min-w-0 items-center gap-3">
           <Image
-            src="/images/brand/logo.jpeg"
+            src="/images/brand/logo.webp"
             alt="Wayan avatar"
             width={36}
             height={36}

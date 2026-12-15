@@ -53,7 +53,7 @@ export function Header() {
             className="flex items-center gap-3 min-w-0 shrink-0 group"
           >
             <Image
-              src="/images/brand/logo.jpeg"
+              src="/images/brand/logo.webp"
               alt="Melali With Wayan logo"
               width={44}
               height={44}
