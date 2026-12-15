@@ -65,9 +65,8 @@ export function FaqAccordion() {
                             {item.question}
                           </span>
                           <Plus
-                            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${
-                              isOpen ? "rotate-45 text-segara" : ""
-                            }`}
+                            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${isOpen ? "rotate-45 text-segara" : ""
+                              }`}
                             aria-hidden="true"
                           />
                         </button>

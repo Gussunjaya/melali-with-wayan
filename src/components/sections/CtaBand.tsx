@@ -24,7 +24,7 @@ export function CtaBand({
     <section className="bg-ink text-paper py-16 sm:py-22 border-t border-white/10">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-6 space-y-4">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-kamboja" aria-hidden="true" />
               <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-kamboja">
@@ -39,7 +39,7 @@ export function CtaBand({
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row lg:col-span-5 lg:justify-end gap-3">
+          <div className="flex flex-col sm:flex-row lg:col-span-6 lg:justify-end gap-3">
             <a
               href={waUrl}
               target="_blank"
@@ -51,19 +51,19 @@ export function CtaBand({
                   method: "whatsapp",
                 })
               }
-              className="group inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-whatsapp px-6 py-3 text-base font-semibold text-white hover:bg-whatsapp-dark transition-colors"
+              className="group inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-md bg-whatsapp px-6 py-3 text-base font-semibold text-white hover:bg-whatsapp-dark transition-colors"
             >
-              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>Message Wayan on WhatsApp</span>
               <ArrowUpRight
-                className="h-4 w-4 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                className="h-4 w-4 shrink-0 opacity-80 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />
             </a>
             <Link
               href="/custom-tour"
               prefetch={false}
-              className="inline-flex min-h-[48px] items-center justify-center rounded-md border border-white/30 px-6 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex min-h-[48px] items-center justify-center whitespace-nowrap rounded-md border border-white/30 px-6 py-3 text-base font-semibold text-white hover:bg-white/10 transition-colors"
             >
               Design a Custom Tour
             </Link>

@@ -111,11 +111,10 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
                         href={item.href}
                         prefetch={false}
                         onClick={onClose}
-                        className={`flex min-h-[48px] items-center justify-between px-2 text-base font-medium transition-colors ${
-                          active
+                        className={`flex min-h-[48px] items-center justify-between px-2 text-base font-medium transition-colors ${active
                             ? "text-segara font-semibold"
                             : "text-ink hover:text-segara"
-                        }`}
+                          }`}
                       >
                         <span>{item.label}</span>
                         {active ? (

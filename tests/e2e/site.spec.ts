@@ -68,6 +68,17 @@ test.describe("Visual & layout checks across all 6 routes", () => {
         );
         expect(overflow).toBe(false);
 
+        const textDashes = await page.evaluate(() => {
+          const text = document.body.innerText ?? "";
+          return text.match(/[\u2014\u2013]/g) ?? [];
+        });
+        expect(textDashes).toEqual([]);
+
+        const pillBadges = await page.evaluate(
+          () => document.querySelectorAll(".rounded-full").length
+        );
+        expect(pillBadges).toBe(0);
+
         const brokenImages = await page.evaluate(() => {
           const imgs = Array.from(document.querySelectorAll("img"));
           return imgs
@@ -116,6 +127,21 @@ test.describe("Interactive user journeys", () => {
       .locator("[data-sticky-wa] a")
       .getAttribute("href");
     expect(stickyHref).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
+  });
+
+  test("island showcase and fleet capacity tabs switch interactively on home", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+
+    await page.getByRole("button", { name: "Next Bali scene" }).click();
+    await expect(page.getByText("02 / 06")).toBeVisible();
+
+    await page.getByRole("tab", { name: "Airport Runs" }).click();
+    await expect(
+      page.getByText(/Ideal for up to 4 guests plus suitcases/i)
+    ).toBeVisible();
   });
 
   test("tours filter and two-step inquiry modal privacy, focus, WA open & copy flow", async ({

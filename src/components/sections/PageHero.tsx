@@ -34,14 +34,14 @@ export function PageHero({
         </div>
 
         {metaItems.length > 0 ? (
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border pt-4 text-xs sm:text-sm font-medium text-ink">
+          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-xs sm:text-sm font-medium text-ink">
             {metaItems.map((item, idx) => (
-              <span key={item} className="inline-flex items-center gap-6">
+              <span key={item} className="inline-flex items-center gap-4">
                 <span>{item}</span>
                 {idx < metaItems.length - 1 ? (
                   <span
                     aria-hidden="true"
-                    className="text-ink-muted/50 select-none"
+                    className="text-ink-muted/45 select-none"
                   >
                     /
                   </span>
