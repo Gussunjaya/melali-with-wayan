@@ -20,12 +20,6 @@ export function FleetShowcase() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-segara" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-segara">
-                  The Car / Clean &amp; Private
-                </span>
-              </div>
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">
                 Your ride: Wayan&apos;s personal {vehicle.model}
               </h2>
