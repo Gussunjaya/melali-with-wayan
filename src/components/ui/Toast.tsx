@@ -86,7 +86,7 @@ export function useToast(): ToastContextValue {
   const ctx = useContext(ToastContext);
   if (!ctx) {
     return {
-      showToast: () => {},
+      showToast: () => { },
     };
   }
   return ctx;

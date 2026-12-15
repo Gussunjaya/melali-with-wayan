@@ -178,11 +178,10 @@ export function AirportTransferForm() {
                   <button
                     type="button"
                     onClick={() => setDirection("pickup")}
-                    className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                      direction === "pickup"
+                    className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${direction === "pickup"
                         ? "text-white"
                         : "text-ink hover:bg-surface/60"
-                    }`}
+                      }`}
                   >
                     {direction === "pickup" ? (
                       <motion.span
@@ -203,11 +202,10 @@ export function AirportTransferForm() {
                   <button
                     type="button"
                     onClick={() => setDirection("dropoff")}
-                    className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
-                      direction === "dropoff"
+                    className={`relative flex min-h-[46px] items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${direction === "dropoff"
                         ? "text-white"
                         : "text-ink hover:bg-surface/60"
-                    }`}
+                      }`}
                   >
                     {direction === "dropoff" ? (
                       <motion.span

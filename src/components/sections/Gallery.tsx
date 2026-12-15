@@ -33,9 +33,8 @@ export function Gallery() {
               >
                 <figure className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
                   <div
-                    className={`relative w-full overflow-hidden bg-paper-deep ${
-                      isWide ? "aspect-[16/10]" : "aspect-[4/3]"
-                    }`}
+                    className={`relative w-full overflow-hidden bg-paper-deep ${isWide ? "aspect-[16/10]" : "aspect-[4/3]"
+                      }`}
                   >
                     <Image
                       src={item.image.src}

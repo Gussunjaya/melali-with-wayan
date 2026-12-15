@@ -23,10 +23,10 @@ const DURATION_OPTIONS: readonly {
   value: "all" | "full" | "half";
   label: string;
 }[] = [
-  { value: "all", label: "Any Duration" },
-  { value: "full", label: "Full-Day" },
-  { value: "half", label: "Half-Day" },
-];
+    { value: "all", label: "Any Duration" },
+    { value: "full", label: "Full-Day" },
+    { value: "half", label: "Half-Day" },
+  ];
 
 export function TourCatalog() {
   const [zone, setZone] = useState<"all" | TourZone>("all");
@@ -70,11 +70,10 @@ export function TourCatalog() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setZone(opt.value)}
-                    className={`relative min-h-[40px] rounded-md px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${
-                      active
+                    className={`relative min-h-[40px] rounded-md px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer ${active
                         ? "text-white font-semibold"
                         : "text-ink hover:bg-paper-deep"
-                    }`}
+                      }`}
                   >
                     {active ? (
                       <motion.span
@@ -111,11 +110,10 @@ export function TourCatalog() {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setDuration(opt.value)}
-                    className={`relative min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                      active
+                    className={`relative min-h-[38px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${active
                         ? "text-white"
                         : "text-ink hover:bg-paper-deep border border-border bg-paper/60"
-                    }`}
+                      }`}
                   >
                     {active ? (
                       <motion.span
@@ -250,9 +248,8 @@ export function TourCatalog() {
                         >
                           <span>What is included &amp; excluded</span>
                           <ChevronDown
-                            className={`h-4 w-4 transition-transform duration-200 ${
-                              expanded ? "rotate-180" : ""
-                            }`}
+                            className={`h-4 w-4 transition-transform duration-200 ${expanded ? "rotate-180" : ""
+                              }`}
                             aria-hidden="true"
                           />
                         </button>
