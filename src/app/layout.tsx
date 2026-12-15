@@ -71,11 +71,19 @@ export default function RootLayout({
         <JsonLd data={buildLocalBusinessSchema()} />
         <MetaPixelScript />
         <AppProviders>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-kamboja"
+          >
+            Skip to main content
+          </a>
           <Suspense fallback={null}>
             <PixelRouteTracker />
           </Suspense>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+            {children}
+          </main>
           <Footer />
           <StickyWhatsAppCTA />
         </AppProviders>

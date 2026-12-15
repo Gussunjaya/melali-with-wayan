@@ -18,8 +18,8 @@ export function FeaturedTours() {
   const secondaryTours = featured.slice(1);
 
   return (
-    <section className="border-y border-border bg-paper-deep/55 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
+    <section className="border-y border-border bg-paper-deep/55 py-11 sm:py-18">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-7 sm:space-y-9">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl space-y-2.5">
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">

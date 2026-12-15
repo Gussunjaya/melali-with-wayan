@@ -15,9 +15,9 @@ export function FleetShowcase() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="border-y border-border bg-paper-deep/45 py-16 sm:py-24">
+    <section className="border-y border-border bg-paper-deep/45 py-11 sm:py-18">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-7 sm:gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">

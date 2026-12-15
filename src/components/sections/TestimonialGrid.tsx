@@ -17,8 +17,8 @@ export function TestimonialGrid({
   const rest = items.slice(1);
 
   return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
+    <section className="py-11 sm:py-18">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-7 sm:space-y-9">
         <div className="max-w-2xl space-y-2.5">
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">
             {title}

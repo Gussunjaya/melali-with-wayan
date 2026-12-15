@@ -6,13 +6,13 @@ import { guideFleet } from "@/data/guide-fleet";
 
 export function WayanIntro() {
   return (
-    <section className="py-16 sm:py-24">
+    <section className="py-11 sm:py-18">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+        <div className="grid gap-7 sm:gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <ClipReveal>
               <figure className="overflow-hidden rounded-xl border border-border bg-surface">
-                <div className="relative aspect-[4/5] w-full bg-paper-deep">
+                <div className="relative aspect-[4/3] sm:aspect-[4/5] w-full bg-paper-deep">
                   <Image
                     src={guideFleet.portrait.src}
                     alt={guideFleet.portrait.alt}
