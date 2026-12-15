@@ -2,14 +2,27 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/site-config";
 import { trackConversion } from "@/lib/meta-pixel";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { useSubmitZoneVisible } from "./useSubmitZoneVisible";
 
+const FORM_HEAVY_PREFIXES = [
+  "/custom-tour",
+  "/airport-transfer",
+  "/contact",
+];
+
 export function StickyWhatsAppCTA() {
-  const submitZoneVisible = useSubmitZoneVisible();
+  const pathname = usePathname();
+  const obstructed = useSubmitZoneVisible();
   const prefersReduced = useReducedMotion();
+
+  const isFormPage = FORM_HEAVY_PREFIXES.some((prefix) =>
+    pathname.startsWith(prefix)
+  );
+  const shouldShow = !isFormPage && !obstructed;
 
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
@@ -18,7 +31,7 @@ export function StickyWhatsAppCTA() {
 
   return (
     <AnimatePresence>
-      {!submitZoneVisible ? (
+      {shouldShow ? (
         <motion.div
           initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}

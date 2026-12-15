@@ -9,10 +9,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Rice Terrace",
     shortNote: "Steep palm-lined rice terraces just north of Ubud center.",
     image: {
-      src: "/images/hero/ubud-terraces.jpg",
+      src: "/images/thumbs/ubud-terraces.webp",
       alt: "Green terraced rice paddies surrounded by palms in Bali",
-      width: 1600,
-      height: 1067,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -22,10 +22,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Ancient Balinese water purification temple in Tampaksiring.",
     image: {
-      src: "/images/destinations/tirta-empul.jpg",
+      src: "/images/thumbs/tirta-empul.webp",
       alt: "Pura Tirta Empul stone pools and carvings in Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -35,10 +35,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Moss-covered temple pathways beneath giant banyan trees.",
     image: {
-      src: "/images/tours/ubud-heart.jpg",
+      src: "/images/thumbs/ubud-heart.webp",
       alt: "Sacred Monkey Forest Sanctuary in Ubud, Bali",
-      width: 1200,
-      height: 801,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -48,10 +48,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Waterfall",
     shortNote: "Easy-access jungle waterfall 25 minutes south of Ubud.",
     image: {
-      src: "/images/tours/bali-waterfalls.jpg",
+      src: "/images/thumbs/bali-waterfalls.webp",
       alt: "Forest waterfall surrounded by tropical palms in Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -61,10 +61,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Viewpoint",
     shortNote: "Breezy morning hilltop path above Ubud's river valleys.",
     image: {
-      src: "/images/gallery/guest-2.jpg",
+      src: "/images/thumbs/guest-2.webp",
       alt: "Scenic Ubud valley and ridge walk",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
 
@@ -76,10 +76,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Dramatic 70-meter ocean cliff temple and sunset Kecak stage.",
     image: {
-      src: "/images/tours/south-uluwatu.jpg",
+      src: "/images/thumbs/south-uluwatu.webp",
       alt: "Uluwatu clifftop temple overlooking the Indian Ocean",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -89,10 +89,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Sheltered turquoise cove reached through a limestone crevice.",
     image: {
-      src: "/images/destinations/nusa-dua-beach.jpg",
+      src: "/images/thumbs/nusa-dua-beach.webp",
       alt: "Clear turquoise beach cove in South Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -102,10 +102,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Towering limestone cliffs framing calm southern reef water.",
     image: {
-      src: "/images/gallery/guest-3.jpg",
+      src: "/images/thumbs/guest-3.webp",
       alt: "South Bali coastline and warm sunset water",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -115,10 +115,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Monumental limestone plaza and cultural performances.",
     image: {
-      src: "/images/tours/south-uluwatu.jpg",
+      src: "/images/thumbs/south-uluwatu.webp",
       alt: "Southern peninsula cliffs and cultural landmark",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -128,10 +128,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Golden sand bay known for toes-in-the-sand sunset dining.",
     image: {
-      src: "/images/gallery/guest-3.jpg",
+      src: "/images/thumbs/guest-3.webp",
       alt: "Golden hour along Jimbaran Bay in Bali",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
 
@@ -143,10 +143,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Viewpoint",
     shortNote: "Sacred split gateway framing Mount Agung (early start best).",
     image: {
-      src: "/images/tours/east-lempuyang.jpg",
+      src: "/images/thumbs/east-lempuyang.webp",
       alt: "East Bali stone gateway and royal gardens",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -156,10 +156,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Royal spring pools, lotus ponds, and stone stepping paths.",
     image: {
-      src: "/images/tours/east-lempuyang.jpg",
+      src: "/images/thumbs/east-lempuyang.webp",
       alt: "Tirta Gangga water palace gardens in East Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -169,10 +169,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Bali's largest temple complex on the slopes of Mount Agung.",
     image: {
-      src: "/images/gallery/guest-1.jpg",
+      src: "/images/thumbs/guest-1.webp",
       alt: "Pura Besakih temple tiers in Bali",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -182,10 +182,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Viewpoint",
     shortNote: "Cool crater rim cafes overlooking Mount Batur and Lake Batur.",
     image: {
-      src: "/images/tours/ubud-sunrise.jpg",
+      src: "/images/thumbs/ubud-sunrise.webp",
       alt: "Volcanic mountain sunrise over Mount Batur",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -195,10 +195,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Quiet white-and-black sand cove tucked between headlands.",
     image: {
-      src: "/images/destinations/nusa-dua-beach.jpg",
+      src: "/images/thumbs/nusa-dua-beach.webp",
       alt: "Peaceful tropical beach in Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
 
@@ -210,10 +210,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Lakeside water temple sitting on cool Lake Beratan.",
     image: {
-      src: "/images/tours/north-bedugul.jpg",
+      src: "/images/thumbs/north-bedugul.webp",
       alt: "Pura Ulun Danu Beratan on Lake Beratan in North Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -223,10 +223,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Waterfall",
     shortNote: "Multi-stream forest canyon waterfall in northern Bali.",
     image: {
-      src: "/images/destinations/sekumpul.jpg",
+      src: "/images/thumbs/sekumpul.webp",
       alt: "Tall jungle waterfall in northern Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -236,10 +236,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Viewpoint",
     shortNote: "Misty mountain gateway surrounded by green caldera hills.",
     image: {
-      src: "/images/gallery/guest-5.jpg",
+      src: "/images/thumbs/guest-5.webp",
       alt: "Misty northern Bali highland scenery",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -249,10 +249,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Viewpoint",
     shortNote: "Panoramic ridge overlooking Lake Buyan and Lake Tamblingan.",
     image: {
-      src: "/images/gallery/guest-5.jpg",
+      src: "/images/thumbs/guest-5.webp",
       alt: "Twin mountain lakes in northern Bali",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -262,10 +262,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Waterfall",
     shortNote: "Cool forest cascade with clear mountain swimming pools.",
     image: {
-      src: "/images/tours/bali-waterfalls.jpg",
+      src: "/images/thumbs/bali-waterfalls.webp",
       alt: "Clear waterfall stream in northern Bali forest",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
 
@@ -277,10 +277,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Historic sea temple perched on coastal rock at sunset.",
     image: {
-      src: "/images/tours/west-tanah-lot.jpg",
+      src: "/images/thumbs/west-tanah-lot.webp",
       alt: "Tanah Lot sea temple against the sunset sky",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -290,10 +290,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Rice Terrace",
     shortNote: "Vast, peaceful subak-irrigated paddies below Mount Batukaru.",
     image: {
-      src: "/images/destinations/jatiluwih.jpg",
+      src: "/images/thumbs/jatiluwih.webp",
       alt: "Expansive green Jatiluwih rice terraces in Bali",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -303,10 +303,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Quiet 17th-century royal temple ringed by lotus moats.",
     image: {
-      src: "/images/gallery/guest-4.jpg",
+      src: "/images/thumbs/guest-4.webp",
       alt: "Traditional Balinese temple garden and moat",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -316,10 +316,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Culture",
     shortNote: "Peaceful sacred nutmeg forest and temple near Tabanan.",
     image: {
-      src: "/images/gallery/guest-4.jpg",
+      src: "/images/thumbs/guest-4.webp",
       alt: "Quiet temple forest in West Bali",
-      width: 1000,
-      height: 667,
+      width: 160,
+      height: 160,
     },
   },
   {
@@ -329,10 +329,10 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Uncrowded palm-lined volcanic coast for late afternoon walks.",
     image: {
-      src: "/images/tours/west-tanah-lot.jpg",
+      src: "/images/thumbs/west-tanah-lot.webp",
       alt: "Quiet West Bali coastline",
-      width: 1200,
-      height: 800,
+      width: 160,
+      height: 160,
     },
   },
 ];

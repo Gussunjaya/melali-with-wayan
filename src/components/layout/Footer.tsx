@@ -33,7 +33,7 @@ export function Footer() {
           <div className="md:col-span-5 space-y-5">
             <div className="flex items-center gap-3.5">
               <Image
-                src="/images/brand/logo.jpeg"
+                src="/images/brand/logo.webp"
                 alt="Melali With Wayan mark"
                 width={52}
                 height={52}

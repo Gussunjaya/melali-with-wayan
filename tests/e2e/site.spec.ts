@@ -123,6 +123,11 @@ test.describe("Interactive user journeys", () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForTimeout(200);
+    // Sticky mobile WA stays hidden above Hero fold, appears after scrolling past Hero
+    await expect(page.locator("[data-sticky-wa]")).toBeHidden();
+    await page.evaluate(() => window.scrollTo({ top: 1400, behavior: "instant" }));
+    await page.waitForTimeout(300);
+    await expect(page.locator("[data-sticky-wa]")).toBeVisible();
     const stickyHref = await page
       .locator("[data-sticky-wa] a")
       .getAttribute("href");
@@ -261,7 +266,7 @@ test.describe("Interactive user journeys", () => {
     expect(decoded).toContain("Pura Lempuyang (Gates of Heaven)");
   });
 
-  test("airport capacity advisor, sticky mobile WA hide, and WA submit flow", async ({
+  test("airport capacity advisor, no sticky mobile WA overlap on form, and WA submit flow", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -278,7 +283,7 @@ test.describe("Interactive user journeys", () => {
       }) as typeof window.open;
     });
 
-    await expect(page.locator("[data-sticky-wa]")).toBeVisible();
+    await expect(page.locator("[data-sticky-wa]")).toBeHidden();
 
     const incPax = page.getByRole("button", { name: "Increase Passengers" });
     await incPax.click();

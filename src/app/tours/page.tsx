@@ -12,7 +12,7 @@ export const metadata = buildMetadata({
   description:
     "Browse private full-day and half-day Bali tours from Ubud across East Bali, Uluwatu, Bedugul, and Tanah Lot. Ask Wayan for a direct WhatsApp quote.",
   path: "/tours",
-  image: "/images/tours/ubud-heart.jpg",
+  image: "/images/destinations/tirta-empul.jpg",
 });
 
 export default function ToursPage() {

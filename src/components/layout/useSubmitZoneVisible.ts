@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+const OBSTRUCTION_SELECTOR = "[data-submit-zone], [data-hero-wa], footer";
+
 export function useSubmitZoneVisible(): boolean {
   const [visible, setVisible] = useState(false);
 
@@ -21,11 +23,11 @@ export function useSubmitZoneVisible(): boolean {
         }
         setVisible(intersecting.size > 0);
       },
-      { threshold: 0.05 }
+      { threshold: 0.08 }
     );
 
     const observeAll = () => {
-      const nodes = document.querySelectorAll("[data-submit-zone]");
+      const nodes = document.querySelectorAll(OBSTRUCTION_SELECTOR);
       nodes.forEach((node) => observer.observe(node));
     };
 
