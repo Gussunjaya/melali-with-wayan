@@ -8,6 +8,10 @@ import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Stepper } from "@/components/ui/Stepper";
 import type { TransferDirection } from "@/data/types";
+import {
+  AIRPORT_BALI_AREAS,
+  AIRPORT_HARBOR_ISLANDS,
+} from "@/data/site-config";
 import { evaluateAirportCapacity } from "@/lib/fleet-capacity";
 import { focusFirstFieldError } from "@/lib/focus-error";
 import {
@@ -307,7 +311,8 @@ export function AirportTransferForm() {
                   <Input
                     id="airport-hotel"
                     type="text"
-                    placeholder="e.g. Ubud Center, Canggu, or Seminyak"
+                    list="airport-bali-areas"
+                    placeholder="e.g. Ubud, Canggu, Seminyak, or harbor transfer"
                     value={hotelArea}
                     hasError={Boolean(attempted1 && step1Errors.hotelArea)}
                     onChange={(e) => {
@@ -316,7 +321,57 @@ export function AirportTransferForm() {
                       if (attempted1) validateStep1({ hotelArea: v });
                     }}
                   />
+                  <datalist id="airport-bali-areas">
+                    {AIRPORT_BALI_AREAS.map((area) => (
+                      <option key={area} value={area} />
+                    ))}
+                    {AIRPORT_HARBOR_ISLANDS.map((island) => (
+                      <option
+                        key={island}
+                        value={`Harbor transfer for ${island}`}
+                      />
+                    ))}
+                  </datalist>
                 </Field>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="airport-quick-area"
+                  className="block text-xs font-medium text-ink-muted"
+                >
+                  Or pick an area / harbor connection from coverage list
+                </label>
+                <select
+                  id="airport-quick-area"
+                  value=""
+                  onChange={(e) => {
+                    const picked = e.target.value;
+                    if (!picked) return;
+                    setHotelArea(picked);
+                    if (attempted1) validateStep1({ hotelArea: picked });
+                  }}
+                  className="min-h-[44px] w-full rounded-md border border-border bg-surface px-3 py-2 text-xs sm:text-sm text-charcoal focus:border-forest focus:outline-none cursor-pointer"
+                >
+                  <option value="">Select Bali area or harbor connection...</option>
+                  <optgroup label="Bali Areas">
+                    {AIRPORT_BALI_AREAS.map((area) => (
+                      <option key={area} value={area}>
+                        {area}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Island Harbor Transfers">
+                    {AIRPORT_HARBOR_ISLANDS.map((island) => (
+                      <option
+                        key={island}
+                        value={`Harbor transfer for ${island}`}
+                      >
+                        Harbor pick-up / drop-off for {island}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
