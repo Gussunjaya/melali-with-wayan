@@ -183,9 +183,10 @@ export function SelectedStopsPanel({
                               aria-hidden="true"
                             />
                           ) : null}
-                          <span className="text-[11px] font-semibold text-forest tabular-nums shrink-0">
-                            {String(globalIdx + 1).padStart(2, "0")}
-                          </span>
+                          <span
+                            aria-hidden="true"
+                            className="h-1.5 w-1.5 shrink-0 bg-forest"
+                          />
                           <div className="min-w-0">
                             <p className="truncate text-xs sm:text-sm font-semibold text-charcoal">
                               {stop.name}

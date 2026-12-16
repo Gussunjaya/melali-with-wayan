@@ -27,7 +27,7 @@ export const directExpectations: DirectExpectation[] = [
     id: "exp-clean-apv",
     title: "Private air-conditioned Suzuki APV",
     detail:
-      "Travel at your own pace with dual front and rear AC, cold bottled mineral water, USB phone chargers, and zero forced shopping stops.",
+      "Travel at your own pace with dual front and rear AC, cold bottled mineral water, USB phone chargers, and only the stops you agree on.",
   },
 ];
 

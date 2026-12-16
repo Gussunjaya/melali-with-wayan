@@ -14,7 +14,7 @@ export const guideFleet: GuideAndFleetProfile = {
     height: 504,
   },
   story: [
-    "I grew up just outside Ubud, and I started driving visitors around Bali so they could see the island calmly and safely, without getting pulled into rushed souvenir shops.",
+    "I grew up just outside Ubud, and I started driving visitors around Bali so they could see the island calmly and safely, without pushy or unplanned shopping detours.",
     "When you message Melali With Wayan, you talk directly with me. I help plan your timing around real Bali traffic, temple ceremony days, and the quiet village roads I drive every week.",
     "Every trip runs in my own Suzuki APV. It stays clean, cool with strong AC, and stocked with cold water, phone chargers, and room to stretch out between stops.",
   ],
