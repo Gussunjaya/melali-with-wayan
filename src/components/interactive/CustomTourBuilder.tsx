@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Check, ChevronDown, MessageCircle, Sparkles, X } from "lucide-react";
+import { Check, ChevronDown, MessageCircle, Search, Sparkles, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
@@ -9,7 +9,7 @@ import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Stepper } from "@/components/ui/Stepper";
 import { customDestinations } from "@/data/custom-destinations";
-import { getTourBySlug } from "@/data/tour-packages";
+import { getTourBySlug, tourPackages } from "@/data/tour-packages";
 import type {
   CustomDestination,
   DestinationKind,
@@ -26,7 +26,11 @@ import {
 } from "@/lib/custom-itinerary";
 import { evaluateDayTourCapacity } from "@/lib/fleet-capacity";
 import { focusFirstFieldError } from "@/lib/focus-error";
-import { analyzeRoute, ZONE_LABELS } from "@/lib/route-zones";
+import {
+  analyzeRoute,
+  REGION_SHORT_LABELS,
+  ZONE_LABELS,
+} from "@/lib/route-zones";
 import {
   contactDetailsSchema,
   customTourSchema,
@@ -119,9 +123,12 @@ export function CustomTourBuilder() {
     "dest-tirta-empul",
   ]);
   const [openZones, setOpenZones] = useState<RouteZone[]>(["ubud"]);
+  const [regionFilter, setRegionFilter] = useState<"all" | Region>("all");
   const [categoryFilter, setCategoryFilter] = useState<
     "All" | DestinationKind
   >("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [starterSlug, setStarterSlug] = useState("");
   const [notes, setNotes] = useState("");
   const [dayById, setDayById] = useState<Record<string, number>>({});
   const [contact, setContact] = useState<ContactStepValue>(INITIAL_CONTACT);
@@ -151,6 +158,7 @@ export function CustomTourBuilder() {
       setSelectedIds(validDests.map((d) => d.id));
       setDuration(matched.durationLabel.toLowerCase().includes("half") ? "half" : "full");
       setOpenZones(Array.from(new Set(validDests.map((d) => d.region))));
+      setStarterSlug(matched.slug);
       setLoadedFromTourTitle(matched.title);
     });
     return () => window.cancelAnimationFrame(frame);
@@ -331,6 +339,38 @@ export function CustomTourBuilder() {
       validateStep1({ selectedIds: nextIds });
     }
   };
+
+  const applyPackageStarter = (slug: string) => {
+    setStarterSlug(slug);
+    if (!slug) return;
+    const pkg = getTourBySlug(slug);
+    if (!pkg || pkg.customDestinationIds.length === 0) return;
+    const validDests = customDestinations.filter((d) =>
+      pkg.customDestinationIds.includes(d.id)
+    );
+    if (validDests.length === 0) return;
+
+    const nextIds = validDests.map((d) => d.id);
+    setSelectedIds(nextIds);
+    setDayById((prev) => {
+      const updated = { ...prev };
+      for (const id of nextIds) updated[id] = 1;
+      return updated;
+    });
+    setRegionFilter("all");
+    setCategoryFilter("All");
+    setOpenZones(Array.from(new Set(validDests.map((d) => d.region))));
+    setLoadedFromTourTitle(pkg.title);
+    if (attempted1) {
+      validateStep1({ selectedIds: nextIds });
+    }
+  };
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+  const totalSelectedHours = useMemo(
+    () => selectedDestinations.reduce((sum, d) => sum + d.hours, 0),
+    [selectedDestinations]
+  );
 
   const validateStep1 = (overrides?: {
     tripType?: TripType;
@@ -673,6 +713,78 @@ export function CustomTourBuilder() {
                     ) : null}
                   </div>
 
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="custom-package-starter"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted"
+                      >
+                        Start from a package
+                      </label>
+                      <select
+                        id="custom-package-starter"
+                        value={starterSlug}
+                        onChange={(e) => applyPackageStarter(e.target.value)}
+                        className="min-h-[44px] w-full rounded-md border border-border bg-surface px-3 py-2 text-xs sm:text-sm font-medium text-charcoal focus:border-forest focus:outline-none cursor-pointer"
+                      >
+                        <option value="">Choose a tour package for Day 1...</option>
+                        {tourPackages.map((pkg) => (
+                          <option key={pkg.slug} value={pkg.slug}>
+                            {pkg.title}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="custom-destination-search"
+                        className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted"
+                      >
+                        Search {customDestinations.length} destinations
+                      </label>
+                      <div className="relative">
+                        <Search
+                          className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted"
+                          aria-hidden="true"
+                        />
+                        <input
+                          id="custom-destination-search"
+                          type="search"
+                          value={searchQuery}
+                          onChange={(e) => setSearchQuery(e.target.value)}
+                          placeholder="Search waterfall, Uluwatu, temple..."
+                          className="min-h-[44px] w-full rounded-md border border-border bg-surface pl-9 pr-3 py-2 text-xs sm:text-sm text-charcoal placeholder:text-ink-muted/75 focus:border-forest focus:outline-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    role="group"
+                    aria-label="Filter destinations by region"
+                    className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap gap-1.5"
+                  >
+                    {(["all", ...ZONE_ORDER] as const).map((r) => {
+                      const active = regionFilter === r;
+                      return (
+                        <button
+                          key={r}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setRegionFilter(r)}
+                          className={`relative min-h-[40px] shrink-0 rounded-md px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                            active
+                              ? "bg-forest text-white"
+                              : "border border-border bg-surface text-charcoal hover:bg-linen"
+                          }`}
+                        >
+                          {r === "all" ? "All Regions" : REGION_SHORT_LABELS[r]}
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   <div
                     role="group"
                     aria-label="Quick route starters"
@@ -747,12 +859,20 @@ export function CustomTourBuilder() {
                   ) : null}
 
                   <div className="space-y-4 sm:space-y-6">
-                    {ZONE_ORDER.map((zone) => {
+                    {ZONE_ORDER.filter(
+                      (z) => regionFilter === "all" || regionFilter === z
+                    ).map((zone) => {
                       const items = customDestinations.filter(
                         (d) =>
                           d.region === zone &&
                           (categoryFilter === "All" ||
-                            d.kind === categoryFilter)
+                            d.kind === categoryFilter) &&
+                          (normalizedSearch === "" ||
+                            d.name.toLowerCase().includes(normalizedSearch) ||
+                            d.kind.toLowerCase().includes(normalizedSearch) ||
+                            ZONE_LABELS[d.region]
+                              .toLowerCase()
+                              .includes(normalizedSearch))
                       );
                       if (items.length === 0) return null;
 
@@ -760,7 +880,10 @@ export function CustomTourBuilder() {
                         selectedIds.includes(d.id)
                       ).length;
                       const isExpanded =
-                        categoryFilter !== "All" || openZones.includes(zone);
+                        regionFilter !== "all" ||
+                        categoryFilter !== "All" ||
+                        normalizedSearch !== "" ||
+                        openZones.includes(zone);
 
                       return (
                         <div
@@ -832,6 +955,7 @@ export function CustomTourBuilder() {
                                       src={dest.image}
                                       alt={dest.name}
                                       fill
+                                      loading="lazy"
                                       sizes="48px"
                                       className="object-cover"
                                     />
@@ -977,7 +1101,8 @@ export function CustomTourBuilder() {
             <div className="min-w-0">
               <p className="text-xs font-semibold text-ink tabular-nums">
                 {selectedIds.length}{" "}
-                {selectedIds.length === 1 ? "stop" : "stops"} selected
+                {selectedIds.length === 1 ? "stop" : "stops"} selected (~
+                {Number(totalSelectedHours.toFixed(1))} hrs)
               </p>
               <p className="truncate text-[11px] text-ink-muted">
                 {routeAnalysis.title}
