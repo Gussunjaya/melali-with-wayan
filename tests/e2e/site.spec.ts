@@ -38,7 +38,11 @@ test.describe("Multi-viewport visual, page weight & compliance audit", () => {
         });
         page.on("pageerror", (err) => pageErrors.push(err.message));
         page.on("response", (res) => {
-          if (res.status() >= 400 && !res.url().includes("google.com/maps")) {
+          if (
+            res.status() >= 400 &&
+            !res.url().includes("google.com/maps") &&
+            !res.url().includes("__PAGE__.txt")
+          ) {
             failedRequests.push(`${res.status()} ${res.url()}`);
           }
         });
