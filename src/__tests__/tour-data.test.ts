@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { customDestinations } from "@/data/custom-destinations";
 import {
@@ -25,6 +27,19 @@ const REQUIRED_SLUGS = [
 const PRICE_PATTERN =
   /(\bRp\.?\s*\d|\$\s*\d|\bUSD\s*\d|\bIDR\s*\d|\bfrom\s+Rp\b|\bper\s+(car|person|pax)\b)/i;
 
+function walkFiles(dir: string): string[] {
+  const results: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(full));
+    } else if (/\.(ts|tsx|css|md)$/.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
 describe("tour packages data integrity", () => {
   const validDestIds = new Set(customDestinations.map((d) => d.id));
 
@@ -41,7 +56,7 @@ describe("tour packages data integrity", () => {
     expect(getTourBySlug("non-existent-slug")).toBeUndefined();
   });
 
-  it("provides valid stops, inclusions, exclusions, pickup options, images, and zero price strings", () => {
+  it("provides valid stops, inclusions, exclusions, pickup options, existing WebP images, and zero price strings", () => {
     for (const pkg of tourPackages) {
       expect("price" in pkg).toBe(false);
       expect(pkg.summary.trim().length).toBeGreaterThan(20);
@@ -61,11 +76,27 @@ describe("tour packages data integrity", () => {
         expect(imgPath.endsWith(".webp")).toBe(true);
         expect(imgPath).not.toContain("wayan-placeholder");
         expect(imgPath).not.toContain("nusa-dua-beach");
+        const diskPath = path.join(
+          process.cwd(),
+          "public",
+          imgPath.replace(/^\/+/, "")
+        );
+        expect(fs.existsSync(diskPath)).toBe(true);
       }
 
       const serialized = JSON.stringify(pkg);
       expect(serialized).not.toMatch(PRICE_PATTERN);
       expect(serialized).not.toMatch(/[\u2014\u2013]/);
+    }
+  });
+
+  it("contains zero em-dashes or en-dashes across src/", () => {
+    const files = walkFiles(path.join(process.cwd(), "src"));
+    for (const file of files) {
+      const content = fs.readFileSync(file, "utf8");
+      expect(content, `Unexpected dash in ${file}`).not.toMatch(
+        /[\u2014\u2013]/
+      );
     }
   });
 });

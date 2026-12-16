@@ -1,7 +1,9 @@
 "use client";
 
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import Image from "next/image";
+import { useMemo } from "react";
+import { AutoSlider } from "@/components/ui/AutoSlider";
+import { CARD_SLIDER } from "@/config/sliders";
 import { getDestinationAlt } from "@/data/destination-media";
 import { siteConfig } from "@/data/site-config";
 import type { TourPackage } from "@/data/types";
@@ -19,14 +21,22 @@ export interface TourCardProps {
 
 export function TourCard({
   tour,
+  index = 0,
   eagerImage = false,
   onOpenDetail,
 }: TourCardProps) {
-  const coverSrc = tour.images[0] ?? "/images/destinations/tegallalang.webp";
-  const coverAlt = getDestinationAlt(coverSrc, tour.title);
   const regionLabel = ZONE_LABELS[tour.region];
   const visibleStops = tour.stops.slice(0, 3);
   const extraCount = Math.max(0, tour.stops.length - visibleStops.length);
+
+  const sliderImages = useMemo(
+    () =>
+      tour.images.map((src, idx) => ({
+        src,
+        alt: getDestinationAlt(src, `${tour.title} stop ${idx + 1}`),
+      })),
+    [tour.images, tour.title]
+  );
 
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,
@@ -42,22 +52,21 @@ export function TourCard({
       data-tour-card={tour.slug}
       className="group flex h-full flex-col overflow-hidden rounded-md border border-border bg-surface transition-colors hover:border-charcoal/35"
     >
-      <button
-        type="button"
-        onClick={() => onOpenDetail(tour)}
-        aria-label={`Open full details for ${tour.title}`}
-        className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-linen text-left cursor-pointer"
-      >
-        <Image
-          src={coverSrc}
-          alt={coverAlt}
-          fill
-          priority={eagerImage}
-          loading={eagerImage ? "eager" : "lazy"}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-      </button>
+      <AutoSlider
+        images={sliderImages}
+        interval={CARD_SLIDER.interval}
+        transition={CARD_SLIDER.transition}
+        pauseOnHover
+        showDots
+        aspect="aspect-[4/3]"
+        startDelay={index * 400}
+        eagerFirst={eagerImage}
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        ariaLabel={`${tour.title} photo gallery`}
+        slideClickLabel={`Open full details for ${tour.title}`}
+        onSlideClick={() => onOpenDetail(tour)}
+        className="shrink-0"
+      />
 
       <div className="flex flex-1 flex-col p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
@@ -81,10 +90,7 @@ export function TourCard({
           {tour.summary}
         </p>
 
-        <ul
-          aria-label="Key stops"
-          className="flex flex-wrap gap-1.5 pt-0.5"
-        >
+        <ul aria-label="Key stops" className="flex flex-wrap gap-1.5 pt-0.5">
           {visibleStops.map((stop) => (
             <li
               key={stop}
