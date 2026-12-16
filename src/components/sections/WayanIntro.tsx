@@ -84,10 +84,11 @@ export function WayanIntro() {
         <div className="grid gap-3 border-t border-border pt-5 text-xs sm:grid-cols-2 sm:items-center sm:gap-8">
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-charcoal">
             <span className="font-semibold uppercase tracking-[0.14em] text-forest">
-              3-Step Booking
+              Direct Booking
             </span>
             <span className="text-ink-muted">
-              01 Pick route / 02 Get WhatsApp quote / 03 Pay cash or transfer
+              Pick route, ask Wayan for a quote on WhatsApp, then pay cash or
+              transfer
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end text-charcoal">

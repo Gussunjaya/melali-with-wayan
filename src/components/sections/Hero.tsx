@@ -51,9 +51,9 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-ivory/90">
-            Book directly with Wayan in Ubud. Zero agencies, zero rushed
-            souvenir stops, and honest route advice in an air-conditioned Suzuki
-            APV.
+            Book directly with Wayan in Ubud. Zero agencies, no unscheduled
+            shopping detours, and honest route advice in an air-conditioned
+            Suzuki APV.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
