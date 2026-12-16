@@ -38,9 +38,9 @@ export const tourPackages: TourPackage[] = [
     pickup: [...DAY_TOUR_PICKUP],
     images: [
       "/images/destinations/tegallalang.webp",
-      "/images/destinations/ubud-jungle-swing.webp",
       "/images/destinations/gunung-kawi-sebatu.webp",
       "/images/destinations/tirta-empul.webp",
+      "/images/destinations/ubud-jungle-swing.webp",
     ],
     tags: ["Rice terraces", "Jungle swing", "Temples", "Waterfall"],
     customDestinationIds: ["dest-tegallalang", "dest-tirta-empul"],
@@ -102,9 +102,9 @@ export const tourPackages: TourPackage[] = [
     pickup: [...DAY_TOUR_PICKUP],
     images: [
       "/images/destinations/barong-dance.webp",
-      "/images/destinations/celuk-silver.webp",
       "/images/destinations/batuan-temple.webp",
       "/images/destinations/tegenungan.webp",
+      "/images/destinations/celuk-silver.webp",
     ],
     tags: ["Culture", "Barong dance", "Craft villages", "Waterfall"],
     customDestinationIds: ["dest-tegenungan"],
@@ -161,7 +161,7 @@ export const tourPackages: TourPackage[] = [
     excluded: [...DAY_TOUR_EXCLUDED],
     pickup: [...DAY_TOUR_PICKUP],
     images: [
-      "/images/destinations/melasti-beach.webp",
+      "/images/destinations/tanjung-benoa.webp",
       "/images/destinations/gwk-cultural-park.webp",
       "/images/destinations/uluwatu-temple.webp",
       "/images/destinations/kecak-dance.webp",
@@ -226,10 +226,10 @@ export const tourPackages: TourPackage[] = [
     excluded: [...DAY_TOUR_EXCLUDED],
     pickup: [...DAY_TOUR_PICKUP],
     images: [
-      "/images/destinations/leke-leke.webp",
       "/images/destinations/ulun-danu.webp",
       "/images/destinations/jatiluwih.webp",
       "/images/destinations/taman-ayun.webp",
+      "/images/destinations/leke-leke.webp",
     ],
     tags: ["Waterfalls", "Bedugul", "Rice terraces", "Temples"],
     customDestinationIds: [
@@ -370,9 +370,9 @@ export const tourPackages: TourPackage[] = [
       "01:00 to 01:30 (Canggu, Kuta, Seminyak, Nusa Dua)",
     ],
     images: [
-      "/images/destinations/batur-sunrise-trek.webp",
       "/images/destinations/kintamani-batur.webp",
-      "/images/destinations/coffee-plantation.webp",
+      "/images/destinations/batur-sunrise-jeep.webp",
+      "/images/destinations/batur-sunrise-trek.webp",
     ],
     tags: ["Sunrise trek", "Mount Batur", "Local guide", "1,717 m"],
     customDestinationIds: ["dest-kintamani"],
@@ -472,9 +472,9 @@ export const tourPackages: TourPackage[] = [
       "Midday 10:00 to 11:00",
     ],
     images: [
-      "/images/destinations/ubud-atv.webp",
       "/images/destinations/ayung-rafting.webp",
       "/images/destinations/tegallalang.webp",
+      "/images/destinations/ubud-atv.webp",
     ],
     tags: ["ATV ride", "Rafting", "Half day", "Ubud"],
     customDestinationIds: ["dest-tegallalang"],
