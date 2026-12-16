@@ -4,6 +4,7 @@ import { m } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { TourInquiryModal } from "@/components/interactive/TourInquiryModal";
 import { TourDossierDrawer } from "@/components/interactive/tour-dossier/TourDossierDrawer";
+import { useTourModalHistory } from "@/components/interactive/tour-dossier/useTourModalHistory";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { tourPackages } from "@/data/tour-packages";
@@ -32,7 +33,7 @@ const REGION_OPTIONS: readonly { value: "all" | Region; label: string }[] = [
 export function TourCatalog() {
   const [category, setCategory] = useState<"all" | TourCategory>("all");
   const [region, setRegion] = useState<"all" | Region>("all");
-  const [dossierTour, setDossierTour] = useState<TourPackage | null>(null);
+  const { activeTour: dossierTour, openTour, closeTour } = useTourModalHistory();
   const [selectedTour, setSelectedTour] = useState<TourPackage | null>(null);
 
   useEffect(() => {
@@ -194,7 +195,7 @@ export function TourCatalog() {
                 tour={tour}
                 index={index}
                 eagerImage={index < 3}
-                onOpenDetail={setDossierTour}
+                onOpenDetail={openTour}
                 onOpenQuoteModal={setSelectedTour}
               />
             ))}
@@ -204,7 +205,7 @@ export function TourCatalog() {
 
       <TourDossierDrawer
         tour={dossierTour}
-        onClose={() => setDossierTour(null)}
+        onClose={closeTour}
         onOpenQuoteModal={(tour) => setSelectedTour(tour)}
       />
 
