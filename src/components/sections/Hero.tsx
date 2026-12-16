@@ -9,7 +9,7 @@ import { trackConversion } from "@/lib/meta-pixel";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const HERO_LINES = [
-  "Explore Bali at your own pace",
+  "See Bali at your own pace",
   "with a trusted Ubud local driver",
 ] as const;
 
@@ -51,9 +51,9 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-ivory/90">
-            Book directly with Wayan in Ubud. Zero agencies, no unscheduled
-            shopping detours, and honest route advice in an air-conditioned
-            Suzuki APV.
+            Chat straight with Wayan in Ubud. No middlemen, no surprise shopping
+            stops, and honest local route tips in a cool air-conditioned Suzuki
+            APV.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-1">

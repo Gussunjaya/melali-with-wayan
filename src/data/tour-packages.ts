@@ -22,8 +22,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "ubud",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Spend a full day around Ubud walking green rice terraces, trying the jungle swing, visiting two water temples and a waterfall, and stopping for lunch and luwak coffee.",
+      "See Ubud's green rice fields, ride the jungle swing, visit two quiet temples and a waterfall, and stop for local lunch and luwak coffee.",
     stops: [
       "Tegallalang Rice Terrace",
       "Happy Ubud Jungle Swing",
@@ -38,9 +39,9 @@ export const tourPackages: TourPackage[] = [
     pickup: [...DAY_TOUR_PICKUP],
     images: [
       "/images/destinations/tegallalang.webp",
-      "/images/destinations/gunung-kawi-sebatu.webp",
-      "/images/destinations/tirta-empul.webp",
       "/images/destinations/ubud-jungle-swing.webp",
+      "/images/destinations/gunung-kawi-sebatu.webp",
+      "/images/destinations/ulu-petanu.webp",
     ],
     tags: ["Rice terraces", "Jungle swing", "Temples", "Waterfall"],
     customDestinationIds: [
@@ -58,8 +59,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "ubud",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Cover Ubud's classic highlights in one full day, pairing Monkey Forest and two waterfalls with lunch, local luwak coffee, Tirta Empul Temple, and Tegallalang Rice Terrace.",
+      "Visit Ubud's favorite spots in one easy day: Monkey Forest, two waterfalls, a local lunch, luwak coffee, Tirta Empul Temple, and Tegallalang.",
     stops: [
       "Sacred Monkey Forest",
       "Tegenungan Waterfall",
@@ -75,8 +77,8 @@ export const tourPackages: TourPackage[] = [
     images: [
       "/images/destinations/monkey-forest.webp",
       "/images/destinations/tegenungan.webp",
+      "/images/destinations/kanto-lampo.webp",
       "/images/destinations/tirta-empul.webp",
-      "/images/destinations/tegallalang.webp",
     ],
     tags: ["Monkey Forest", "Waterfalls", "Temples", "Rice terraces"],
     customDestinationIds: [
@@ -94,8 +96,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "ubud",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Explore morning Barong and Keris dance, Celuk jewelry, batik and Mas woodcarving villages, Batuan Temple, local coffee tasting, and Tegenungan Waterfall.",
+      "Watch a morning Barong dance, visit silver, batik, and woodcarving villages around Ubud, and see Batuan Temple and Tegenungan Waterfall.",
     stops: [
       "Barong and Keris dance performance",
       "Celuk Village (gold and silver jewelry)",
@@ -111,9 +114,9 @@ export const tourPackages: TourPackage[] = [
     pickup: [...DAY_TOUR_PICKUP],
     images: [
       "/images/destinations/barong-dance.webp",
-      "/images/destinations/batuan-temple.webp",
-      "/images/destinations/tegenungan.webp",
       "/images/destinations/celuk-silver.webp",
+      "/images/destinations/batik-workshop.webp",
+      "/images/destinations/batuan-temple.webp",
     ],
     tags: ["Culture", "Barong dance", "Craft villages", "Waterfall"],
     customDestinationIds: [
@@ -132,8 +135,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "highlands",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Head from Tegallalang Rice Terrace up to the Kintamani viewpoint overlooking Mount Batur and the lake, followed by Penglipuran Village, coffee tasting, and Tirta Empul Temple.",
+      "See Tegallalang rice fields, enjoy cool air and volcano views at Kintamani, walk through Penglipuran village, and visit Tirta Empul Temple.",
     stops: [
       "Tegallalang Rice Terrace",
       "Kintamani viewpoint (Mount Batur and the lake)",
@@ -146,9 +150,9 @@ export const tourPackages: TourPackage[] = [
     excluded: [...DAY_TOUR_EXCLUDED],
     pickup: [...DAY_TOUR_PICKUP],
     images: [
-      "/images/destinations/tegallalang.webp",
-      "/images/destinations/kintamani-batur.webp",
       "/images/destinations/penglipuran.webp",
+      "/images/destinations/kintamani-batur.webp",
+      "/images/destinations/coffee-plantation.webp",
       "/images/destinations/tirta-empul.webp",
     ],
     tags: ["Volcano view", "Highlands", "Traditional village", "Temples"],
@@ -166,8 +170,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "south",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Spend the day on the Bukit Peninsula visiting Tanjung Benoa water sports, Melasti Beach, GWK Cultural Park, and Uluwatu Temple before sunset Kecak dance and Jimbaran Bay seafood.",
+      "Spend the day on Bali's south coast: water sports at Tanjung Benoa, Melasti Beach, GWK park, sunset Kecak dance at Uluwatu, and dinner at Jimbaran.",
     stops: [
       "Tanjung Benoa water sports",
       "Melasti Beach",
@@ -181,7 +186,7 @@ export const tourPackages: TourPackage[] = [
     pickup: [...DAY_TOUR_PICKUP],
     images: [
       "/images/destinations/tanjung-benoa.webp",
-      "/images/destinations/gwk-cultural-park.webp",
+      "/images/destinations/melasti-beach.webp",
       "/images/destinations/uluwatu-temple.webp",
       "/images/destinations/kecak-dance.webp",
     ],
@@ -201,8 +206,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "east",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Travel into East Bali to visit Lempuyang Temple, Tirta Gangga Water Palace, a local coffee plantation, Taman Ujung Water Palace, and Virgin Beach.",
+      "Head east to Lempuyang Temple, visit the royal water gardens at Tirta Gangga and Taman Ujung, taste local coffee, and relax at Virgin Beach.",
     stops: [
       "Lempuyang Temple (Gate of Heaven)",
       "Tirta Gangga Water Palace",
@@ -235,8 +241,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "north",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Climb into Bali's cool northern hills to see Leke Leke Waterfall, lakeside Ulun Danu Beratan Temple, Jatiluwih Rice Terraces, a coffee plantation, and Taman Ayun Temple.",
+      "Drive into the cool north hills for Leke Leke Waterfall, lake temple Ulun Danu Beratan, wide Jatiluwih rice fields, coffee tasting, and Taman Ayun Temple.",
     stops: [
       "Leke Leke Waterfall",
       "Ulun Danu Beratan Temple",
@@ -250,9 +257,9 @@ export const tourPackages: TourPackage[] = [
     pickup: [...DAY_TOUR_PICKUP],
     images: [
       "/images/destinations/ulun-danu.webp",
+      "/images/destinations/leke-leke.webp",
       "/images/destinations/jatiluwih.webp",
       "/images/destinations/taman-ayun.webp",
-      "/images/destinations/leke-leke.webp",
     ],
     tags: ["Waterfalls", "Bedugul", "Rice terraces", "Temples"],
     customDestinationIds: [
@@ -269,8 +276,9 @@ export const tourPackages: TourPackage[] = [
     category: "day-tour",
     region: "west",
     durationLabel: "Full day",
+    serviceNote: "Private tour with Wayan in an AC car",
     summary:
-      "Visit lakeside Ulun Danu Beratan Temple, walk the wide Jatiluwih Rice Terraces, cool off at Yeh Hoo Waterfall, and catch sunset by the ocean at Tanah Lot Temple.",
+      "Visit lakeside Ulun Danu Beratan Temple, walk the green terraces at Jatiluwih, stop by Yeh Hoo Waterfall, and watch sunset at Tanah Lot Temple.",
     stops: [
       "Ulun Danu Beratan Temple",
       "Jatiluwih Rice Terraces",
@@ -281,10 +289,10 @@ export const tourPackages: TourPackage[] = [
     excluded: [...DAY_TOUR_EXCLUDED],
     pickup: [...DAY_TOUR_PICKUP],
     images: [
-      "/images/destinations/ulun-danu.webp",
-      "/images/destinations/jatiluwih.webp",
-      "/images/destinations/yeh-hoo.webp",
       "/images/destinations/tanah-lot.webp",
+      "/images/destinations/ulun-danu.webp",
+      "/images/destinations/yeh-hoo.webp",
+      "/images/destinations/jatiluwih.webp",
     ],
     tags: ["Sunset", "Tanah Lot", "Rice terraces", "Temples"],
     customDestinationIds: [
@@ -301,8 +309,9 @@ export const tourPackages: TourPackage[] = [
     region: "highlands",
     durationLabel: "About 4 hours",
     minPax: 2,
+    serviceNote: "Hotel pickup + local 4WD jeep driver",
     summary:
-      "Watch sunrise across Mount Batur's black sand and black lava fields from a 4WD jeep with a local driver, simple mountain breakfast, and a coffee plantation stop on the return.",
+      "Ride a 4WD jeep to see sunrise over Mount Batur and the black lava fields, enjoy a simple breakfast on the volcano, and visit a coffee farm.",
     stops: [
       "Hotel pick-up",
       "Jeep starting point",
@@ -361,8 +370,9 @@ export const tourPackages: TourPackage[] = [
     region: "highlands",
     durationLabel: "About 9 hours",
     minPax: 2,
+    serviceNote: "Hotel pickup + local hiking guide",
     summary:
-      "Hike up Mount Batur (1,717 m) with a professional local hiking guide for sunrise and a breakfast box at the summit, followed by a crater walk and an optional coffee stop.",
+      "Hike up Mount Batur (1,717 m) with a local mountain guide for sunrise breakfast at the top, walk the crater rim, and stop for coffee on the way back.",
     stops: [
       "Drive to the starting point",
       "Safety briefing with a professional local hiking guide",
@@ -396,9 +406,9 @@ export const tourPackages: TourPackage[] = [
       "01:00 to 01:30 (Canggu, Kuta, Seminyak, Nusa Dua)",
     ],
     images: [
-      "/images/destinations/kintamani-batur.webp",
-      "/images/destinations/batur-sunrise-jeep.webp",
       "/images/destinations/batur-sunrise-trek.webp",
+      "/images/destinations/kintamani-batur.webp",
+      "/images/destinations/coffee-plantation.webp",
     ],
     tags: ["Sunrise trek", "Mount Batur", "Local guide", "1,717 m"],
     customDestinationIds: ["dest-batur-trek", "dest-coffee-plantation"],
@@ -410,8 +420,9 @@ export const tourPackages: TourPackage[] = [
     region: "east",
     durationLabel: "About 12 hours (overnight)",
     minPax: 2,
+    serviceNote: "Hotel pickup + local hiking guide",
     summary:
-      "Begin late at night with a local hiking guide to climb Mount Agung before dawn, reaching the summit crater for sunrise and breakfast above the clouds.",
+      "Start late at night with a local mountain guide to climb Mount Agung and watch sunrise with breakfast near the summit crater.",
     stops: [
       "Overnight drive to the starting point",
       "Arrival and safety briefing",
@@ -444,7 +455,6 @@ export const tourPackages: TourPackage[] = [
     images: [
       "/images/destinations/mount-agung-trek.webp",
       "/images/destinations/besakih.webp",
-      "/images/destinations/coffee-plantation.webp",
     ],
     tags: ["Overnight trek", "Mount Agung", "Sunrise", "Local guide"],
     customDestinationIds: ["dest-mount-agung-trek", "dest-coffee-plantation"],
@@ -456,8 +466,9 @@ export const tourPackages: TourPackage[] = [
     region: "ubud",
     durationLabel: "Half day",
     minPax: 2,
+    serviceNote: "Shared hotel transfer + local ATV & rafting operator",
     summary:
-      "Combine a 1.5-hour Ubud ATV quad bike trail with a river rafting session, safety gear, shower facilities, and lunch included.",
+      "Spend half a day on a 1.5-hour ATV quad bike ride and a river rafting trip in Ubud, with safety gear, towels, showers, and lunch included.",
     stops: [
       "Welcome drink and safety briefing",
       "1.5-hour ATV ride (single or tandem)",
@@ -499,8 +510,8 @@ export const tourPackages: TourPackage[] = [
     ],
     images: [
       "/images/destinations/ayung-rafting.webp",
-      "/images/destinations/tegallalang.webp",
       "/images/destinations/ubud-atv.webp",
+      "/images/destinations/tegallalang.webp",
     ],
     tags: ["ATV ride", "Rafting", "Half day", "Ubud"],
     customDestinationIds: ["dest-atv-ride", "dest-ayung-rafting"],
@@ -512,8 +523,9 @@ export const tourPackages: TourPackage[] = [
     region: "north",
     durationLabel: "Early morning",
     minPax: 2,
+    serviceNote: "Private car with Wayan + private local boat",
     summary:
-      "Depart early from the Ubud area to Lovina Beach for a private traditional boat outing at sunrise to spot wild dolphins and snorkel with equipment provided.",
+      "Leave Ubud early for Lovina Beach in North Bali to ride a private boat at sunrise for wild dolphin watching and snorkeling.",
     stops: [
       "Early morning drive to Lovina Beach",
       "Traditional boat to see wild dolphins",

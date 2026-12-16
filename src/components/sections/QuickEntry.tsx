@@ -11,12 +11,12 @@ export function QuickEntry() {
             <div className="flex flex-col justify-between gap-5 lg:col-span-7 lg:pr-10">
               <div className="space-y-2.5">
                 <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-charcoal">
-                  Have your own Bali wishlist?
+                  Want to choose your own places?
                 </h2>
                 <p className="max-w-lg text-sm sm:text-base leading-relaxed text-ink-muted">
-                  Use our Custom Tour Builder for a single day or 2 to 14
-                  consecutive days across Ubud, East, South, North, or West Bali
-                  before messaging Wayan.
+                  Pick your favorite Bali spots for 1 day or a multi-day trip (2
+                  to 14 days), see if they fit together smoothly, and send your
+                  list to Wayan.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -40,12 +40,12 @@ export function QuickEntry() {
             <div className="flex flex-col justify-between gap-5 border-t border-border pt-7 lg:border-t-0 lg:pt-0 lg:col-span-5 lg:pl-10">
               <div className="space-y-2.5">
                 <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-charcoal">
-                  Landing at Ngurah Rai Airport (DPS)?
+                  Flying into Bali Airport (DPS)?
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                  Book a direct pickup or drop-off between DPS Airport and Ubud,
-                  Seminyak, Canggu, Sanur, or Uluwatu with honest luggage
-                  capacity advice.
+                  Book a private pickup or drop-off between DPS Airport and your
+                  hotel in Ubud, Canggu, Seminyak, Sanur, Uluwatu, or harbor
+                  boats.
                 </p>
               </div>
               <div>

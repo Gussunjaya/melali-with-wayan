@@ -57,6 +57,8 @@ export function Header() {
               alt="Melali With Wayan logo"
               width={44}
               height={44}
+              priority
+              fetchPriority="high"
               className="h-10 w-10 sm:h-11 sm:w-11 rounded-sm object-cover border border-border transition-transform duration-300 group-hover:scale-[1.03]"
             />
             <div className="leading-tight">

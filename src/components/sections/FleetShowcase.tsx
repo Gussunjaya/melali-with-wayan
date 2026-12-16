@@ -93,7 +93,7 @@ export function FleetShowcase() {
                 </button>
               </div>
 
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 {mode === "tours" ? (
                   <m.div
                     key="tours"
@@ -170,6 +170,29 @@ export function FleetShowcase() {
                   <span>Non-smoking cabin / Cold water &amp; USB charging</span>
                 </figcaption>
               </figure>
+              {vehicle.gallery && vehicle.gallery.length > 0 ? (
+                <div className="mt-3 grid grid-cols-3 gap-2.5">
+                  {vehicle.gallery.slice(0, 3).map((item) => (
+                    <figure
+                      key={item.image.src}
+                      className="overflow-hidden rounded-sm border border-border bg-surface"
+                    >
+                      <div className="relative aspect-[4/3] w-full bg-linen">
+                        <Image
+                          src={item.image.src}
+                          alt={item.image.alt}
+                          fill
+                          sizes="(max-width: 1024px) 33vw, 16vw"
+                          className="object-cover"
+                        />
+                      </div>
+                      <figcaption className="px-2 py-1 text-[11px] font-medium text-ink-muted truncate">
+                        {item.label}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : null}
             </ClipReveal>
           </div>
         </div>

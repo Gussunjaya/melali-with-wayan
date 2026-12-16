@@ -7,27 +7,27 @@ export const testimonials: Testimonial[] = [];
 export const directExpectations: DirectExpectation[] = [
   {
     id: "exp-direct-reply",
-    title: "Personal replies from Wayan",
+    title: "Replies straight from Wayan",
     detail:
-      "Your WhatsApp message goes directly to Wayan in Ubud, never an automated dispatch desk or commission agent.",
+      "Your WhatsApp message goes directly to Wayan in Ubud, never an agency desk or call center.",
   },
   {
     id: "exp-clear-quote",
-    title: "Upfront vehicle quote on WhatsApp",
+    title: "Clear price on WhatsApp",
     detail:
-      "Receive a clear car-and-driver quote covering fuel and parking before confirming your dates.",
+      "You get a clear car-and-driver price including petrol and parking before you confirm your dates.",
   },
   {
     id: "exp-flexible-payment",
     title: "Pay in cash or bank transfer",
     detail:
-      "No online prepayment checkout. Agree on your schedule first and pay Wayan directly in cash or bank transfer.",
+      "No card or online checkout needed. Agree on your plan first and pay Wayan directly in cash or transfer.",
   },
   {
     id: "exp-clean-apv",
-    title: "Private air-conditioned Suzuki APV",
+    title: "Private cool Suzuki APV",
     detail:
-      "Travel at your own pace with dual front and rear AC, cold bottled mineral water, USB phone chargers, and only the stops you agree on.",
+      "Ride comfortably with strong front and rear AC, cold bottled water, USB phone chargers, and only the stops you want.",
   },
 ];
 

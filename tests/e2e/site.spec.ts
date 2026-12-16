@@ -160,6 +160,7 @@ test.describe("Multi-viewport visual, page weight & compliance audit", () => {
       await page.waitForTimeout(150);
 
       const metrics = await page.evaluate(() => {
+        const footer = document.querySelector("footer");
         const footerInner = document.querySelector("footer > div");
         const style = footerInner ? getComputedStyle(footerInner) : null;
         return {
@@ -168,13 +169,21 @@ test.describe("Multi-viewport visual, page weight & compliance audit", () => {
             document.documentElement.clientWidth,
           paddingTop: style ? parseFloat(style.paddingTop) : 0,
           paddingBottom: style ? parseFloat(style.paddingBottom) : 0,
+          footerHeight: footer ? footer.getBoundingClientRect().height : 0,
+          innerWidth: footerInner
+            ? footerInner.getBoundingClientRect().width
+            : 0,
         };
       });
       expect(metrics.overflow).toBe(false);
-      expect(metrics.paddingTop).toBeGreaterThanOrEqual(32);
-      expect(metrics.paddingTop).toBeLessThanOrEqual(64);
-      expect(metrics.paddingBottom).toBeGreaterThanOrEqual(32);
-      expect(metrics.paddingBottom).toBeLessThanOrEqual(64);
+      expect(metrics.paddingTop).toBeGreaterThanOrEqual(20);
+      expect(metrics.paddingTop).toBeLessThanOrEqual(40);
+      expect(metrics.paddingBottom).toBeGreaterThanOrEqual(20);
+      expect(metrics.paddingBottom).toBeLessThanOrEqual(68);
+      if (vp.width >= 1440) {
+        expect(metrics.innerWidth).toBeGreaterThanOrEqual(1280);
+        expect(metrics.footerHeight).toBeLessThanOrEqual(220);
+      }
     }
   });
 });
@@ -247,6 +256,15 @@ test.describe("Tours grid, AutoSlider, and Package Detail View", () => {
     await showcase.getByRole("button", { name: "Next photo" }).click();
     await expect(showcase.getByText("2 / 6")).toBeVisible();
 
+    const pauseBtn = showcase.getByRole("button", {
+      name: /Pause photo slideshow/i,
+    });
+    await expect(pauseBtn).toBeVisible();
+    await pauseBtn.click();
+    await expect(
+      showcase.getByRole("button", { name: /Play photo slideshow/i })
+    ).toHaveAttribute("aria-pressed", "true");
+
     const firstCardCarousel = page
       .locator("[data-tour-card] [role='region'][aria-roledescription='carousel']")
       .first();
@@ -254,6 +272,12 @@ test.describe("Tours grid, AutoSlider, and Package Detail View", () => {
     await expect(
       firstCardCarousel.getByRole("button", { name: "Go to photo 1" })
     ).toHaveAttribute("aria-pressed", "true");
+
+    const dotBox = await firstCardCarousel
+      .getByRole("button", { name: "Go to photo 1" })
+      .boundingBox();
+    expect(dotBox?.height ?? 0).toBeGreaterThanOrEqual(24);
+    expect(dotBox?.width ?? 0).toBeGreaterThanOrEqual(24);
 
     // Hover pauses autoplay; mouse move out allows auto-advance
     await firstCardCarousel.hover();
@@ -280,20 +304,33 @@ test.describe("Tours grid, AutoSlider, and Package Detail View", () => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/tours/", { waitUntil: "load" });
 
-    await page.getByRole("button", { name: "Sunrise & Adventure" }).click();
+    await page
+      .getByRole("button", { name: "Adventure & Local Experiences" })
+      .click();
     await expect(page.getByText("Showing 5 of 13 tours")).toBeVisible();
     await page.getByRole("button", { name: "All", exact: true }).click();
     await expect(page.getByText("Showing 13 of 13 tours")).toBeVisible();
 
-    const firstCardTitleBtn = page
-      .locator('[data-tour-card="best-of-ubud-jungle-swing"] h2 button');
-    await firstCardTitleBtn.click();
+    const firstCard = page.locator(
+      '[data-tour-card="best-of-ubud-jungle-swing"]'
+    );
+    const detailsTriggersCount = await firstCard
+      .locator('button[aria-label^="Details for"]')
+      .count();
+    expect(detailsTriggersCount).toBe(1);
+    const firstCardDetailsBtn = firstCard.locator(
+      'button[aria-label^="Details for"]'
+    );
+    await firstCardDetailsBtn.click();
 
     await expect(page).toHaveURL(/\/tours\/best-of-ubud-jungle-swing\/?$/);
     const modal = page.locator("[data-tour-dossier]");
     await expect(modal).toBeVisible();
     await expect(modal.locator("#dossier-title")).toContainText(
       "Best of Ubud with Jungle Swing"
+    );
+    await expect(modal.locator("[data-stop-detail]").first()).toContainText(
+      "stepped green rice fields"
     );
 
     const waHref = await modal
@@ -307,10 +344,10 @@ test.describe("Tours grid, AutoSlider, and Package Detail View", () => {
     await page.keyboard.press("Escape");
     await expect(modal).toBeHidden();
     await expect(page).toHaveURL(/\/tours\/$/);
-    await expect(firstCardTitleBtn).toBeFocused();
+    await expect(firstCardDetailsBtn).toBeFocused();
 
     // Test browser Back button closes modal cleanly
-    await firstCardTitleBtn.click();
+    await firstCardDetailsBtn.click();
     await expect(modal).toBeVisible();
     await page.goBack();
     await expect(modal).toBeHidden();
@@ -349,15 +386,35 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
       "Lempuyang Temple (Gate of Heaven)"
     );
 
-    // Search for a North Bali waterfall
+    // Search for a North Bali waterfall -> click card to preview detail modal, then Add to My Route
     await page.locator("#custom-destination-search").fill("Sekumpul");
-    await page.getByRole("button", { name: /Sekumpul Waterfall/i }).click();
+    await page
+      .getByRole("button", { name: "View details for Sekumpul Waterfall" })
+      .click();
+    const destModal = page.locator("[data-destination-modal]");
+    await expect(destModal).toBeVisible();
+    await expect(destModal).toContainText("Bali's tallest waterfall cluster");
+    await destModal.getByRole("button", { name: "Add to My Route" }).click();
+    await destModal
+      .getByRole("button", { name: "Close", exact: true })
+      .click();
+    await expect(destModal).toBeHidden();
     await expect(
       page.locator("[data-route-level='spread']")
     ).toBeVisible();
 
-    // Verify all WA links on page & custom builder output point to 6283142749328
+    // Direct checkbox selection without opening modal
     await page.locator("#custom-destination-search").fill("");
+    const directCb = page.getByRole("checkbox", {
+      name: "Select Tegallalang Rice Terrace",
+    });
+    const wasChecked = await directCb.getAttribute("aria-checked");
+    await directCb.click();
+    await expect(destModal).toBeHidden();
+    await expect(directCb).toHaveAttribute(
+      "aria-checked",
+      wasChecked === "true" ? "false" : "true"
+    );
     await page.evaluate(() => {
       (window as unknown as { __waOpened: string[] }).__waOpened = [];
       window.open = ((url?: string | URL) => {
@@ -441,10 +498,67 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
     await page.goto("/", { waitUntil: "load" });
     const links = page.locator('a[href*="wa.me/"]');
     const count = await links.count();
-    expect(count).toBeGreaterThanOrEqual(8);
+    expect(count).toBeGreaterThanOrEqual(6);
     for (let i = 0; i < count; i++) {
       const href = await links.nth(i).getAttribute("href");
       expect(href).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
     }
+  });
+
+  test("no-JS fallback renders Hero and About visible, prefers-reduced-motion works, and header logo + meta theme-color are optimized", async ({
+    browser,
+    baseURL,
+  }) => {
+    const noJsContext = await browser.newContext({
+      javaScriptEnabled: false,
+    });
+    const noJsPage = await noJsContext.newPage();
+    await noJsPage.setViewportSize({ width: 1440, height: 900 });
+    await noJsPage.goto(`${baseURL}/`, { waitUntil: "domcontentloaded" });
+
+    const heroState = await noJsPage.evaluate(() => {
+      const h1 = document.querySelector("[data-hero-wa] h1");
+      const spans = Array.from(document.querySelectorAll("[data-hero-wa] h1 span"));
+      const h1Style = h1 ? getComputedStyle(h1) : null;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      const logoImg = document.querySelector("header img");
+      return {
+        text: h1?.textContent ?? "",
+        opacity: h1Style ? parseFloat(h1Style.opacity) : 0,
+        spanTransforms: spans.map((s) => getComputedStyle(s).transform),
+        themeColor: metaTheme?.getAttribute("content") ?? null,
+        logoLoading: logoImg?.getAttribute("loading") ?? null,
+      };
+    });
+    expect(heroState.text).toContain("See Bali at your own pace");
+    expect(heroState.opacity).toBeGreaterThanOrEqual(0.99);
+    for (const tr of heroState.spanTransforms) {
+      expect(tr).toBe("none");
+    }
+    expect(heroState.themeColor).toBe("#F6F2EA");
+    expect(heroState.logoLoading).not.toBe("lazy");
+
+    await noJsPage.goto(`${baseURL}/about/`, { waitUntil: "domcontentloaded" });
+    const aboutOpacity = await noJsPage.evaluate(() => {
+      const mainH2 = document.querySelector("main h2");
+      return mainH2 ? parseFloat(getComputedStyle(mainH2).opacity) : 0;
+    });
+    expect(aboutOpacity).toBeGreaterThanOrEqual(0.99);
+    await noJsContext.close();
+
+    const reducedContext = await browser.newContext({
+      reducedMotion: "reduce",
+    });
+    const reducedPage = await reducedContext.newPage();
+    await reducedPage.setViewportSize({ width: 1280, height: 800 });
+    await reducedPage.goto(`${baseURL}/`, { waitUntil: "load" });
+    const showcase = reducedPage.getByRole("region", {
+      name: "On the road with Wayan photo slider",
+    });
+    await showcase.scrollIntoViewIfNeeded();
+    await expect(showcase.getByText("1 / 6")).toBeVisible();
+    await reducedPage.waitForTimeout(5500);
+    await expect(showcase.getByText("1 / 6")).toBeVisible();
+    await reducedContext.close();
   });
 });

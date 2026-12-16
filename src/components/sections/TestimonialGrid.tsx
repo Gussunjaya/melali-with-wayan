@@ -24,11 +24,11 @@ export function TestimonialGrid({
           <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-4 space-y-2.5">
               <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight text-charcoal">
-                Direct With Wayan: What to Expect
+                Booking straight with Wayan
               </h2>
               <p className="max-w-sm text-sm sm:text-base leading-relaxed text-ink-muted">
-                Clear communication, honest route timing, and one private car
-                from WhatsApp chat to drop-off.
+                Fast WhatsApp replies, honest driving times, and one private
+                car from pickup to drop-off.
               </p>
             </div>
 

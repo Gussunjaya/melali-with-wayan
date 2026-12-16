@@ -1,7 +1,7 @@
 "use client";
 
 import { useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import {
   useCallback,
@@ -9,6 +9,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type KeyboardEvent,
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/cn";
@@ -28,6 +29,7 @@ export interface AutoSliderProps {
   showProgress?: boolean;
   showArrows?: boolean;
   showCounter?: boolean;
+  showPauseButton?: boolean;
   zoomActive?: boolean;
   aspect?: string;
   startDelay?: number;
@@ -36,8 +38,7 @@ export interface AutoSliderProps {
   ariaLabel: string;
   activeIndex?: number;
   onIndexChange?: (nextIndex: number) => void;
-  onSlideClick?: (index: number) => void;
-  slideClickLabel?: string;
+  onContainerClick?: () => void;
   className?: string;
   children?: ReactNode;
 }
@@ -51,6 +52,7 @@ export function AutoSlider({
   showProgress = false,
   showArrows = false,
   showCounter = false,
+  showPauseButton = false,
   zoomActive = false,
   aspect = "aspect-[4/3]",
   startDelay = 0,
@@ -59,14 +61,14 @@ export function AutoSlider({
   ariaLabel,
   activeIndex,
   onIndexChange,
-  onSlideClick,
-  slideClickLabel,
+  onContainerClick,
   className,
   children,
 }: AutoSliderProps) {
   const count = images.length;
   const prefersReduced = useReducedMotion();
   const rootRef = useRef<HTMLDivElement>(null);
+  const dotRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const [internalIndex, setInternalIndex] = useState(0);
@@ -81,6 +83,7 @@ export function AutoSlider({
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [touchPaused, setTouchPaused] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
   const [delayReady, setDelayReady] = useState(startDelay <= 0);
   const [visitedIndices, setVisitedIndices] = useState<number[]>([0]);
 
@@ -149,6 +152,7 @@ export function AutoSlider({
     count <= 1 ||
     !inView ||
     tabHidden ||
+    userPaused ||
     (pauseOnHover && hovered) ||
     focused ||
     touchPaused;
@@ -179,6 +183,23 @@ export function AutoSlider({
     setIndex((prev) => (prev + 1) % count);
   }, [count, setIndex]);
 
+  const handleDotKeyDown = (
+    e: KeyboardEvent<HTMLButtonElement>,
+    idx: number
+  ) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      const targetIdx = (idx + 1) % count;
+      setIndex(targetIdx);
+      dotRefs.current[targetIdx]?.focus();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      const targetIdx = (idx - 1 + count) % count;
+      setIndex(targetIdx);
+      dotRefs.current[targetIdx]?.focus();
+    }
+  };
+
   if (count === 0) return null;
 
   return (
@@ -187,6 +208,8 @@ export function AutoSlider({
       role="region"
       aria-roledescription="carousel"
       aria-label={ariaLabel}
+      data-paused={isPaused ? "true" : "false"}
+      onClick={() => onContainerClick?.()}
       onMouseEnter={() => {
         if (pauseOnHover) setHovered(true);
       }}
@@ -222,6 +245,7 @@ export function AutoSlider({
       }}
       className={cn(
         "relative w-full overflow-hidden bg-linen select-none",
+        onContainerClick ? "cursor-pointer" : undefined,
         aspect,
         className
       )}
@@ -250,7 +274,7 @@ export function AutoSlider({
                 zoomActive && !prefersReduced
                   ? {
                       transitionProperty: "transform",
-                      transitionDuration: active ? `${interval}ms` : "300ms",
+                      transitionDuration: active && !isPaused ? `${interval}ms` : "300ms",
                       transitionTimingFunction: "linear",
                     }
                   : undefined
@@ -276,15 +300,6 @@ export function AutoSlider({
         );
       })}
 
-      {onSlideClick ? (
-        <button
-          type="button"
-          onClick={() => onSlideClick(currentIndex)}
-          aria-label={slideClickLabel ?? ariaLabel}
-          className="absolute inset-0 z-[2] cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ivory"
-        />
-      ) : null}
-
       {children}
 
       {showArrows && count > 1 ? (
@@ -296,7 +311,7 @@ export function AutoSlider({
               goPrev();
             }}
             aria-label="Previous photo"
-            className="absolute left-2.5 top-1/2 z-[4] -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/30 bg-charcoal/70 text-white hover:bg-charcoal cursor-pointer transition-colors"
+            className="absolute left-2.5 top-1/2 z-[4] -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-white/30 bg-charcoal/75 text-white hover:bg-charcoal cursor-pointer transition-colors"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -307,11 +322,33 @@ export function AutoSlider({
               goNext();
             }}
             aria-label="Next photo"
-            className="absolute right-2.5 top-1/2 z-[4] -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-sm border border-white/30 bg-charcoal/70 text-white hover:bg-charcoal cursor-pointer transition-colors"
+            className="absolute right-2.5 top-1/2 z-[4] -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-sm border border-white/30 bg-charcoal/75 text-white hover:bg-charcoal cursor-pointer transition-colors"
           >
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </>
+      ) : null}
+
+      {showPauseButton && count > 1 && !prefersReduced ? (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setUserPaused((prev) => !prev);
+          }}
+          aria-pressed={userPaused}
+          aria-label={
+            userPaused ? "Play photo slideshow" : "Pause photo slideshow"
+          }
+          className="absolute left-3 top-3 z-[4] inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-white/30 bg-charcoal/80 px-2.5 py-1.5 text-[11px] font-semibold text-white hover:bg-charcoal cursor-pointer transition-colors"
+        >
+          {userPaused ? (
+            <Play className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
+          <span>{userPaused ? "Play" : "Pause"}</span>
+        </button>
       ) : null}
 
       {showCounter && count > 1 ? (
@@ -322,7 +359,7 @@ export function AutoSlider({
 
       {showDots && count > 1 ? (
         <div
-          className="absolute bottom-2.5 left-1/2 z-[4] flex -translate-x-1/2 items-center gap-1.5 rounded-sm bg-charcoal/55 px-2 py-1"
+          className="absolute bottom-1.5 left-1/2 z-[4] flex -translate-x-1/2 items-center rounded-sm bg-charcoal/60 px-1"
           role="group"
           aria-label="Slide indicators"
         >
@@ -331,20 +368,28 @@ export function AutoSlider({
             return (
               <button
                 key={idx}
+                ref={(el) => {
+                  dotRefs.current[idx] = el;
+                }}
                 type="button"
+                tabIndex={active ? 0 : -1}
                 aria-label={`Go to photo ${idx + 1}`}
                 aria-pressed={active}
+                onKeyDown={(e) => handleDotKeyDown(e, idx)}
                 onClick={(e) => {
                   e.stopPropagation();
                   setIndex(idx);
                 }}
-                className={cn(
-                  "h-1.5 cursor-pointer rounded-none transition-all duration-300",
-                  active
-                    ? "w-5 bg-white"
-                    : "w-2.5 bg-white/50 hover:bg-white/80"
-                )}
-              />
+                className="inline-flex min-h-[36px] min-w-[30px] items-center justify-center px-1 py-2 cursor-pointer focus-visible:outline-offset-[-2px]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "block h-1.5 rounded-none transition-[width,background-color,opacity] duration-300",
+                    active ? "w-5 bg-white" : "w-2.5 bg-white/55"
+                  )}
+                />
+              </button>
             );
           })}
         </div>

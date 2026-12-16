@@ -5,7 +5,6 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { FleetShowcase } from "@/components/sections/FleetShowcase";
 import { Gallery } from "@/components/sections/Gallery";
 import { PageHero } from "@/components/sections/PageHero";
-import { TestimonialGrid } from "@/components/sections/TestimonialGrid";
 import { ClipReveal } from "@/components/ui/Reveal";
 import { guideFleet } from "@/data/guide-fleet";
 import { buildMetadata } from "@/lib/seo";
@@ -25,8 +24,8 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        title="Meet Wayan, your local Bali driver and guide"
-        subtitle="When you book Melali With Wayan, you ride directly with the local host who plans your route, meets you at your lobby, and drives you safely around Bali."
+        title="Meet Wayan, your local Bali driver"
+        subtitle="Book with Wayan in Ubud. One driver plans your route, picks you up at your hotel, and drives you safely around Bali."
         metaItems={[
           guideFleet.baseVillage,
           `${guideFleet.yearsExperience}+ years on Bali roads`,
@@ -66,7 +65,7 @@ export default function AboutPage() {
                     <span>
                       {hasVerifiedPortrait
                         ? guideFleet.roleTitle
-                        : guideFleet.baseVillage}
+                        : "Real portrait coming soon"}
                     </span>
                   </figcaption>
                 </figure>
@@ -86,12 +85,11 @@ export default function AboutPage() {
               </div>
 
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold leading-tight text-ink">
-                Personal Ubud hospitality from first WhatsApp message to
-                drop-off
+                Warm Ubud hospitality from first chat to hotel drop-off
               </h2>
 
               <div className="space-y-3.5 text-base leading-relaxed text-ink-muted">
-                {guideFleet.story.map((paragraph) => (
+                {guideFleet.aboutStory.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
@@ -121,7 +119,7 @@ export default function AboutPage() {
 
           <div className="space-y-6 border-t border-border pt-12">
             <h2 className="font-display text-2xl sm:text-3xl font-semibold text-charcoal">
-              Why travelers book directly with a local driver
+              Why travelers ride with a local driver
             </h2>
             <div className="grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
               {guideFleet.directBenefits.map((benefit) => (
@@ -144,7 +142,6 @@ export default function AboutPage() {
 
       <FleetShowcase />
       <Gallery />
-      <TestimonialGrid />
       <CtaBand />
     </>
   );

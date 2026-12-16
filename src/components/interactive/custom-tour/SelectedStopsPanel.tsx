@@ -84,8 +84,9 @@ export function SelectedStopsPanel({
           </h2>
           <p className="text-xs text-ink-muted tabular-nums">
             {stops.length} {stops.length === 1 ? "stop" : "stops"} selected /
-            ~{Number(totalHoursAll.toFixed(1))} hrs sightseeing
-            {tripType === "single" ? " (drag or use arrows to reorder)" : ""}
+            ~{Number(totalHoursAll.toFixed(1))} hrs at stops (driving time
+            depends on Bali traffic)
+            {tripType === "single" ? " · drag or use arrows to reorder" : ""}
           </p>
         </div>
 

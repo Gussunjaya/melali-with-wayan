@@ -66,27 +66,25 @@ export function TourCard({
         eagerFirst={eagerImage}
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
         ariaLabel={`${tour.title} photo gallery`}
-        slideClickLabel={`Open full details for ${tour.title}`}
-        onSlideClick={() => onOpenDetail(tour)}
+        onContainerClick={() => onOpenDetail(tour)}
         className="shrink-0"
       />
 
-      <div className="flex flex-1 flex-col p-5 space-y-3.5">
+      <div className="flex flex-1 flex-col p-5 space-y-3">
         <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
           <span className="truncate">{REGION_SHORT_LABELS[tour.region]}</span>
           <span className="shrink-0 text-ink-muted">
-            {tour.category === "day-tour" ? "Day tour" : "Sunrise & adventure"}
+            {tour.category === "day-tour"
+              ? "Private with Wayan"
+              : "Adventure & Local"}
           </span>
         </div>
 
-        <HeadingTag className="font-display text-xl font-semibold leading-snug text-charcoal line-clamp-2 min-h-[3.25rem]">
-          <button
-            type="button"
-            onClick={() => onOpenDetail(tour)}
-            className="text-left hover:text-forest transition-colors cursor-pointer"
-          >
-            {tour.title}
-          </button>
+        <HeadingTag
+          onClick={() => onOpenDetail(tour)}
+          className="font-display text-xl font-semibold leading-snug text-charcoal line-clamp-2 min-h-[3.25rem] cursor-pointer hover:text-forest transition-colors"
+        >
+          {tour.title}
         </HeadingTag>
 
         <p className="text-sm leading-relaxed text-ink-muted line-clamp-2 min-h-[2.8rem]">
@@ -109,7 +107,7 @@ export function TourCard({
           ) : null}
         </ul>
 
-        <div className="mt-auto border-t border-border/80 pt-4 space-y-3">
+        <div className="mt-auto border-t border-border/80 pt-3.5 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-ink-muted">
             <span>{tour.durationLabel}</span>
             {tour.minPax ? (
@@ -121,7 +119,11 @@ export function TourCard({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <p className="text-[11px] text-ink-muted truncate">
+            {tour.serviceNote}
+          </p>
+
+          <div className="flex items-center gap-2 pt-0.5">
             <a
               href={waUrl}
               target="_blank"
@@ -141,6 +143,7 @@ export function TourCard({
 
             <button
               type="button"
+              aria-label={`Details for ${tour.title}`}
               onClick={() => onOpenDetail(tour)}
               className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1 rounded-md border border-border bg-surface px-3 py-2 text-xs font-semibold text-charcoal hover:bg-linen transition-colors cursor-pointer"
             >

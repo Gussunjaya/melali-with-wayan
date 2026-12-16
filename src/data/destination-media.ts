@@ -110,7 +110,7 @@ export const DESTINATION_MEDIA: Record<string, DestinationMediaMeta> = {
   },
   "/images/destinations/leke-leke.webp": {
     label: "Leke Leke Waterfall",
-    alt: "Slender white waterfall dropping into a green gorge at Leke Leke in North Bali",
+    alt: "Thatched wooden Leke Leke entrance gazebo surrounded by tropical foliage in North Bali",
   },
   "/images/destinations/ulun-danu.webp": {
     label: "Ulun Danu Beratan Temple",
@@ -150,7 +150,7 @@ export const DESTINATION_MEDIA: Record<string, DestinationMediaMeta> = {
   },
   "/images/destinations/ubud-atv.webp": {
     label: "Ubud ATV Ride",
-    alt: "Quad bike trail winding through muddy tropical jungle palms near Ubud, Bali",
+    alt: "All-terrain off-road vehicle stopped on a dirt trail with blue coastal horizon",
   },
   "/images/destinations/ayung-rafting.webp": {
     label: "Ayung River Rafting",
@@ -162,7 +162,7 @@ export const DESTINATION_MEDIA: Record<string, DestinationMediaMeta> = {
   },
   "/images/destinations/lovina-snorkeling.webp": {
     label: "Lovina Snorkeling",
-    alt: "Clear coastal coral reef water off North Bali during a morning snorkeling stop",
+    alt: "Colorful underwater coral reef formations during a coastal snorkeling stop",
   },
   "/images/destinations/wanagiri-lakes.webp": {
     label: "Wanagiri & Twin Lakes",

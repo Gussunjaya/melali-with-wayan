@@ -26,13 +26,13 @@ export default function ToursPage() {
         <JsonLd key={pkg.slug} data={buildTouristTripSchema(pkg)} />
       ))}
       <PageHero
-        kicker="Private Bali Day Tours"
+        kicker="Private Bali Tours"
         title="Bali tour packages from Ubud"
-        subtitle="Choose a regional route below and ask Wayan for a clear vehicle quote on WhatsApp. No hidden markups, flexible departure times, and zero rushed stops."
+        subtitle="Pick a route below and ask Wayan for a clear car price on WhatsApp. Flexible start times, zero rushed stops, and no hidden fees."
         metaItems={[
           "Private AC Suzuki APV",
-          "Fuel & parking included",
-          "Quote first on WhatsApp",
+          "Petrol & parking included",
+          "Price first on WhatsApp",
         ]}
         accentImage={{
           src: "/images/destinations/jatiluwih.webp",
@@ -41,8 +41,8 @@ export default function ToursPage() {
       />
       <TourCatalog />
       <CtaBand
-        title="Want to combine stops from two different routes?"
-        subtitle="Mix temples, rice terraces, waterfalls, and beaches into your own schedule with our Custom Tour Builder."
+        title="Want to mix places from two different tours?"
+        subtitle="Pick your own temples, waterfalls, rice fields, and beaches in our Custom Tour Builder."
       />
     </>
   );
