@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/site-config";
@@ -32,7 +32,7 @@ export function StickyWhatsAppCTA() {
   return (
     <AnimatePresence>
       {shouldShow ? (
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
@@ -51,12 +51,12 @@ export function StickyWhatsAppCTA() {
                 method: "whatsapp",
               })
             }
-            className="inline-flex min-h-[48px] items-center gap-2 rounded-lg border border-white/20 bg-whatsapp px-4 py-3 text-sm font-semibold text-white shadow-[0_10px_28px_-6px_rgba(18,33,48,0.45)] hover:bg-whatsapp-dark transition-colors"
+            className="inline-flex min-h-[48px] items-center gap-2 rounded-md border border-white/20 bg-whatsapp px-4 py-3 text-sm font-semibold text-white shadow-[0_8px_22px_-6px_rgba(30,33,30,0.34)] hover:bg-whatsapp-dark transition-colors"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Chat With Wayan</span>
           </a>
-        </motion.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   );

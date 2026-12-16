@@ -4,10 +4,10 @@ import { galleryImages } from "@/data/testimonials-gallery";
 
 export function Gallery() {
   return (
-    <section className="border-t border-border bg-paper-deep/45 py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-10">
+    <section className="border-t border-border bg-linen/45 py-14 sm:py-20">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-8">
         <div className="max-w-2xl space-y-2.5">
-          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-ink">
+          <h2 className="font-display text-3xl sm:text-4xl font-semibold text-charcoal">
             Moments around the island
           </h2>
           <p className="text-base text-ink-muted">
@@ -25,10 +25,11 @@ export function Gallery() {
                 delay={idx * 0.04}
                 className={isWide ? "lg:col-span-6" : "lg:col-span-3"}
               >
-                <figure className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
+                <figure className="group space-y-2.5">
                   <div
-                    className={`relative w-full overflow-hidden bg-paper-deep ${isWide ? "aspect-[16/10]" : "aspect-[4/3]"
-                      }`}
+                    className={`relative w-full overflow-hidden rounded-md border border-border bg-surface ${
+                      isWide ? "aspect-[16/10]" : "aspect-[4/3]"
+                    }`}
                   >
                     <Image
                       src={item.image.src}
@@ -39,11 +40,11 @@ export function Gallery() {
                           ? "(max-width: 1024px) 100vw, 50vw"
                           : "(max-width: 640px) 100vw, 25vw"
                       }
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
-                  <figcaption className="flex flex-1 flex-col justify-between p-4 space-y-1">
-                    <p className="text-sm font-semibold text-ink leading-snug">
+                  <figcaption className="space-y-0.5">
+                    <p className="text-sm font-semibold text-charcoal leading-snug">
                       {item.caption}
                     </p>
                     <p className="text-xs text-ink-muted">{item.location}</p>

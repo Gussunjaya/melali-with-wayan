@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/Hero";
 import { IslandShowcase } from "@/components/sections/IslandShowcase";
 import { QuickEntry } from "@/components/sections/QuickEntry";
 import { TestimonialGrid } from "@/components/sections/TestimonialGrid";
-import { TrustStrip } from "@/components/sections/TrustStrip";
 import { WayanIntro } from "@/components/sections/WayanIntro";
 import { buildMetadata } from "@/lib/seo";
 
@@ -21,17 +20,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustStrip />
       <WayanIntro />
       <FeaturedTours />
-      <IslandShowcase />
       <QuickEntry />
+      <IslandShowcase />
       <FleetShowcase />
-      <TestimonialGrid
-        limit={3}
-        title="What guests enjoy about traveling with Wayan"
-        subtitle="Notes from travelers who rode with Wayan across Bali."
-      />
+      <TestimonialGrid limit={3} />
       <CtaBand />
     </>
   );

@@ -8,7 +8,7 @@ export const metadata = buildMetadata({
   description:
     "Plan your own single-day or multi-day Bali tour across Ubud, South, East, North, and West Bali with live route zone advice and instant WhatsApp quote requests.",
   path: "/custom-tour",
-  image: "/images/tours/east-lempuyang.jpg",
+  image: "/images/destinations/jatiluwih.jpg",
 });
 
 export default function CustomTourPage() {

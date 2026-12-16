@@ -3,6 +3,7 @@ import Image from "next/image";
 export interface PageHeroProps {
   title: string;
   subtitle: string;
+  /** Kept optional for backwards caller compatibility; omitted from visual chrome. */
   kicker?: string;
   metaItems?: string[];
   accentImage?: {
@@ -14,13 +15,12 @@ export interface PageHeroProps {
 export function PageHero({
   title,
   subtitle,
-  kicker,
   metaItems = [],
   accentImage,
 }: PageHeroProps) {
   return (
-    <section className="border-b border-border bg-paper-deep/55">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-6 pb-5 sm:pt-11 sm:pb-10">
+    <section data-page-hero className="border-b border-border bg-linen/55">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-7 pb-6 sm:pt-12 sm:pb-10">
         <div
           className={
             accentImage
@@ -29,16 +29,7 @@ export function PageHero({
           }
         >
           <div className={accentImage ? "lg:col-span-8 space-y-3" : "space-y-3.5"}>
-            {kicker ? (
-              <div className="flex items-center gap-3">
-                <span className="h-px w-7 bg-segara" aria-hidden="true" />
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-segara">
-                  {kicker}
-                </span>
-              </div>
-            ) : null}
-
-            <h1 className="font-display text-[1.75rem] sm:text-4xl lg:text-[2.85rem] font-semibold leading-[1.1] tracking-[-0.02em] text-ink">
+            <h1 className="font-display text-[1.85rem] sm:text-4xl lg:text-[2.95rem] font-semibold leading-[1.08] tracking-[-0.025em] text-charcoal">
               {title}
             </h1>
 
@@ -49,7 +40,7 @@ export function PageHero({
 
           {accentImage ? (
             <div className="hidden lg:block lg:col-span-4">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-border bg-surface shadow-[0_10px_28px_-10px_rgba(18,33,48,0.1)]">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-md border border-border bg-surface">
                 <Image
                   src={accentImage.src}
                   alt={accentImage.alt}
@@ -64,12 +55,12 @@ export function PageHero({
         </div>
 
         {metaItems.length > 0 ? (
-          <div className="mt-4 sm:mt-6 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-border pt-3 sm:pt-4 text-xs sm:text-sm font-medium text-ink">
+          <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-x-6 gap-y-1.5 border-t border-border pt-3.5 sm:pt-4 text-xs sm:text-sm font-medium text-charcoal">
             {metaItems.map((item) => (
               <span key={item} className="inline-flex items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 bg-segara/65"
+                  className="h-1.5 w-1.5 shrink-0 bg-olive/80"
                 />
                 <span>{item}</span>
               </span>

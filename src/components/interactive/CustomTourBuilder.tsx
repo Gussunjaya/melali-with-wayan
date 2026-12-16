@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown, MessageCircle, Sparkles, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
@@ -9,12 +9,20 @@ import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Stepper } from "@/components/ui/Stepper";
 import { customDestinations } from "@/data/custom-destinations";
+import { getTourBySlug } from "@/data/tour-packages";
 import type {
+  CustomDestination,
   DestinationCategory,
   DurationPreference,
   RouteZone,
   TripType,
 } from "@/data/types";
+import {
+  autoGroupStopsByRegion,
+  groupStopsByDay,
+  normalizeDayAssignments,
+  reorderList,
+} from "@/lib/custom-itinerary";
 import { evaluateDayTourCapacity } from "@/lib/fleet-capacity";
 import { focusFirstFieldError } from "@/lib/focus-error";
 import { analyzeRoute, ZONE_LABELS } from "@/lib/route-zones";
@@ -26,6 +34,7 @@ import {
 import { buildCustomTourMessage, DURATION_LABELS } from "@/lib/whatsapp";
 import { CapacityAdvisory } from "./CapacityAdvisory";
 import type { ContactStepValue } from "./ContactStep";
+import { SelectedStopsPanel } from "./custom-tour/SelectedStopsPanel";
 import { InquiryWizard } from "./InquiryWizard";
 import { LiveWhatsAppPreview } from "./LiveWhatsAppPreview";
 import { RouteZoneIndicator } from "./RouteZoneIndicator";
@@ -109,6 +118,7 @@ export function CustomTourBuilder() {
     "All" | DestinationCategory
   >("All");
   const [notes, setNotes] = useState("");
+  const [dayById, setDayById] = useState<Record<string, number>>({});
   const [contact, setContact] = useState<ContactStepValue>(INITIAL_CONTACT);
   const [step1Errors, setStep1Errors] = useState<Record<string, string>>({});
   const [step2Errors, setStep2Errors] = useState<Record<string, string>>({});
@@ -116,7 +126,30 @@ export function CustomTourBuilder() {
   const [attempted2, setAttempted2] = useState(false);
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
   const [submitZoneVisible, setSubmitZoneVisible] = useState(false);
+  const [loadedFromTourTitle, setLoadedFromTourTitle] = useState<string | null>(
+    null
+  );
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get("fromTour");
+    if (!slug) return;
+    const matched = getTourBySlug(slug);
+    if (!matched || matched.customDestinationIds.length === 0) return;
+
+    const validDests = customDestinations.filter((d) =>
+      matched.customDestinationIds.includes(d.id)
+    );
+    if (validDests.length === 0) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      setSelectedIds(validDests.map((d) => d.id));
+      setDuration(matched.durationType);
+      setOpenZones(Array.from(new Set(validDests.map((d) => d.zone))));
+      setLoadedFromTourTitle(matched.title);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -159,10 +192,45 @@ export function CustomTourBuilder() {
     return `${d.getFullYear()}-${m}-${day}`;
   }, []);
 
-  const selectedDestinations = useMemo(
-    () => customDestinations.filter((d) => selectedIds.includes(d.id)),
-    [selectedIds]
+  const selectedDestinations = useMemo(() => {
+    const byId = new Map<string, CustomDestination>();
+    for (const d of customDestinations) {
+      byId.set(d.id, d);
+    }
+    return selectedIds
+      .map((id) => byId.get(id))
+      .filter((d): d is CustomDestination => Boolean(d));
+  }, [selectedIds]);
+
+  const normalizedDayById = useMemo(
+    () =>
+      normalizeDayAssignments(
+        selectedIds,
+        dayById,
+        tripType === "multi" ? Math.max(2, days) : 1
+      ),
+    [selectedIds, dayById, tripType, days]
   );
+
+  const zoneCounts = useMemo(() => {
+    const counts: Partial<Record<RouteZone, number>> = {};
+    for (const d of selectedDestinations) {
+      counts[d.zone] = (counts[d.zone] ?? 0) + 1;
+    }
+    return counts;
+  }, [selectedDestinations]);
+
+  const dayGroupsInput = useMemo(() => {
+    if (tripType !== "multi") return undefined;
+    return groupStopsByDay(
+      selectedDestinations,
+      normalizedDayById,
+      Math.max(2, days)
+    ).map((g) => ({
+      day: g.day,
+      destinations: g.stops.map((s) => s.name),
+    }));
+  }, [tripType, selectedDestinations, normalizedDayById, days]);
 
   const routeAnalysis = useMemo(
     () =>
@@ -186,6 +254,7 @@ export function CustomTourBuilder() {
         pax,
         pickupLocation,
         destinations: selectedDestinations.map((d) => d.name),
+        dayGroups: dayGroupsInput,
         notes,
       }),
     [
@@ -197,6 +266,7 @@ export function CustomTourBuilder() {
       pax,
       pickupLocation,
       selectedDestinations,
+      dayGroupsInput,
       notes,
     ]
   );
@@ -209,6 +279,37 @@ export function CustomTourBuilder() {
     if (attempted1) {
       validateStep1({ selectedIds: nextIds });
     }
+  };
+
+  const handleReorderStops = (fromIndex: number, toIndex: number) => {
+    setSelectedIds((prev) => reorderList(prev, fromIndex, toIndex));
+  };
+
+  const handleAssignDay = (id: string, day: number) => {
+    setDayById((prev) => ({ ...prev, [id]: day }));
+  };
+
+  const handleAutoGroupByRegion = () => {
+    setDayById(
+      autoGroupStopsByRegion(selectedDestinations, Math.max(2, days))
+    );
+  };
+
+  const handleZoneSelect = (zone: RouteZone) => {
+    const hasMatchInCurrentFilter =
+      categoryFilter === "All" ||
+      customDestinations.some(
+        (d) => d.zone === zone && d.category === categoryFilter
+      );
+    if (!hasMatchInCurrentFilter) {
+      setCategoryFilter("All");
+    }
+    setOpenZones((prev) => (prev.includes(zone) ? prev : [...prev, zone]));
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById(`zone-section-${zone}`)
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   };
 
   const toggleZoneAccordion = (zone: RouteZone) => {
@@ -288,6 +389,7 @@ export function CustomTourBuilder() {
       pax,
       pickupLocation,
       destinations: selectedDestinations.map((d) => d.name),
+      dayGroups: dayGroupsInput,
       notes,
     });
     return {
@@ -308,6 +410,29 @@ export function CustomTourBuilder() {
             onBack={() => setStep(1)}
             step1Content={
               <div className="min-w-0 space-y-6">
+                {loadedFromTourTitle ? (
+                  <div
+                    role="status"
+                    className="flex items-start justify-between gap-3 rounded-md border border-forest/30 bg-linen/75 px-3.5 py-2.5 text-xs sm:text-sm text-charcoal"
+                  >
+                    <p>
+                      Loaded stops from{" "}
+                      <strong className="font-semibold text-forest">
+                        {loadedFromTourTitle}
+                      </strong>
+                      . Adjust any stop, date, or region below.
+                    </p>
+                    <button
+                      type="button"
+                      aria-label="Dismiss loaded route notice"
+                      onClick={() => setLoadedFromTourTitle(null)}
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:text-charcoal cursor-pointer"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                ) : null}
+
                 <div className="space-y-2">
                   <span className="block text-sm font-semibold text-ink">
                     Trip length
@@ -325,7 +450,7 @@ export function CustomTourBuilder() {
                         }`}
                     >
                       {tripType === "single" ? (
-                        <motion.span
+                        <m.span
                           layoutId="custom-trip-type"
                           transition={{
                             type: "spring",
@@ -342,6 +467,20 @@ export function CustomTourBuilder() {
                       type="button"
                       onClick={() => {
                         setTripType("multi");
+                        const distinctZones = new Set(
+                          selectedDestinations.map((d) => d.zone)
+                        );
+                        const hasAssignedOtherDays = Object.values(
+                          normalizedDayById
+                        ).some((d) => d > 1);
+                        if (distinctZones.size > 1 && !hasAssignedOtherDays) {
+                          setDayById(
+                            autoGroupStopsByRegion(
+                              selectedDestinations,
+                              Math.max(2, days)
+                            )
+                          );
+                        }
                         if (attempted1) validateStep1({ tripType: "multi" });
                       }}
                       className={`relative min-h-[44px] rounded-md px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${tripType === "multi"
@@ -350,7 +489,7 @@ export function CustomTourBuilder() {
                         }`}
                     >
                       {tripType === "multi" ? (
-                        <motion.span
+                        <m.span
                           layoutId="custom-trip-type"
                           transition={{
                             type: "spring",
@@ -436,7 +575,7 @@ export function CustomTourBuilder() {
                             }`}
                         >
                           {active ? (
-                            <motion.span
+                            <m.span
                               layoutId="custom-duration"
                               transition={{
                                 type: "spring",
@@ -477,6 +616,8 @@ export function CustomTourBuilder() {
 
                 <RouteZoneIndicator
                   analysis={routeAnalysis}
+                  zoneCounts={zoneCounts}
+                  onZoneSelect={handleZoneSelect}
                   onSwitchToFullDay={() => setDuration("full")}
                 />
 
@@ -491,7 +632,7 @@ export function CustomTourBuilder() {
                         <span>Choose destinations</span>
                         <span className="inline-flex items-center gap-1 rounded-md border border-border bg-paper-deep px-2 py-0.5 font-sans text-xs font-semibold text-segara tabular-nums">
                           <AnimatePresence mode="popLayout" initial={false}>
-                            <motion.span
+                            <m.span
                               key={selectedIds.length}
                               initial={
                                 prefersReduced
@@ -507,7 +648,7 @@ export function CustomTourBuilder() {
                               transition={{ duration: 0.14 }}
                             >
                               {selectedIds.length}
-                            </motion.span>
+                            </m.span>
                           </AnimatePresence>
                           <span>selected</span>
                         </span>
@@ -578,7 +719,7 @@ export function CustomTourBuilder() {
                             }`}
                         >
                           {active ? (
-                            <motion.span
+                            <m.span
                               layoutId="custom-category"
                               transition={{
                                 type: "spring",
@@ -617,7 +758,11 @@ export function CustomTourBuilder() {
                         categoryFilter !== "All" || openZones.includes(zone);
 
                       return (
-                        <div key={zone} className="space-y-2.5">
+                        <div
+                          key={zone}
+                          id={`zone-section-${zone}`}
+                          className="space-y-2.5"
+                        >
                           <button
                             type="button"
                             aria-expanded={isExpanded}
@@ -662,7 +807,7 @@ export function CustomTourBuilder() {
                             {items.map((dest) => {
                               const selected = selectedIds.includes(dest.id);
                               return (
-                                <motion.button
+                                <m.button
                                   key={dest.id}
                                   type="button"
                                   aria-pressed={selected}
@@ -696,7 +841,7 @@ export function CustomTourBuilder() {
                                     </span>
                                   </span>
 
-                                  <motion.span
+                                  <m.span
                                     animate={{
                                       scale:
                                         selected && !prefersReduced ? 1.05 : 1,
@@ -715,8 +860,8 @@ export function CustomTourBuilder() {
                                       className="h-3.5 w-3.5"
                                       aria-hidden="true"
                                     />
-                                  </motion.span>
-                                </motion.button>
+                                  </m.span>
+                                </m.button>
                               );
                             })}
                           </div>
@@ -724,6 +869,20 @@ export function CustomTourBuilder() {
                       );
                     })}
                   </div>
+                </div>
+
+                <div className="lg:hidden">
+                  <SelectedStopsPanel
+                    stops={selectedDestinations}
+                    tripType={tripType}
+                    days={days}
+                    duration={duration}
+                    dayById={normalizedDayById}
+                    onReorder={handleReorderStops}
+                    onRemove={toggleDestination}
+                    onAssignDay={handleAssignDay}
+                    onAutoGroupByRegion={handleAutoGroupByRegion}
+                  />
                 </div>
 
                 <Field
@@ -766,7 +925,22 @@ export function CustomTourBuilder() {
 
         <div className="min-w-0 space-y-4 lg:col-span-5 lg:sticky lg:top-24">
           {step === 1 ? (
-            <LiveWhatsAppPreview message={previewMessage} />
+            <>
+              <div className="hidden lg:block">
+                <SelectedStopsPanel
+                  stops={selectedDestinations}
+                  tripType={tripType}
+                  days={days}
+                  duration={duration}
+                  dayById={normalizedDayById}
+                  onReorder={handleReorderStops}
+                  onRemove={toggleDestination}
+                  onAssignDay={handleAssignDay}
+                  onAutoGroupByRegion={handleAutoGroupByRegion}
+                />
+              </div>
+              <LiveWhatsAppPreview message={previewMessage} />
+            </>
           ) : (
             <Card tone="deep" className="p-5 space-y-2.5">
               <div className="flex items-center gap-2 text-segara">
@@ -792,7 +966,7 @@ export function CustomTourBuilder() {
       {step === 1 && !submitZoneVisible ? (
         <div
           data-custom-mobile-bar
-          className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-paper/95 backdrop-blur-md px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-10px_rgba(18,33,48,0.16)] lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-ivory/95 backdrop-blur-md px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-6px_18px_-8px_rgba(30,33,30,0.14)] lg:hidden"
         >
           <div className="mx-auto flex max-w-xl items-center justify-between gap-2.5">
             <div className="min-w-0">
@@ -836,19 +1010,19 @@ export function CustomTourBuilder() {
             aria-modal="true"
             aria-label="WhatsApp message preview"
           >
-            <motion.div
+            <m.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobilePreviewOpen(false)}
-              className="fixed inset-0 bg-ink/60 backdrop-blur-xs"
+              className="fixed inset-0 bg-charcoal/60 backdrop-blur-xs"
             />
-            <motion.div
+            <m.div
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", stiffness: 360, damping: 34 }}
-              className="relative z-10 w-full max-w-lg rounded-t-2xl border-t border-border bg-paper p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-2xl space-y-3"
+              className="relative z-10 w-full max-w-lg rounded-t-lg border-t border-border bg-ivory p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-xl space-y-3"
             >
               <div className="flex items-center justify-between">
                 <p className="font-display text-base font-semibold text-ink">
@@ -864,7 +1038,7 @@ export function CustomTourBuilder() {
                 </button>
               </div>
               <LiveWhatsAppPreview message={previewMessage} />
-            </motion.div>
+            </m.div>
           </div>
         ) : null}
       </AnimatePresence>

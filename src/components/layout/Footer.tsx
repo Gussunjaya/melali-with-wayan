@@ -27,7 +27,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="bg-ink text-paper border-t border-white/10">
+    <footer className="bg-charcoal text-ivory border-t border-white/12">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-14 sm:py-18">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5 space-y-5">
@@ -37,35 +37,35 @@ export function Footer() {
                 alt="Melali With Wayan mark"
                 width={52}
                 height={52}
-                className="h-13 w-13 rounded-lg object-cover border border-white/20"
+                className="h-13 w-13 rounded-sm object-cover border border-white/20"
               />
               <div>
-                <p className="font-display text-xl font-semibold text-paper">
+                <p className="font-display text-xl font-semibold text-ivory">
                   {siteConfig.brandName}
                 </p>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-paper/70">
+                <p className="text-[11px] uppercase tracking-[0.16em] text-ivory/75">
                   {siteConfig.tagline}
                 </p>
               </div>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-paper/80">
+            <p className="max-w-md text-sm leading-relaxed text-ivory/80">
               Personal, direct-booking private Bali driver and local guide based
               in Ubud, traveling in a clean, air-conditioned{" "}
               {guideFleet.vehicle.model} with zero agency middlemen.
             </p>
             <div className="space-y-2.5 border-t border-white/12 pt-4">
-              <div className="flex items-start gap-2.5 text-sm text-paper/80">
+              <div className="flex items-start gap-2.5 text-sm text-ivory/80">
                 <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-senja-bright"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#D68A6C]"
                   aria-hidden="true"
                 />
                 <span>
                   {siteConfig.baseLocation} / {siteConfig.operatingHours}
                 </span>
               </div>
-              <div className="flex items-start gap-2.5 text-sm text-paper/80">
+              <div className="flex items-start gap-2.5 text-sm text-ivory/80">
                 <ShieldCheck
-                  className="mt-0.5 h-4 w-4 shrink-0 text-kamboja"
+                  className="mt-0.5 h-4 w-4 shrink-0 text-[#A8B88E]"
                   aria-hidden="true"
                 />
                 <span>

@@ -183,7 +183,7 @@ test.describe("Interactive user journeys", () => {
       }) as typeof window.open;
     });
 
-    await page.getByRole("button", { name: "East Bali" }).click();
+    await page.getByRole("button", { name: "East Bali", exact: true }).click();
     await expect(
       page.getByRole("heading", { name: /East Bali Gates/i })
     ).toBeVisible();
@@ -409,5 +409,267 @@ test.describe("Interactive user journeys", () => {
     await expect(
       page.locator('#main-content a[href^="https://wa.me/6283142749328?text="]')
     ).toBeVisible();
+  });
+
+  test("desktop tour dossier drawer gallery, keyboard nav, WA link, and Escape focus restore", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "load" });
+
+    const viewBtns = page.getByRole("button", { name: "View Route & Photos" });
+    const triggerBtn = viewBtns.nth(1);
+    await triggerBtn.click();
+
+    const drawer = page.locator("[data-tour-dossier]");
+    await expect(drawer).toBeVisible();
+    await expect(drawer.locator("#dossier-title")).toContainText(
+      "East Bali Gates & Royal Water Palaces"
+    );
+
+    const counter = drawer.locator("[data-gallery-counter]");
+    await expect(counter).toHaveText("01 / 03");
+
+    await drawer.getByRole("button", { name: "Next tour photo" }).click();
+    await expect(counter).toHaveText("02 / 03");
+
+    const thumbs = drawer.locator('[role="tablist"] [role="tab"]');
+    await thumbs.nth(2).click();
+    await expect(counter).toHaveText("03 / 03");
+
+    await page.keyboard.press("ArrowLeft");
+    await expect(counter).toHaveText("02 / 03");
+
+    await expect(drawer).toContainText("Route itinerary stops");
+    await expect(drawer).toContainText("Practical travel notes");
+
+    const waHref = await drawer
+      .getByRole("link", { name: "Ask Wayan on WhatsApp" })
+      .getAttribute("href");
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
+    const decoded = new URL(waHref!).searchParams.get("text") ?? "";
+    expect(decoded).toContain("East Bali Gates & Royal Water Palaces");
+
+    await page.waitForTimeout(250);
+    await page.screenshot({
+      path: path.join(process.cwd(), "test-results", "qa", "dossier-desktop.png"),
+      fullPage: false,
+    });
+
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(triggerBtn).toBeFocused();
+  });
+
+  test("mobile tour dossier full-screen sheet, swipe gesture, and Custom Tour Builder handoff", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/tours/", { waitUntil: "load" });
+
+    const uluwatuTrigger = page.getByRole("button", {
+      name: /Open full details for Uluwatu Cliffs/i,
+    });
+    await uluwatuTrigger.scrollIntoViewIfNeeded();
+    await uluwatuTrigger.click();
+
+    const drawer = page.locator("[data-tour-dossier]");
+    await expect(drawer).toBeVisible();
+
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
+    );
+    expect(overflow).toBe(false);
+
+    const counter = drawer.locator("[data-gallery-counter]");
+    await expect(counter).toHaveText("01 / 03");
+
+    const stage = drawer.locator("[data-dossier-gallery] > div").first();
+    await stage.evaluate((el) => {
+      const start = new Touch({
+        identifier: 1,
+        target: el,
+        clientX: 300,
+        clientY: 220,
+      });
+      const end = new Touch({
+        identifier: 1,
+        target: el,
+        clientX: 120,
+        clientY: 224,
+      });
+      el.dispatchEvent(
+        new TouchEvent("touchstart", {
+          bubbles: true,
+          cancelable: true,
+          changedTouches: [start],
+        })
+      );
+      el.dispatchEvent(
+        new TouchEvent("touchend", {
+          bubbles: true,
+          cancelable: true,
+          changedTouches: [end],
+        })
+      );
+    });
+    await expect(counter).toHaveText("02 / 03");
+
+    await page.waitForTimeout(250);
+    await page.screenshot({
+      path: path.join(process.cwd(), "test-results", "qa", "dossier-mobile.png"),
+      fullPage: false,
+    });
+
+    await drawer.getByRole("link", { name: "Customize This Route" }).click();
+    await page.waitForURL(
+      /\/custom-tour\/\?fromTour=uluwatu-cliffs-beaches-and-kecak-sunset/
+    );
+    await expect(
+      page.getByText(/Loaded stops from/i)
+    ).toBeVisible();
+    await expect(page.locator("[data-custom-mobile-bar]")).toContainText(
+      "4 stops selected"
+    );
+  });
+
+  test("custom tour interactive region map, stop reordering, and multi-day itinerary grouping", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/custom-tour/", { waitUntil: "load" });
+
+    const regionMap = page.locator("[data-bali-region-map]");
+    await expect(regionMap).toBeVisible();
+    await expect(regionMap).toContainText("Ubud (2)");
+
+    const desktopPanel = page.locator("[data-selected-stops-panel]:visible");
+    await expect(desktopPanel).toBeVisible();
+
+    await desktopPanel
+      .getByRole("button", { name: "Move Tegallalang Rice Terrace down" })
+      .click();
+
+    const previewTextBeforeMulti = await page.locator("pre").textContent();
+    expect(previewTextBeforeMulti).toBeTruthy();
+    const tirtaIdx = previewTextBeforeMulti!.indexOf("Pura Tirta Empul");
+    const tegalIdx = previewTextBeforeMulti!.indexOf("Tegallalang Rice Terrace");
+    expect(tirtaIdx).toBeGreaterThan(-1);
+    expect(tegalIdx).toBeGreaterThan(tirtaIdx);
+
+    await page
+      .getByRole("button", { name: /Pura Lempuyang \(Gates of Heaven\)/i })
+      .click();
+
+    await page.getByRole("button", { name: /Multi-Day/i }).click();
+    await expect(desktopPanel).toContainText("Day 1");
+    await expect(desktopPanel).toContainText("Day 2");
+
+    const preview = page.locator("pre");
+    await expect(preview).toContainText("Itinerary Plan:");
+    await expect(preview).toContainText("Day 1:");
+    await expect(preview).toContainText("Day 2:");
+
+    await desktopPanel
+      .getByRole("combobox", { name: "Day for Tegallalang Rice Terrace" })
+      .selectOption("2");
+    const multiTextAfterChange = await preview.textContent();
+    const day2Section = multiTextAfterChange!.split("Day 2:")[1] ?? "";
+    expect(day2Section).toContain("Tegallalang Rice Terrace");
+
+    await page.screenshot({
+      path: path.join(
+        process.cwd(),
+        "test-results",
+        "qa",
+        "custom-tour-phase5-desktop.png"
+      ),
+      fullPage: true,
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/custom-tour/", { waitUntil: "load" });
+    await page.waitForTimeout(250);
+
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth
+    );
+    expect(overflow).toBe(false);
+    await expect(page.locator("[data-bali-region-map]")).toBeVisible();
+
+    await page.screenshot({
+      path: path.join(
+        process.cwd(),
+        "test-results",
+        "qa",
+        "custom-tour-phase5-mobile.png"
+      ),
+      fullPage: true,
+    });
+  });
+
+  test("tablet layout, URL-synced tour filters, and inner hero sticky WA hiding work cleanly", async ({
+    page,
+  }) => {
+    for (const target of [
+      { slug: "home", path: "/" },
+      { slug: "tours", path: "/tours/" },
+      { slug: "custom-tour", path: "/custom-tour/" },
+    ]) {
+      const consoleErrors: string[] = [];
+      const pageErrors: string[] = [];
+      page.removeAllListeners("console");
+      page.removeAllListeners("pageerror");
+      page.on("console", (msg) => {
+        if (msg.type() === "error") consoleErrors.push(msg.text());
+      });
+      page.on("pageerror", (err) => pageErrors.push(err.message));
+
+      await page.setViewportSize({ width: 768, height: 1024 });
+      await page.goto(target.path, { waitUntil: "load" });
+      await page.waitForTimeout(250);
+
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth
+      );
+      expect(overflow).toBe(false);
+      expect(consoleErrors).toEqual([]);
+      expect(pageErrors).toEqual([]);
+
+      if (target.slug === "home" || target.slug === "custom-tour") {
+        await page.screenshot({
+          path: path.join(
+            process.cwd(),
+            "test-results",
+            "qa",
+            `${target.slug}-tablet.png`
+          ),
+          fullPage: false,
+        });
+      }
+    }
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/tours/?region=east&duration=full", { waitUntil: "load" });
+    await expect(page.getByText("Showing 2 of 7 tours")).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /East Bali Gates/i })
+    ).toBeVisible();
+
+    await page.getByRole("button", { name: "All Regions", exact: true }).click();
+    await expect(page.getByText("Showing 6 of 7 tours")).toBeVisible();
+    await page.getByRole("button", { name: "Any Duration", exact: true }).click();
+    await expect(page.getByText("Showing 7 of 7 tours")).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/about/", { waitUntil: "load" });
+    await page.waitForTimeout(250);
+    await expect(page.locator("[data-sticky-wa]")).toBeHidden();
   });
 });

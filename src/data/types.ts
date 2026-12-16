@@ -67,7 +67,8 @@ export interface GuideAndFleetProfile {
   baseVillage: string;
   yearsExperience: number;
   languages: string[];
-  portrait: ImageAsset;
+  portrait?: ImageAsset;
+  editorialScene: ImageAsset;
   story: string[];
   directBenefits: {
     title: string;
@@ -85,18 +86,42 @@ export interface GuideAndFleetProfile {
   };
 }
 
+export interface TourVideoAsset {
+  src: string;
+  poster?: string;
+  caption?: string;
+}
+
+export interface TourGalleryItem extends ImageAsset {
+  caption?: string;
+}
+
+export interface TourItineraryStop {
+  id: string;
+  title: string;
+  description: string;
+  image: ImageAsset;
+}
+
 export interface TourPackage {
   id: string;
   slug: string;
   title: string;
   zone: TourZone;
+  regionLabel: string;
   durationType: "half" | "full";
   durationLabel: string;
   shortDescription: string;
+  overview: string;
   highlights: string[];
   included: string[];
   excluded: string[];
+  practicalNotes: string[];
   image: ImageAsset;
+  gallery: TourGalleryItem[];
+  itineraryStops: TourItineraryStop[];
+  customDestinationIds: string[];
+  video?: TourVideoAsset;
   featured: boolean;
 }
 
@@ -115,6 +140,12 @@ export interface Testimonial {
   country: string;
   tripType: string;
   quote: string;
+}
+
+export interface DirectExpectation {
+  id: string;
+  title: string;
+  detail: string;
 }
 
 export interface GalleryItem {

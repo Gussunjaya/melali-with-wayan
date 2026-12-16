@@ -1,20 +1,29 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #F4EFE6;
-  --color-paper-deep: #E8E0D1;
-  --color-surface: #FAF7F0;
-  --color-border: #D6CCB9;
-  --color-ink: #122130;
-  --color-ink-muted: #465564;
-  --color-segara: #165A56;
-  --color-segara-dark: #0E403D;
-  --color-senja: #B04E18;
-  --color-senja-bright: #DC8234;
-  --color-kamboja: #D4A53C;
-  --color-whatsapp: #15803D;
-  --color-whatsapp-dark: #166534;
-  --color-danger: #B91C1C;
+  --color-ivory: #F6F2EA;
+  --color-linen: #EBE4D6;
+  --color-charcoal: #1E211E;
+  --color-forest: #1F4433;
+  --color-forest-dark: #153024;
+  --color-terracotta: #A45338;
+  --color-terracotta-dark: #873F28;
+  --color-olive: #5C6B46;
+
+  --color-paper: #F6F2EA;
+  --color-paper-deep: #EBE4D6;
+  --color-surface: #FBF8F2;
+  --color-border: #D8CFC0;
+  --color-ink: #1E211E;
+  --color-ink-muted: #525750;
+  --color-segara: #1F4433;
+  --color-segara-dark: #153024;
+  --color-senja: #A45338;
+  --color-senja-bright: #D68A6C;
+  --color-kamboja: #5C6B46;
+  --color-whatsapp: #1C6E42;
+  --color-whatsapp-dark: #145231;
+  --color-danger: #9F2B2B;
 
   --font-display: var(--font-display), Georgia, serif;
   --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
@@ -24,14 +33,16 @@
   html {
     scroll-behavior: smooth;
     color-scheme: light;
+    -webkit-tap-highlight-color: rgba(31, 68, 51, 0.12);
   }
 
   body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
+    background-color: var(--color-ivory);
+    color: var(--color-charcoal);
     font-family: var(--font-sans);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    caret-color: var(--color-forest);
   }
 
   h1,
@@ -40,13 +51,20 @@
     text-wrap: balance;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    scroll-margin-top: 6rem;
+  }
+
   ::selection {
-    background-color: rgba(22, 90, 86, 0.18);
-    color: var(--color-ink);
+    background-color: rgba(31, 68, 51, 0.16);
+    color: var(--color-charcoal);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-segara);
+    outline: 2px solid var(--color-forest);
     outline-offset: 2px;
   }
 }

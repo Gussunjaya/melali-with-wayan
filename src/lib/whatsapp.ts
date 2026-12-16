@@ -80,6 +80,31 @@ export function buildFixedTourMessage(input: FixedTourMessageInput): string {
   return lines.join("\n");
 }
 
+export interface TourDossierMessageInput {
+  packageTitle: string;
+  regionLabel: string;
+  durationLabel: string;
+}
+
+export function buildTourDossierMessage(
+  input: TourDossierMessageInput
+): string {
+  return [
+    greetingLine(),
+    "",
+    `I am looking at the tour package: ${input.packageTitle}`,
+    `Region: ${input.regionLabel}`,
+    `Duration: ${input.durationLabel}`,
+    "",
+    "Could you share availability and your private car quote for this route?",
+  ].join("\n");
+}
+
+export interface CustomTourDayInput {
+  day: number;
+  destinations: string[];
+}
+
 export interface CustomTourMessageInput {
   guestName?: string;
   tripType: "single" | "multi";
@@ -89,6 +114,7 @@ export interface CustomTourMessageInput {
   pax: number;
   pickupLocation: string;
   destinations: string[];
+  dayGroups?: CustomTourDayInput[];
   notes?: string;
 }
 
@@ -107,11 +133,36 @@ export function buildCustomTourMessage(input: CustomTourMessageInput): string {
     `Guests: ${input.pax}`,
     `Pickup: ${input.pickupLocation.trim() || "To be confirmed"}`,
     "",
-    "Wishlist Destinations:",
-    ...(input.destinations.length > 0
-      ? input.destinations.map((d) => `• ${d}`)
-      : ["• Open to Wayan's recommendations"]),
   ];
+
+  const hasGroupedStops =
+    input.tripType === "multi" &&
+    Array.isArray(input.dayGroups) &&
+    input.dayGroups.some((g) => g.destinations.length > 0);
+
+  if (hasGroupedStops && input.dayGroups) {
+    lines.push("Itinerary Plan:");
+    for (const group of input.dayGroups) {
+      lines.push(`Day ${group.day}:`);
+      if (group.destinations.length > 0) {
+        for (const dest of group.destinations) {
+          lines.push(`• ${dest}`);
+        }
+      } else {
+        lines.push("• Open to Wayan's route suggestions");
+      }
+    }
+  } else {
+    lines.push("Wishlist Destinations:");
+    if (input.destinations.length > 0) {
+      for (const d of input.destinations) {
+        lines.push(`• ${d}`);
+      }
+    } else {
+      lines.push("• Open to Wayan's recommendations");
+    }
+  }
+
   const cleanNotes = input.notes?.trim();
   if (cleanNotes) {
     lines.push(`Notes: ${cleanNotes}`);

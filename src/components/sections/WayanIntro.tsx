@@ -5,71 +5,100 @@ import { ClipReveal, Reveal } from "@/components/ui/Reveal";
 import { guideFleet } from "@/data/guide-fleet";
 
 export function WayanIntro() {
+  const hasVerifiedPortrait = Boolean(guideFleet.portrait);
+  const introImage = guideFleet.portrait ?? guideFleet.editorialScene;
+
   return (
-    <section className="py-11 sm:py-18">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+    <section className="bg-ivory py-12 sm:py-18">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-9 sm:space-y-11">
         <div className="grid gap-7 sm:gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <ClipReveal>
-              <figure className="overflow-hidden rounded-xl border border-border bg-surface">
-                <div className="relative aspect-[4/3] sm:aspect-[4/5] w-full bg-paper-deep">
+              <figure className="space-y-2.5">
+                <div className="relative aspect-[16/10] lg:aspect-[4/5] w-full overflow-hidden rounded-md border border-border bg-linen">
                   <Image
-                    src={guideFleet.portrait.src}
-                    alt={guideFleet.portrait.alt}
+                    src={introImage.src}
+                    alt={introImage.alt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover object-top"
+                    className={
+                      hasVerifiedPortrait
+                        ? "object-cover object-top"
+                        : "object-cover object-center"
+                    }
                   />
                 </div>
-                <figcaption className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-ink-muted">
-                  <span className="font-semibold text-ink">
-                    {guideFleet.guideName}
+                <figcaption className="flex items-center justify-between text-xs text-ink-muted">
+                  <span className="font-semibold text-charcoal">
+                    {hasVerifiedPortrait
+                      ? guideFleet.guideName
+                      : "Ubud & Central Bali"}
                   </span>
-                  <span>{guideFleet.baseVillage}</span>
+                  <span>
+                    {hasVerifiedPortrait
+                      ? guideFleet.baseVillage
+                      : `${guideFleet.yearsExperience}+ years on Bali roads`}
+                  </span>
                 </figcaption>
               </figure>
             </ClipReveal>
           </div>
 
-          <Reveal className="lg:col-span-7 space-y-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-segara">
-              {guideFleet.yearsExperience}+ Years Driving Bali
-            </p>
-
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.12] tracking-[-0.02em] text-ink">
+          <Reveal className="lg:col-span-7 space-y-5">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.7rem] font-semibold leading-[1.1] tracking-[-0.02em] text-charcoal">
               A friendly local host on Bali&apos;s roads, not a dispatcher
             </h2>
 
-            <blockquote className="border-l-2 border-segara pl-4 font-display text-lg sm:text-xl italic leading-relaxed text-ink">
+            <blockquote className="border-l-2 border-forest pl-4 font-display text-lg sm:text-xl italic leading-relaxed text-charcoal">
               &ldquo;When you message Melali With Wayan, you talk directly with
               me. Same person on WhatsApp, same person waiting at your hotel
               lobby.&rdquo;
             </blockquote>
 
-            <div className="space-y-3.5 text-base leading-relaxed text-ink-muted">
+            <div className="max-w-[65ch] space-y-3 text-base leading-relaxed text-ink-muted">
               <p>{guideFleet.story[0]}</p>
               <p>{guideFleet.story[1]}</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">
-              <div className="inline-flex items-center gap-2 text-sm font-medium text-ink">
-                <Languages className="h-4 w-4 text-segara" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2 text-sm font-medium text-charcoal">
+                <Languages className="h-4 w-4 text-forest" aria-hidden="true" />
                 <span>{guideFleet.languages.join(" / ")}</span>
               </div>
 
               <Link
                 href="/about"
                 prefetch={false}
-                className="group inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:bg-paper-deep hover:border-ink/30 transition-colors"
+                className="group inline-flex min-h-[44px] items-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-charcoal hover:bg-linen hover:border-charcoal/35 transition-colors"
               >
                 <span>Read Wayan&apos;s story &amp; car details</span>
                 <ArrowUpRight
-                  className="h-4 w-4 text-segara transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="h-4 w-4 text-forest transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"
                 />
               </Link>
             </div>
           </Reveal>
+        </div>
+
+        <div className="grid gap-3 border-t border-border pt-5 text-xs sm:grid-cols-2 sm:items-center sm:gap-8">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-charcoal">
+            <span className="font-semibold uppercase tracking-[0.14em] text-forest">
+              3-Step Booking
+            </span>
+            <span className="text-ink-muted">
+              01 Pick route / 02 Get WhatsApp quote / 03 Pay cash or transfer
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 sm:justify-end text-charcoal">
+            <span className="font-semibold uppercase tracking-[0.14em] text-forest">
+              Free Hotel Pickup
+            </span>
+            <span className="text-ink-muted">
+              Ubud, Canggu, Seminyak, Kuta, Sanur, Nusa Dua, Uluwatu &amp; DPS
+              Airport
+            </span>
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { faqs } from "@/data/faqs";
@@ -37,11 +37,11 @@ export function FaqAccordion() {
             const items = faqs.filter((f) => f.category === category);
             return (
               <div key={category} className="space-y-3">
-                <h3 className="font-display text-xl font-semibold text-segara">
+                <h3 className="font-display text-xl font-semibold text-forest">
                   {category}
                 </h3>
 
-                <div className="divide-y divide-border border-y border-border bg-surface rounded-xl overflow-hidden">
+                <div className="divide-y divide-border border-y border-border bg-surface rounded-md overflow-hidden">
                   {items.map((item) => {
                     const isOpen = openId === item.id;
                     return (
@@ -53,21 +53,22 @@ export function FaqAccordion() {
                           onClick={() =>
                             setOpenId(isOpen ? null : item.id)
                           }
-                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-ink hover:bg-paper-deep/35 cursor-pointer min-h-[56px] transition-colors"
+                          className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-charcoal hover:bg-linen/45 cursor-pointer min-h-[56px] transition-colors"
                         >
                           <span className="text-sm sm:text-base">
                             {item.question}
                           </span>
                           <Plus
-                            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${isOpen ? "rotate-45 text-segara" : ""
-                              }`}
+                            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${
+                              isOpen ? "rotate-45 text-forest" : ""
+                            }`}
                             aria-hidden="true"
                           />
                         </button>
 
                         <AnimatePresence initial={false}>
                           {isOpen ? (
-                            <motion.div
+                            <m.div
                               id={`${item.id}-panel`}
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: "auto", opacity: 1 }}
@@ -78,10 +79,10 @@ export function FaqAccordion() {
                               }}
                               className="overflow-hidden"
                             >
-                              <div className="border-t border-border/60 bg-paper/55 px-5 py-4 text-sm sm:text-base leading-relaxed text-ink-muted">
+                              <div className="border-t border-border/60 bg-ivory/60 px-5 py-4 text-sm sm:text-base leading-relaxed text-ink-muted">
                                 {item.answer}
                               </div>
-                            </motion.div>
+                            </m.div>
                           ) : null}
                         </AnimatePresence>
                       </div>

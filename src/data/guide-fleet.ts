@@ -6,12 +6,12 @@ export const guideFleet: GuideAndFleetProfile = {
   baseVillage: "Ubud, Gianyar, Bali",
   yearsExperience: 10,
   languages: ["English (Fluent)", "Indonesian", "Balinese"],
-  // PLACEHOLDER: Replace with a real smiling portrait of Wayan
-  portrait: {
-    src: "/images/about/wayan-placeholder.webp",
-    alt: "Wayan, your local private driver and tour guide in Ubud, Bali",
-    width: 960,
-    height: 638,
+  // Optional portrait: add Wayan's verified photo when supplied; omit until available.
+  editorialScene: {
+    src: "/images/destinations/jatiluwih.webp",
+    alt: "Sunlit green terraced rice paddies in Bali with a local farmer walking along the path",
+    width: 1200,
+    height: 504,
   },
   story: [
     "I grew up just outside Ubud, and I started driving visitors around Bali so they could see the island calmly and safely, without getting pulled into rushed souvenir shops.",
