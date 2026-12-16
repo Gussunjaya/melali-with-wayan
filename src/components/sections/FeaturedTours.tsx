@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { TourInquiryModal } from "@/components/interactive/TourInquiryModal";
 import { TourDossierDrawer } from "@/components/interactive/tour-dossier/TourDossierDrawer";
+import { useTourModalHistory } from "@/components/interactive/tour-dossier/useTourModalHistory";
 import { tourPackages } from "@/data/tour-packages";
 import type { TourCategory, TourPackage } from "@/data/types";
 import { TourCard } from "./TourCard";
@@ -21,7 +22,7 @@ const CATEGORY_TABS: readonly {
 
 export function FeaturedTours() {
   const [category, setCategory] = useState<"all" | TourCategory>("all");
-  const [dossierTour, setDossierTour] = useState<TourPackage | null>(null);
+  const { activeTour: dossierTour, openTour, closeTour } = useTourModalHistory();
   const [quoteTour, setQuoteTour] = useState<TourPackage | null>(null);
 
   const previewTours = useMemo(() => {
@@ -105,7 +106,7 @@ export function FeaturedTours() {
               key={tour.slug}
               tour={tour}
               index={index}
-              onOpenDetail={setDossierTour}
+              onOpenDetail={openTour}
               onOpenQuoteModal={setQuoteTour}
             />
           ))}
@@ -114,7 +115,7 @@ export function FeaturedTours() {
 
       <TourDossierDrawer
         tour={dossierTour}
-        onClose={() => setDossierTour(null)}
+        onClose={closeTour}
         onOpenQuoteModal={(tour) => setQuoteTour(tour)}
       />
 
