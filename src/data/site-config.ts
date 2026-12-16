@@ -17,3 +17,29 @@ export const siteConfig: SiteConfig = {
     tripadvisor: "",
   },
 };
+
+export const AIRPORT_BALI_AREAS = [
+  "Ubud",
+  "Canggu",
+  "Seminyak",
+  "Legian",
+  "Kuta",
+  "Jimbaran",
+  "Nusa Dua",
+  "Uluwatu",
+  "Sanur",
+  "Sidemen",
+  "Padangbai",
+  "Candidasa",
+  "Amed",
+  "Bedugul",
+  "Munduk",
+  "Lovina",
+  "Tejakula",
+] as const;
+
+export const AIRPORT_HARBOR_ISLANDS = [
+  "Nusa Penida",
+  "Nusa Lembongan",
+  "Gili Islands",
+] as const;
