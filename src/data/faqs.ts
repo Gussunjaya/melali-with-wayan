@@ -6,21 +6,21 @@ export const faqs: FaqItem[] = [
     category: "Booking & Payment",
     question: "Why are there no fixed prices shown on the website?",
     answer:
-      "Every route in Bali differs in driving distance, duration, and pickup area (for example, Ubud vs. Uluwatu or Canggu). Once you send your trip summary, Wayan replies directly on WhatsApp with a clear, all-inclusive quote for your private car, fuel, and driver before you commit to anything.",
+      "Every trip in Bali has different driving distances and pickup areas (for example, Ubud vs. Uluwatu or Canggu). Once you send your plan, Wayan replies on WhatsApp with a clear price for your private car, petrol, and driver before you book.",
   },
   {
     id: "faq-payment-options",
     category: "Booking & Payment",
     question: "How and when do I pay for my tour or airport transfer?",
     answer:
-      "No online prepayment or credit card is needed on this website. All payment details are agreed directly with Wayan on WhatsApp. You can pay flexibly in cash (Indonesian Rupiah / IDR or major foreign currency) or by bank transfer as agreed directly in WhatsApp.",
+      "No credit card or online payment is needed on this website. We agree on the price directly on WhatsApp. You can pay cash (IDR or foreign cash) or bank transfer as agreed in chat.",
   },
   {
     id: "faq-booking-steps",
     category: "Booking & Payment",
-    question: "What happens after I submit an inquiry form?",
+    question: "What happens after I send an inquiry form?",
     answer:
-      "Your selections compile into a neat WhatsApp message addressed to Wayan with your name only. Your phone or email stays private for confirmation. Review the message, send it in WhatsApp, and Wayan replies with availability, route tips, and your quote.",
+      "Your choices turn into a clean WhatsApp message to Wayan. Check the text, send it in WhatsApp, and Wayan will reply with free dates, route tips, and your car price.",
   },
   {
     id: "faq-cancel-reschedule",
@@ -39,9 +39,9 @@ export const faqs: FaqItem[] = [
   {
     id: "faq-custom-route",
     category: "Tours & Custom Trips",
-    question: "Can I customize my itinerary or change stops during the day?",
+    question: "Can I customize my route or change stops during the day?",
     answer:
-      "Yes! Use the Custom Tour Builder to pick the spots on your wishlist. Wayan will tell you the best starting time and order so you spend less time in traffic and more time enjoying Bali. Small spontaneous stops for coffee, ATMs, or lunch are always welcome.",
+      "Yes! Use the Custom Tour Builder to pick the places you want to see. Wayan will tell you the best start time and order to avoid traffic. Quick stops for coffee, ATMs, or lunch are always fine.",
   },
   {
     id: "faq-pickup-areas",
@@ -75,9 +75,9 @@ export const faqs: FaqItem[] = [
   {
     id: "faq-apv-capacity",
     category: "Airport Transfer & Car",
-    question: "How many passengers and suitcases fit comfortably in the Suzuki APV?",
+    question: "How many passengers and suitcases fit in the Suzuki APV?",
     answer:
-      "For sightseeing day tours without luggage, 5 to 6 guests ride comfortably. For airport transfers with suitcases, 1 to 4 guests with standard luggage is ideal. If your group has 5 or more guests or bulky bags and surfboards, let Wayan know on WhatsApp so he can advise honestly.",
+      "For day tours without big bags, 5 to 6 guests fit nicely. For airport rides with suitcases, 1 to 4 guests is best. Have 5 or more people or surfboards? Tell Wayan on WhatsApp first so he can give you honest advice.",
   },
   {
     id: "faq-car-comfort",

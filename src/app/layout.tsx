@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Suspense } from "react";
 import { AppProviders } from "@/components/layout/AppProviders";
@@ -45,6 +45,10 @@ const plusJakartaSans = localFont({
   variable: "--font-sans",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#F6F2EA",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),

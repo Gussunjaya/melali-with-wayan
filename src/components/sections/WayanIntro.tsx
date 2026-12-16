@@ -46,18 +46,18 @@ export function WayanIntro() {
 
           <Reveal className="lg:col-span-7 space-y-5">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.7rem] font-semibold leading-[1.1] tracking-[-0.02em] text-charcoal">
-              A friendly local host on Bali&apos;s roads, not a dispatcher
+              Talk straight to your driver in Bali
             </h2>
 
             <blockquote className="border-l-2 border-forest pl-4 font-display text-lg sm:text-xl italic leading-relaxed text-charcoal">
-              &ldquo;When you message Melali With Wayan, you talk directly with
-              me. Same person on WhatsApp, same person waiting at your hotel
-              lobby.&rdquo;
+              &ldquo;When you message Melali With Wayan, you chat with me. Same
+              person on WhatsApp, same driver waiting at your hotel lobby.&rdquo;
             </blockquote>
 
             <div className="max-w-[65ch] space-y-3 text-base leading-relaxed text-ink-muted">
-              <p>{guideFleet.story[0]}</p>
-              <p>{guideFleet.story[1]}</p>
+              {guideFleet.homeStory.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">

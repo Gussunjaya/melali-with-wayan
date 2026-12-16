@@ -16,8 +16,8 @@ const CATEGORY_OPTIONS: readonly {
   label: string;
 }[] = [
   { value: "all", label: "All" },
-  { value: "day-tour", label: "Day Tours" },
-  { value: "sunrise-adventure", label: "Sunrise & Adventure" },
+  { value: "day-tour", label: "Private Tours with Wayan" },
+  { value: "sunrise-adventure", label: "Adventure & Local Experiences" },
 ];
 
 const REGION_OPTIONS: readonly { value: "all" | Region; label: string }[] = [

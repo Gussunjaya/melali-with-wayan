@@ -19,13 +19,13 @@ export default function CustomTourPage() {
         category="custom_tour"
       />
       <PageHero
-        kicker="Single-Day & Multi-Day"
+        kicker="1 Day or Multi-Day"
         title="Custom Bali tour builder"
-        subtitle="Pick your Bali wishlist across Ubud, Highlands, East, North, West, or South Bali. Check how smoothly your stops fit together, then send your plan to Wayan for a quote."
+        subtitle="Choose the places you want to visit across Ubud, Highlands, East, North, West, or South Bali. Check if your stops fit in one day, then send your plan to Wayan on WhatsApp."
         metaItems={[
-          "Single-day or multi-day",
-          "Live Bali Route Zone check",
-          "Pay Wayan directly in cash or transfer",
+          "1 day or 2 to 14 days",
+          "Live Bali region check",
+          "Pay Wayan cash or transfer",
         ]}
       />
 

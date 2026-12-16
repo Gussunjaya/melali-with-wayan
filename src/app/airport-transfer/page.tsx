@@ -45,13 +45,13 @@ export default function AirportTransferPage() {
         category="airport_transfer"
       />
       <PageHero
-        kicker="Ngurah Rai Airport (DPS)"
+        kicker="Bali Airport (DPS)"
         title="Private Bali airport pickup & drop-off"
-        subtitle="Start or end your Bali trip calmly with a direct private transfer between DPS Airport, every main Bali region, and island ferry harbors."
+        subtitle="Start or finish your Bali trip smoothly with a private ride between DPS Airport, hotels across Bali, and island ferry harbors."
         metaItems={[
-          "Direct meet & greet",
-          "Flight delay tracking",
-          "Quote agreed on WhatsApp",
+          "Meet at Arrivals with name sign",
+          "Flight delay check",
+          "Clear price on WhatsApp",
         ]}
         accentImage={{
           src: "/images/about/apv-placeholder.webp",
@@ -69,9 +69,8 @@ export default function AirportTransferPage() {
                 Areas &amp; harbor connections covered
               </h2>
               <p className="text-sm sm:text-base text-ink-muted">
-                Direct private transfers between Ngurah Rai Airport (DPS), hotels
-                and villas across Bali, and harbor pick-ups and drop-offs for
-                fast boat crossings. Ask Wayan on WhatsApp for a route quote.
+                Private rides between Bali Airport (DPS), hotels and villas across
+                Bali, and boat harbors. Ask Wayan on WhatsApp for a route price.
               </p>
             </div>
 

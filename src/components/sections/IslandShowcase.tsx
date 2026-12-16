@@ -25,7 +25,7 @@ export function IslandShowcase() {
   return (
     <section
       aria-label="On the road with Wayan"
-      className="border-t border-border bg-charcoal text-ivory py-12 sm:py-18"
+      className="border-t border-border bg-charcoal text-ivory py-12 sm:py-16"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-6 sm:space-y-8">
         <div className="max-w-xl space-y-1.5">
@@ -37,55 +37,33 @@ export function IslandShowcase() {
           </h2>
         </div>
 
-        <div className="space-y-3 sm:space-y-0">
-          <div className="overflow-hidden rounded-md border border-white/15 bg-black/25">
-            <AutoSlider
-              images={sliderImages}
-              interval={HOME_SLIDER.interval}
-              transition={HOME_SLIDER.transition}
-              pauseOnHover
-              showDots
-              showProgress
-              showArrows
-              showCounter
-              zoomActive
-              aspect="aspect-[16/10] sm:aspect-[21/10]"
-              sizes="(max-width: 768px) 100vw, 1152px"
-              ariaLabel="On the road with Wayan photo slider"
-              activeIndex={activeIndex}
-              onIndexChange={setActiveIndex}
-              className="bg-black/25"
-            >
-              <div
-                aria-hidden="true"
-                className="hidden sm:block pointer-events-none absolute inset-0 z-[2]"
-                style={{
-                  background:
-                    "linear-gradient(180deg, rgba(30,33,30,0.06) 0%, rgba(30,33,30,0.82) 100%)",
-                }}
-              />
+        <div className="overflow-hidden rounded-md border border-white/15 bg-black/25">
+          <AutoSlider
+            images={sliderImages}
+            interval={HOME_SLIDER.interval}
+            transition={HOME_SLIDER.transition}
+            pauseOnHover
+            showDots
+            showProgress
+            showArrows
+            showCounter
+            showPauseButton
+            zoomActive
+            aspect="aspect-[16/10] sm:aspect-[21/10]"
+            sizes="(max-width: 768px) 100vw, 1152px"
+            ariaLabel="On the road with Wayan photo slider"
+            activeIndex={activeIndex}
+            onIndexChange={setActiveIndex}
+            className="bg-black/25"
+          />
 
-              <div className="hidden sm:flex pointer-events-none absolute inset-x-0 bottom-8 z-[3] p-7 items-end justify-between gap-2">
-                <div className="space-y-1">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#C3D1A8]">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>{activeItem.location}</span>
-                  </p>
-                  <p className="font-display text-2xl font-semibold text-white">
-                    {activeItem.caption}
-                  </p>
-                </div>
-              </div>
-            </AutoSlider>
-          </div>
-
-          <div className="sm:hidden space-y-1">
-            <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#C3D1A8]">
+          <div className="flex flex-col gap-1 border-t border-white/12 bg-charcoal/95 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <p className="font-display text-base sm:text-xl font-semibold text-white leading-snug">
+              {activeItem.caption}
+            </p>
+            <p className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#C3D1A8]">
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{activeItem.location}</span>
-            </p>
-            <p className="font-display text-lg font-semibold text-white leading-snug">
-              {activeItem.caption}
             </p>
           </div>
         </div>
@@ -112,7 +90,7 @@ export function IslandShowcase() {
                     alt={item.image.alt}
                     fill
                     sizes="192px"
-                    className={`object-cover transition-all duration-300 ${
+                    className={`object-cover transition-[opacity,transform] duration-300 ${
                       isActive
                         ? "opacity-100 scale-[1.03]"
                         : "opacity-60 group-hover:opacity-90"

@@ -77,6 +77,8 @@ export interface GuideAndFleetProfile {
   portrait?: ImageAsset;
   editorialScene: ImageAsset;
   story: string[];
+  homeStory: string[];
+  aboutStory: string[];
   directBenefits: {
     title: string;
     description: string;
@@ -84,6 +86,7 @@ export interface GuideAndFleetProfile {
   vehicle: {
     model: string;
     photo: ImageAsset;
+    gallery?: { label: string; image: ImageAsset }[];
     dayTourOptimalPax: number;
     dayTourMaxComfortPax: number;
     airportTransferOptimalPax: number;
@@ -98,6 +101,12 @@ export interface TourScheduleItem {
   activity: string;
 }
 
+export interface TourVideoAsset {
+  src: string;
+  poster?: string;
+  caption?: string;
+}
+
 export interface TourPackage {
   slug: string;
   title: string;
@@ -105,6 +114,7 @@ export interface TourPackage {
   region: Region;
   durationLabel: string;
   minPax?: number;
+  serviceNote: string;
   summary: string;
   stops: string[];
   schedule?: TourScheduleItem[];
@@ -114,6 +124,7 @@ export interface TourPackage {
   bring?: string[];
   pickup: string[];
   images: string[];
+  video?: TourVideoAsset;
   tags: string[];
   customDestinationIds: string[];
 }
@@ -125,6 +136,7 @@ export interface CustomDestination {
   kind: DestinationKind;
   hours: number;
   image: string;
+  description: string;
   source: "catalog" | "added";
 }
 

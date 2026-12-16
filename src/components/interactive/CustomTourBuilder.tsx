@@ -39,6 +39,7 @@ import {
 import { buildCustomTourMessage, DURATION_LABELS } from "@/lib/whatsapp";
 import { CapacityAdvisory } from "./CapacityAdvisory";
 import type { ContactStepValue } from "./ContactStep";
+import { DestinationDetailModal } from "./custom-tour/DestinationDetailModal";
 import { SelectedStopsPanel } from "./custom-tour/SelectedStopsPanel";
 import { InquiryWizard } from "./InquiryWizard";
 import { LiveWhatsAppPreview } from "./LiveWhatsAppPreview";
@@ -137,6 +138,8 @@ export function CustomTourBuilder() {
   const [attempted1, setAttempted1] = useState(false);
   const [attempted2, setAttempted2] = useState(false);
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
+  const [previewDestination, setPreviewDestination] =
+    useState<CustomDestination | null>(null);
   const [submitZoneVisible, setSubmitZoneVisible] = useState(false);
   const [loadedFromTourTitle, setLoadedFromTourTitle] = useState<string | null>(
     null
@@ -922,62 +925,76 @@ export function CustomTourBuilder() {
                             {items.map((dest) => {
                               const selected = selectedIds.includes(dest.id);
                               return (
-                                <m.button
+                                <div
                                   key={dest.id}
-                                  type="button"
-                                  aria-pressed={selected}
-                                  whileTap={
-                                    prefersReduced
-                                      ? undefined
-                                      : { scale: 0.985 }
-                                  }
-                                  onClick={() => toggleDestination(dest.id)}
-                                  className={`flex items-center gap-3 rounded-lg border p-2.5 text-left transition-colors cursor-pointer min-h-[64px] ${selected
+                                  data-dest-card={dest.id}
+                                  className={`flex min-w-0 overflow-hidden items-stretch rounded-md border transition-colors ${
+                                    selected
                                       ? "border-segara bg-segara/8 shadow-xs"
-                                      : "border-border bg-surface hover:bg-paper-deep/65"
-                                    }`}
+                                      : "border-border bg-surface hover:bg-paper-deep/55"
+                                  }`}
                                 >
-                                  <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-paper-deep">
-                                    <Image
-                                      src={dest.image}
-                                      alt={dest.name}
-                                      fill
-                                      loading="lazy"
-                                      sizes="48px"
-                                      className="object-cover"
-                                    />
-                                  </div>
-
-                                  <span className="min-w-0 flex-1">
-                                    <span className="block text-sm font-semibold text-ink leading-snug">
-                                      {dest.name}
-                                    </span>
-                                    <span className="block text-xs text-ink-muted capitalize">
-                                      {dest.kind} / ~{dest.hours} hrs
-                                    </span>
-                                  </span>
-
-                                  <m.span
-                                    animate={{
-                                      scale:
-                                        selected && !prefersReduced ? 1.05 : 1,
-                                    }}
-                                    transition={{
-                                      type: "spring",
-                                      stiffness: 500,
-                                      damping: 26,
-                                    }}
-                                    className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm border transition-colors ${selected
-                                        ? "border-segara bg-segara text-white"
-                                        : "border-border bg-paper text-transparent"
-                                      }`}
+                                  <button
+                                    type="button"
+                                    onClick={() => setPreviewDestination(dest)}
+                                    aria-label={`View details for ${dest.name}`}
+                                    className="flex min-w-0 flex-1 items-center gap-3 p-2.5 text-left cursor-pointer min-h-[68px]"
                                   >
-                                    <Check
-                                      className="h-3.5 w-3.5"
-                                      aria-hidden="true"
-                                    />
-                                  </m.span>
-                                </m.button>
+                                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-sm bg-paper-deep">
+                                      <Image
+                                        src={dest.image}
+                                        alt={dest.name}
+                                        fill
+                                        loading="lazy"
+                                        sizes="48px"
+                                        className="object-cover"
+                                      />
+                                    </div>
+
+                                    <span className="min-w-0 flex-1 space-y-0.5 overflow-hidden">
+                                      <span className="block text-sm font-semibold text-ink leading-snug">
+                                        {dest.name}
+                                      </span>
+                                      <span className="block text-[11px] text-ink-muted capitalize">
+                                        {dest.kind} / ~{dest.hours} hrs
+                                      </span>
+                                      <span className="block truncate text-xs text-ink-muted/90">
+                                        {dest.description}
+                                      </span>
+                                    </span>
+                                  </button>
+
+                                  <button
+                                    type="button"
+                                    role="checkbox"
+                                    aria-checked={selected}
+                                    aria-label={`Select ${dest.name}`}
+                                    onClick={() => toggleDestination(dest.id)}
+                                    className="flex min-w-[48px] shrink-0 items-center justify-center border-l border-border/70 px-2.5 cursor-pointer hover:bg-linen/70 transition-colors"
+                                  >
+                                    <m.span
+                                      animate={{
+                                        scale:
+                                          selected && !prefersReduced ? 1.06 : 1,
+                                      }}
+                                      transition={{
+                                        type: "spring",
+                                        stiffness: 500,
+                                        damping: 26,
+                                      }}
+                                      className={`inline-flex h-5 w-5 items-center justify-center rounded-sm border transition-colors ${
+                                        selected
+                                          ? "border-segara bg-segara text-white"
+                                          : "border-border bg-paper text-transparent"
+                                      }`}
+                                    >
+                                      <Check
+                                        className="h-3.5 w-3.5"
+                                        aria-hidden="true"
+                                      />
+                                    </m.span>
+                                  </button>
+                                </div>
                               );
                             })}
                             </div>
@@ -1119,6 +1136,17 @@ export function CustomTourBuilder() {
           </div>
         </div>
       ) : null}
+
+      <DestinationDetailModal
+        destination={previewDestination}
+        selected={
+          previewDestination
+            ? selectedIds.includes(previewDestination.id)
+            : false
+        }
+        onToggle={toggleDestination}
+        onClose={() => setPreviewDestination(null)}
+      />
 
       <AnimatePresence>
         {mobilePreviewOpen ? (

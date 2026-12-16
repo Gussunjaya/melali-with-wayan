@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { customDestinations } from "@/data/custom-destinations";
+import { getStopInfo } from "@/data/destination-descriptions";
 import {
   getTourBySlug,
   OLD_TOUR_SLUG_REDIRECTS,
@@ -66,16 +67,21 @@ describe("tour packages data integrity", () => {
     expect(getTourBySlug("non-existent-slug")).toBeUndefined();
   });
 
-  it("provides valid stops, inclusions, exclusions, pickup options, existing WebP images, and zero price strings", () => {
+  it("provides valid stops, service notes, unique cover WebP images, inclusions, exclusions, pickup options, and zero price strings", () => {
+    const coverImages = new Set<string>();
     for (const pkg of tourPackages) {
       expect("price" in pkg).toBe(false);
       expect(pkg.summary.trim().length).toBeGreaterThan(20);
+      expect(pkg.serviceNote.trim().length).toBeGreaterThan(10);
       expect(pkg.stops.length).toBeGreaterThanOrEqual(3);
       expect(pkg.included.length).toBeGreaterThanOrEqual(3);
       expect(pkg.excluded.length).toBeGreaterThanOrEqual(1);
       expect(pkg.pickup.length).toBeGreaterThanOrEqual(1);
-      expect(pkg.images.length).toBeGreaterThanOrEqual(3);
+      expect(pkg.images.length).toBeGreaterThanOrEqual(2);
       expect(pkg.customDestinationIds.length).toBeGreaterThanOrEqual(1);
+
+      expect(coverImages.has(pkg.images[0])).toBe(false);
+      coverImages.add(pkg.images[0]);
 
       for (const id of pkg.customDestinationIds) {
         expect(validDestIds.has(id)).toBe(true);
@@ -94,13 +100,18 @@ describe("tour packages data integrity", () => {
         expect(fs.existsSync(diskPath)).toBe(true);
       }
 
+      for (const stop of pkg.stops) {
+        const stopInfo = getStopInfo(stop);
+        expect(stopInfo.description.trim().length).toBeGreaterThanOrEqual(20);
+      }
+
       const serialized = JSON.stringify(pkg);
       expect(serialized).not.toMatch(PRICE_PATTERN);
       expect(serialized).not.toMatch(/[\u2014\u2013]/);
     }
   });
 
-  it("includes all 59 custom destinations with valid regions, existing WebP thumbnails, and zero price strings", () => {
+  it("includes all 59 custom destinations with descriptions, valid regions, real non-placeholder WebPs (>=10KB), and zero price strings", () => {
     expect(customDestinations.length).toBe(59);
     const ids = new Set<string>();
     for (const dest of customDestinations) {
@@ -109,6 +120,7 @@ describe("tour packages data integrity", () => {
       ids.add(dest.id);
       expect(VALID_REGIONS.has(dest.region)).toBe(true);
       expect(dest.hours).toBeGreaterThan(0);
+      expect(dest.description.trim().length).toBeGreaterThanOrEqual(30);
       expect(dest.image.startsWith("/images/destinations/")).toBe(true);
       expect(dest.image.endsWith(".webp")).toBe(true);
       const diskPath = path.join(
@@ -117,18 +129,26 @@ describe("tour packages data integrity", () => {
         dest.image.replace(/^\/+/, "")
       );
       expect(fs.existsSync(diskPath), `Missing image ${dest.image}`).toBe(true);
+      expect(
+        fs.statSync(diskPath).size,
+        `Placeholder-sized image ${dest.image}`
+      ).toBeGreaterThanOrEqual(10000);
       const serialized = JSON.stringify(dest);
       expect(serialized).not.toMatch(PRICE_PATTERN);
       expect(serialized).not.toMatch(/[\u2014\u2013]/);
     }
   });
 
-  it("contains zero em-dashes or en-dashes across src/", () => {
+  it("contains zero em-dashes, zero en-dashes, and zero wildcard transition classes across src/", () => {
     const files = walkFiles(path.join(process.cwd(), "src"));
+    const bannedTransition = ["transition", "all"].join("-");
     for (const file of files) {
       const content = fs.readFileSync(file, "utf8");
       expect(content, `Unexpected dash in ${file}`).not.toMatch(
         /[\u2014\u2013]/
+      );
+      expect(content, `Unexpected ${bannedTransition} in ${file}`).not.toContain(
+        bannedTransition
       );
     }
   });

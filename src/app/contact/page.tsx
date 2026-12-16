@@ -23,11 +23,11 @@ export default function ContactPage() {
       <PageHero
         kicker={siteConfig.baseLocation}
         title="Contact Wayan & Bali FAQ"
-        subtitle="Ask about multi-day plans, family seating, flight delays, or area pickups. Send a short message below or read common questions before your trip."
+        subtitle="Have questions about multi-day plans, luggage room, flight delays, or hotel pickups? Send a quick message below or read common questions."
         metaItems={[
           siteConfig.operatingHours,
-          "Personal WhatsApp reply",
-          "Cash or bank transfer agreed in chat",
+          "Direct WhatsApp reply",
+          "Cash or transfer in chat",
         ]}
       />
 

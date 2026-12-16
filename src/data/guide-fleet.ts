@@ -13,55 +13,64 @@ export const guideFleet: GuideAndFleetProfile = {
     width: 1200,
     height: 504,
   },
+  homeStory: [
+    "I grew up near Ubud and have driven visitors around Bali for over ten years. My trips stay calm and safe, with zero pushy or surprise shopping stops.",
+    "You travel in my own Suzuki APV with cold air conditioning, free bottled water, phone chargers, and room to stretch between sights.",
+  ],
+  aboutStory: [
+    "Welcome to Bali. I am Wayan, born and raised in a quiet village outside Ubud. Growing up on these roads taught me when temple gates get crowded, where local warungs cook fresh lunches, and which back roads avoid heavy traffic.",
+    "When you message Melali With Wayan, no call center or middleman answers. You chat straight with me on WhatsApp, agree on a clear car quote, and see me waiting at your hotel lobby or the airport gate with a smile.",
+    "Want to spend extra time at a waterfall, stop for fresh coconut by the rice fields, or skip a spot when you feel tired? It is your private day, so we go at the pace you choose.",
+  ],
   story: [
-    "I grew up just outside Ubud, and I started driving visitors around Bali so they could see the island calmly and safely, without pushy or unplanned shopping detours.",
-    "When you message Melali With Wayan, you talk directly with me. I help plan your timing around real Bali traffic, temple ceremony days, and the quiet village roads I drive every week.",
-    "Every trip runs in my own Suzuki APV. It stays clean, cool with strong AC, and stocked with cold water, phone chargers, and room to stretch out between stops.",
+    "I grew up near Ubud and have driven visitors around Bali for over ten years. My trips stay calm and safe, with zero pushy or surprise shopping stops.",
+    "When you message Melali With Wayan, you chat straight with me on WhatsApp and ride in my own Suzuki APV with cold AC, free water, and phone chargers.",
   ],
   directBenefits: [
     {
-      title: "Zero Agency Middlemen",
+      title: "Talk straight to your driver",
       description:
-        "You message and confirm directly with Wayan, the same person who meets you at your hotel lobby or airport gate.",
+        "You message and book straight with Wayan, the same local driver who picks you up at your hotel or airport.",
     },
     {
-      title: "Real Ubud Route Sense",
+      title: "Smart local timing",
       description:
-        "Leave early for sunrise spots, skip midday bottlenecks, and pull over for local coffee or a warung lunch whenever you feel hungry.",
+        "Start early for quiet rice fields, avoid busy traffic jams, and stop for local coffee or lunch whenever you feel hungry.",
     },
     {
-      title: "Clear Quote & Flexible Payment",
+      title: "Clear quote and easy payment",
       description:
-        "Get a clear all-in car quote on WhatsApp before you say yes. Pay Wayan directly in cash (IDR or foreign currency) or by bank transfer as agreed in chat.",
+        "Get a clear car-and-driver price on WhatsApp before you say yes. No card needed online. Pay cash or bank transfer directly as agreed.",
     },
     {
-      title: "Unrushed Private Pace",
+      title: "Go at your own pace",
       description:
-        "Stay longer at a waterfall or skip a busy viewpoint. It is your private car for the day.",
+        "Stay longer at places you enjoy or skip spots you do not want to see. The car and day are yours.",
     },
   ],
   vehicle: {
     model: "Suzuki APV",
-    // PLACEHOLDER: Replace with a real photo of Wayan's Suzuki APV
+    // PLACEHOLDER: Replace with real photos of Wayan's Suzuki APV (exterior, cabin interior, and trunk space)
     photo: {
       src: "/images/about/apv-placeholder.webp",
       alt: "Clean, air-conditioned Suzuki APV private tour car in Bali",
       width: 960,
       height: 596,
     },
+    gallery: [],
     dayTourOptimalPax: 5,
     dayTourMaxComfortPax: 6,
     airportTransferOptimalPax: 4,
     airportTransferMaxComfortLuggage: 5,
     features: [
-      "Dual-zone cold air conditioning (front & rear cabin)",
-      "Comfortable seating for 5 to 6 guests on day tours",
-      "Roomy rear boot for up to 4 guests + suitcases on airport runs",
-      "Complimentary bottled mineral water & tissues",
-      "USB phone charging cables on board",
-      "Sanitized daily & strictly non-smoking interior",
+      "Cold front and rear cabin air conditioning",
+      "Comfortable seats for up to 5 or 6 guests on day tours",
+      "Roomy back trunk for up to 4 guests with suitcases on airport runs",
+      "Free cold bottled water and tissues in the car",
+      "USB phone charging cables ready on board",
+      "Cleaned every day and strictly non-smoking",
     ],
     summary:
-      "A tall-roof, reliable Suzuki APV built for couples, families, and small groups of 5 to 6 guests on Bali day tours, or up to 4 guests with suitcases for airport transfers.",
+      "A tall-roof Suzuki APV with plenty of legroom for couples, families, and small groups of up to 5 or 6 guests on day tours, or up to 4 guests with bags for airport rides.",
   },
 };

@@ -6,8 +6,17 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+
+function useHasMounted() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(id);
+  }, []);
+  return mounted;
+}
 
 export interface RevealProps {
   children: ReactNode;
@@ -20,15 +29,15 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
 
   return (
     <m.div
-      initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={false}
+      whileInView={prefersReduced ? undefined : { y: [10, 0] }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
-        duration: prefersReduced ? 0.15 : 0.48,
+        duration: 0.42,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={className}
+      className={cn("reveal-motion", className)}
     >
       {children}
     </m.div>
@@ -48,31 +57,17 @@ export function ClipReveal({
 }: ClipRevealProps) {
   const prefersReduced = useReducedMotion();
 
-  if (prefersReduced) {
-    return (
-      <m.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.2 }}
-        className={className}
-      >
-        {children}
-      </m.div>
-    );
-  }
-
   return (
     <m.div
-      initial={{ clipPath: "inset(10% 0% 0% 0%)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+      initial={false}
+      whileInView={prefersReduced ? undefined : { scale: [0.985, 1] }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{
-        duration: 0.7,
+        duration: 0.5,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={className}
+      className={cn("clip-reveal-motion", className)}
     >
       {children}
     </m.div>
@@ -90,27 +85,13 @@ export function LineReveal({
   lines,
   className,
   lineClassName,
-  delay = 0,
 }: LineRevealProps) {
-  const prefersReduced = useReducedMotion();
-
   return (
     <span className={cn("block", className)}>
       {lines.map((line, idx) => (
-        <span key={line} className="block overflow-hidden">
-          <m.span
-            initial={{ y: prefersReduced ? 0 : "105%", opacity: prefersReduced ? 0 : 1 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{
-              duration: prefersReduced ? 0.2 : 0.65,
-              delay: delay + idx * 0.08,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className={cn("block", lineClassName)}
-          >
-            {line}
-            {idx < lines.length - 1 ? " " : ""}
-          </m.span>
+        <span key={line} className={cn("block", lineClassName)}>
+          {line}
+          {idx < lines.length - 1 ? " " : ""}
         </span>
       ))}
     </span>
@@ -129,18 +110,20 @@ export function ParallaxImage({
   offset = 36,
 }: ParallaxImageProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const mounted = useHasMounted();
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
   const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+  const enableParallax = mounted && !prefersReduced;
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>
       <m.div
-        style={prefersReduced ? undefined : { y }}
-        className="relative h-full w-full will-change-transform scale-[1.08]"
+        style={enableParallax ? { y } : undefined}
+        className="parallax-media relative h-full w-full will-change-transform scale-[1.08]"
       >
         {children}
       </m.div>

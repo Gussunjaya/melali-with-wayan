@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Minus,
   SlidersHorizontal,
+  UserCheck,
   Users,
 } from "lucide-react";
 import Link from "next/link";
@@ -68,8 +69,13 @@ export function TourDetailContent({
           showDots
           showCounter
           showProgress
+          showPauseButton
           eagerFirst
-          aspect={variant === "page" ? "aspect-[16/10] sm:aspect-[16/9]" : "aspect-[16/10]"}
+          aspect={
+            variant === "page"
+              ? "aspect-[16/10] sm:aspect-[16/9]"
+              : "aspect-[16/10]"
+          }
           sizes={
             variant === "page"
               ? "(max-width: 1024px) 100vw, 960px"
@@ -86,7 +92,9 @@ export function TourDetailContent({
             <span>{regionLabel}</span>
             <span className="text-border">/</span>
             <span>
-              {tour.category === "day-tour" ? "Day tour" : "Sunrise & adventure"}
+              {tour.category === "day-tour"
+                ? "Private Tours with Wayan"
+                : "Adventure & Local Experiences"}
             </span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.1] text-charcoal">
@@ -96,6 +104,10 @@ export function TourDetailContent({
             <span className="inline-flex items-center gap-1.5">
               <Clock className="h-4 w-4 text-forest" aria-hidden="true" />
               <span>{tour.durationLabel}</span>
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-ink-muted">
+              <UserCheck className="h-4 w-4 text-forest" aria-hidden="true" />
+              <span>{tour.serviceNote}</span>
             </span>
             {tour.minPax ? (
               <span className="inline-flex items-center gap-1.5 text-terracotta font-semibold">
@@ -114,6 +126,10 @@ export function TourDetailContent({
               <Clock className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
               <span>{tour.durationLabel}</span>
             </span>
+            <span className="inline-flex items-center gap-1.5 text-ink-muted">
+              <UserCheck className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
+              <span>{tour.serviceNote}</span>
+            </span>
             {tour.minPax ? (
               <span className="inline-flex items-center gap-1.5 text-terracotta">
                 <Users className="h-3.5 w-3.5" aria-hidden="true" />
@@ -129,6 +145,28 @@ export function TourDetailContent({
           {tour.summary}
         </p>
       </section>
+
+      {tour.video?.src ? (
+        <section className="space-y-2.5">
+          <h2 className="font-display text-lg font-semibold text-charcoal">
+            Short route clip
+          </h2>
+          <div className="overflow-hidden rounded-md border border-border bg-charcoal">
+            <video
+              src={tour.video.src}
+              poster={tour.video.poster}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label={tour.video.caption ?? `${tour.title} short clip`}
+              className="aspect-video w-full object-cover"
+            />
+          </div>
+          {tour.video.caption ? (
+            <p className="text-xs text-ink-muted">{tour.video.caption}</p>
+          ) : null}
+        </section>
+      ) : null}
 
       <TourItineraryTimeline stops={tour.stops} schedule={tour.schedule} />
 
