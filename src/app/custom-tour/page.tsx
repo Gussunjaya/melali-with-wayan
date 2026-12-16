@@ -6,9 +6,9 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata = buildMetadata({
   title: "Custom Bali Day Tour Builder | Melali With Wayan",
   description:
-    "Plan your own single-day or multi-day Bali tour across Ubud, South, East, North, and West Bali with live route zone advice and instant WhatsApp quote requests.",
+    "Plan your own single-day or multi-day Bali tour across Ubud, Highlands, East, North, West, and South Bali with live route zone advice and instant WhatsApp quote requests.",
   path: "/custom-tour",
-  image: "/images/destinations/jatiluwih.jpg",
+  image: "/images/destinations/jatiluwih.webp",
 });
 
 export default function CustomTourPage() {
@@ -21,7 +21,7 @@ export default function CustomTourPage() {
       <PageHero
         kicker="Single-Day & Multi-Day"
         title="Custom Bali tour builder"
-        subtitle="Pick your Bali wishlist across Ubud, South, East, North, or West Bali. Check how smoothly your stops fit together, then send your plan to Wayan for a quote."
+        subtitle="Pick your Bali wishlist across Ubud, Highlands, East, North, West, or South Bali. Check how smoothly your stops fit together, then send your plan to Wayan for a quote."
         metaItems={[
           "Single-day or multi-day",
           "Live Bali Route Zone check",

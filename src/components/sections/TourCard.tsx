@@ -15,6 +15,7 @@ export interface TourCardProps {
   tour: TourPackage;
   index?: number;
   eagerImage?: boolean;
+  headingAs?: "h2" | "h3";
   onOpenDetail: (tour: TourPackage) => void;
   onOpenQuoteModal?: (tour: TourPackage) => void;
 }
@@ -23,8 +24,10 @@ export function TourCard({
   tour,
   index = 0,
   eagerImage = false,
+  headingAs = "h3",
   onOpenDetail,
 }: TourCardProps) {
+  const HeadingTag = headingAs;
   const regionLabel = ZONE_LABELS[tour.region];
   const visibleStops = tour.stops.slice(0, 3);
   const extraCount = Math.max(0, tour.stops.length - visibleStops.length);
@@ -76,7 +79,7 @@ export function TourCard({
           </span>
         </div>
 
-        <h3 className="font-display text-xl font-semibold leading-snug text-charcoal line-clamp-2 min-h-[3.25rem]">
+        <HeadingTag className="font-display text-xl font-semibold leading-snug text-charcoal line-clamp-2 min-h-[3.25rem]">
           <button
             type="button"
             onClick={() => onOpenDetail(tour)}
@@ -84,7 +87,7 @@ export function TourCard({
           >
             {tour.title}
           </button>
-        </h3>
+        </HeadingTag>
 
         <p className="text-sm leading-relaxed text-ink-muted line-clamp-2 min-h-[2.8rem]">
           {tour.summary}

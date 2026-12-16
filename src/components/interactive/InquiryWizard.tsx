@@ -50,10 +50,10 @@ export function InquiryWizard({
       <div className="space-y-2.5" aria-label="Inquiry progress">
         <div className="flex items-center justify-between text-xs font-semibold">
           <span className={step === 1 ? "text-segara" : "text-ink-muted"}>
-            01 / Trip details
+            Trip details
           </span>
           <span className={step === 2 ? "text-segara" : "text-ink-muted"}>
-            02 / Your details &amp; send
+            Your details &amp; send
           </span>
         </div>
         <div className="relative h-1 w-full overflow-hidden rounded-sm bg-paper-deep">

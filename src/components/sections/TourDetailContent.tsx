@@ -224,7 +224,7 @@ export function TourDetailContent({
       {variant === "page" ? (
         <div
           data-submit-zone
-          className="sticky bottom-3 z-20 rounded-md border border-border bg-ivory/95 p-3.5 sm:p-4 backdrop-blur-sm shadow-sm"
+          className="sticky bottom-3 md:static z-20 rounded-md border border-border bg-ivory/95 p-3.5 sm:p-4 backdrop-blur-sm shadow-sm md:shadow-none"
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
             <a
