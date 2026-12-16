@@ -195,6 +195,7 @@ export function TourCatalog() {
                 tour={tour}
                 index={index}
                 eagerImage={index < 3}
+                headingAs="h2"
                 onOpenDetail={openTour}
                 onOpenQuoteModal={setSelectedTour}
               />

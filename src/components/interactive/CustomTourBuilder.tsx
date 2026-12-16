@@ -895,7 +895,7 @@ export function CustomTourBuilder() {
                             type="button"
                             aria-expanded={isExpanded}
                             onClick={() => toggleZoneAccordion(zone)}
-                            className="flex md:hidden w-full min-h-[48px] items-center justify-between border-b border-border pb-1.5 text-left cursor-pointer"
+                            className="flex w-full min-h-[48px] items-center justify-between border-b border-border pb-1.5 text-left cursor-pointer"
                           >
                             <span className="text-xs font-semibold uppercase tracking-[0.14em] text-segara">
                               {ZONE_LABELS[zone]}
@@ -903,35 +903,22 @@ export function CustomTourBuilder() {
                             <span className="inline-flex items-center gap-2 text-xs font-medium text-ink-muted">
                               {zonePickedCount > 0 ? (
                                 <span className="text-segara font-semibold">
-                                  {zonePickedCount} picked
+                                  {zonePickedCount} selected
                                 </span>
                               ) : (
                                 <span>{items.length} spots</span>
                               )}
                               <ChevronDown
-                                className={`h-4 w-4 transition-transform duration-200 ${isExpanded ? "rotate-180 text-segara" : ""
-                                  }`}
+                                className={`h-4 w-4 transition-transform duration-200 ${
+                                  isExpanded ? "rotate-180 text-segara" : ""
+                                }`}
                                 aria-hidden="true"
                               />
                             </span>
                           </button>
 
-                          <h3 className="hidden md:flex items-center justify-between text-xs font-semibold uppercase tracking-[0.14em] text-segara border-b border-border/70 pb-1.5">
-                            <span>{ZONE_LABELS[zone]}</span>
-                            {zonePickedCount > 0 ? (
-                              <span className="font-sans text-[11px] font-medium normal-case tracking-normal text-ink-muted">
-                                {zonePickedCount} selected
-                              </span>
-                            ) : null}
-                          </h3>
-
-                          <div
-                            className={
-                              isExpanded
-                                ? "grid gap-2.5 sm:grid-cols-2"
-                                : "hidden md:grid gap-2.5 sm:grid-cols-2"
-                            }
-                          >
+                          {isExpanded ? (
+                            <div className="grid gap-2.5 sm:grid-cols-2">
                             {items.map((dest) => {
                               const selected = selectedIds.includes(dest.id);
                               return (
@@ -993,7 +980,8 @@ export function CustomTourBuilder() {
                                 </m.button>
                               );
                             })}
-                          </div>
+                            </div>
+                          ) : null}
                         </div>
                       );
                     })}
