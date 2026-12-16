@@ -5,21 +5,28 @@ export interface ImageAsset {
   height: number;
 }
 
-export type TourZone = "ubud" | "south" | "east" | "north" | "west";
+export type Region =
+  | "ubud"
+  | "highlands"
+  | "east"
+  | "north"
+  | "west"
+  | "south";
 
-export type RouteZone =
-  | "ubud-central"
-  | "south-uluwatu"
-  | "east-karangasem"
-  | "north-bedugul"
-  | "west-tanah-lot";
+export type TourZone = Region;
+export type RouteZone = Region;
 
-export type DestinationCategory =
-  | "Culture"
-  | "Waterfall"
-  | "Beach"
-  | "Rice Terrace"
-  | "Viewpoint";
+export type TourCategory = "day-tour" | "sunrise-adventure";
+
+export type DestinationKind =
+  | "temple"
+  | "nature"
+  | "waterfall"
+  | "beach"
+  | "culture"
+  | "adventure"
+  | "food"
+  | "viewpoint";
 
 export type FaqCategory =
   | "Booking & Payment"
@@ -86,52 +93,39 @@ export interface GuideAndFleetProfile {
   };
 }
 
-export interface TourVideoAsset {
-  src: string;
-  poster?: string;
-  caption?: string;
-}
-
-export interface TourGalleryItem extends ImageAsset {
-  caption?: string;
-}
-
-export interface TourItineraryStop {
-  id: string;
-  title: string;
-  description: string;
-  image: ImageAsset;
+export interface TourScheduleItem {
+  time: string;
+  activity: string;
 }
 
 export interface TourPackage {
-  id: string;
   slug: string;
   title: string;
-  zone: TourZone;
-  regionLabel: string;
-  durationType: "half" | "full";
+  category: TourCategory;
+  region: Region;
   durationLabel: string;
-  shortDescription: string;
-  overview: string;
-  highlights: string[];
+  minPax?: number;
+  summary: string;
+  stops: string[];
+  schedule?: TourScheduleItem[];
+  options?: string[];
   included: string[];
   excluded: string[];
-  practicalNotes: string[];
-  image: ImageAsset;
-  gallery: TourGalleryItem[];
-  itineraryStops: TourItineraryStop[];
+  bring?: string[];
+  pickup: string[];
+  images: string[];
+  tags: string[];
   customDestinationIds: string[];
-  video?: TourVideoAsset;
-  featured: boolean;
 }
 
 export interface CustomDestination {
   id: string;
   name: string;
-  zone: RouteZone;
-  category: DestinationCategory;
-  shortNote: string;
-  image: ImageAsset;
+  region: Region;
+  kind: DestinationKind;
+  hours: number;
+  image: string;
+  source: "catalog" | "added";
 }
 
 export interface Testimonial {

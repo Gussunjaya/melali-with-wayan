@@ -1,773 +1,539 @@
 import type { TourPackage } from "./types";
 
+const DAY_TOUR_INCLUDED: string[] = [
+  "Private air-conditioned car",
+  "English-speaking driver as guide",
+  "Petrol",
+  "Parking fees",
+];
+
+const DAY_TOUR_EXCLUDED: string[] = [
+  "Entrance fees",
+  "Meals",
+  "Personal expenses",
+];
+
+const DAY_TOUR_PICKUP: string[] = ["08:00", "08:30", "09:00", "09:30"];
+
 export const tourPackages: TourPackage[] = [
   {
-    id: "ubud-heart-heritage",
-    slug: "ubud-heart-and-rice-terraces",
-    title: "Ubud Rice Terraces & Sacred Springs",
-    zone: "ubud",
-    regionLabel: "Ubud & Central Bali",
-    durationType: "full",
-    durationLabel: "Full-Day (about 8 to 10 hours)",
-    shortDescription:
-      "Head out early in cool Ubud morning air before the tour buses arrive. Walk the Tegallalang rice paths, visit Tirta Empul holy springs, and stroll quiet jungle trails.",
-    overview:
-      "Designed for travelers who want Ubud's classic cultural stops without feeling rushed between buses. Starting early lets you walk the Tegallalang slopes in softer morning light before heading north to Tirta Empul and ending near central Ubud or a jungle waterfall.",
-    highlights: [
-      "Tegallalang Rice Terrace morning walk",
-      "Pura Tirta Empul holy water temple",
-      "Sacred Monkey Forest or Ubud Palace",
-      "Local coffee tasting & quiet waterfall stop",
+    slug: "best-of-ubud-jungle-swing",
+    title: "Best of Ubud with Jungle Swing",
+    category: "day-tour",
+    region: "ubud",
+    durationLabel: "Full day",
+    summary:
+      "Spend a full day around Ubud walking green rice terraces, trying the jungle swing, visiting two water temples and a waterfall, and stopping for lunch and luwak coffee.",
+    stops: [
+      "Tegallalang Rice Terrace",
+      "Happy Ubud Jungle Swing",
+      "Gunung Kawi Sebatu Temple",
+      "Ulu Petanu Waterfall",
+      "Lunch at a local restaurant",
+      "Coffee plantation (luwak coffee tasting)",
+      "Tirta Empul Temple",
     ],
-    included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel & parking fees",
-      "Bottled mineral water",
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/tegallalang.webp",
+      "/images/destinations/ubud-jungle-swing.webp",
+      "/images/destinations/gunung-kawi-sebatu.webp",
+      "/images/destinations/tirta-empul.webp",
     ],
-    excluded: [
-      "Temple & terrace entrance tickets",
-      "Lunch & personal drinks",
-      "Optional Bali swing or activities",
-      "Sarong rental where required (often included in ticket)",
-    ],
-    practicalNotes: [
-      "Leaving around 7:30 AM to 8:00 AM gives the quietest morning light at Tegallalang.",
-      "Bring swimwear and a spare towel if you choose to enter the Tirta Empul purification pools.",
-      "Shoulders and knees must be covered inside active temple courtyards.",
-      "Pay Wayan directly in cash (IDR or foreign currency) or bank transfer after chatting on WhatsApp.",
-    ],
-    image: {
-      src: "/images/destinations/tirta-empul.webp",
-      alt: "Holy spring stone pools and temple courtyard at Tirta Empul in Ubud, Bali",
-      width: 960,
-      height: 640,
-    },
-    gallery: [
-      {
-        src: "/images/destinations/tirta-empul.webp",
-        alt: "Holy spring stone pools and temple courtyard at Tirta Empul in Ubud, Bali",
-        caption: "Pura Tirta Empul sacred spring pools in Tampaksiring",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/hero/ubud-terraces.webp",
-        alt: "Terraced green rice fields surrounded by palms in Ubud, Bali",
-        caption: "Early morning shade along Tegallalang rice paths",
-        width: 1200,
-        height: 800,
-      },
-      {
-        src: "/images/tours/ubud-heart.webp",
-        alt: "Long-tailed macaque resting on wooden railing at Sacred Monkey Forest in Ubud",
-        caption: "Resident macaques under the Ubud Monkey Forest canopy",
-        width: 960,
-        height: 640,
-      },
-    ],
-    itineraryStops: [
-      {
-        id: "ubud-stop-1",
-        title: "Tegallalang Rice Terrace Morning Walk",
-        description:
-          "Stroll down the terraced valley trails while the air is cool and before midday heat sets in.",
-        image: {
-          src: "/images/hero/ubud-terraces.webp",
-          alt: "Green terraced rice paddies in Ubud, Bali",
-          width: 1200,
-          height: 800,
-        },
-      },
-      {
-        id: "ubud-stop-2",
-        title: "Pura Tirta Empul Holy Springs",
-        description:
-          "Explore the centuries-old water temple in Tampaksiring with guidance on local temple etiquette.",
-        image: {
-          src: "/images/destinations/tirta-empul.webp",
-          alt: "Sacred stone spring pools at Pura Tirta Empul",
-          width: 960,
-          height: 640,
-        },
-      },
-      {
-        id: "ubud-stop-3",
-        title: "Sacred Monkey Forest or Ubud Palace",
-        description:
-          "Walk shaded forest pathways or visit the carved royal courtyards in the heart of Ubud.",
-        image: {
-          src: "/images/tours/ubud-heart.webp",
-          alt: "Monkey Forest sanctuary in Ubud, Bali",
-          width: 960,
-          height: 640,
-        },
-      },
-      {
-        id: "ubud-stop-4",
-        title: "Jungle Waterfall & Coffee Break",
-        description:
-          "Cool down beside a shaded central Bali waterfall before a relaxed drive back to your hotel.",
-        image: {
-          src: "/images/tours/bali-waterfalls.webp",
-          alt: "Lush tropical waterfall in central Bali",
-          width: 960,
-          height: 640,
-        },
-      },
-    ],
-    customDestinationIds: [
-      "dest-tegallalang",
-      "dest-tirta-empul",
-      "dest-monkey-forest",
-      "dest-tegenungan",
-    ],
-    featured: true,
+    tags: ["Rice terraces", "Jungle swing", "Temples", "Waterfall"],
+    customDestinationIds: ["dest-tegallalang", "dest-tirta-empul"],
   },
   {
-    id: "east-bali-heaven-gates",
-    slug: "east-bali-lempuyang-and-water-palaces",
-    title: "East Bali Gates & Royal Water Palaces",
-    zone: "east",
-    regionLabel: "East Bali & Karangasem",
-    durationType: "full",
-    durationLabel: "Full-Day (about 10 to 11 hours)",
-    shortDescription:
-      "Head east toward Mount Agung for Bali's classic mountain gateway, koi-filled royal gardens at Tirta Gangga, and coastal quiet.",
-    overview:
-      "An unhurried full-day loop into Karangasem Regency under Mount Agung. Because Pura Lempuyang queue numbers move fastest early in the morning, Wayan recommends an early pickup before continuing to royal water gardens and East Bali countryside stops.",
-    highlights: [
-      "Pura Lempuyang Luhur mountain view (early departure advised)",
-      "Tirta Gangga royal water garden",
-      "Taman Ujung floating water palace",
-      "Virgin Beach or Sidemen valley scenic drive",
+    slug: "ubud-top-attractions",
+    title: "Ubud Waterfalls, Temples and Rice Terraces",
+    category: "day-tour",
+    region: "ubud",
+    durationLabel: "Full day",
+    summary:
+      "Cover Ubud's classic highlights in one full day, pairing Monkey Forest and two waterfalls with lunch, local luwak coffee, Tirta Empul Temple, and Tegallalang Rice Terrace.",
+    stops: [
+      "Sacred Monkey Forest",
+      "Tegenungan Waterfall",
+      "Kanto Lampo Waterfall",
+      "Lunch at a local restaurant",
+      "Coffee plantation (luwak coffee)",
+      "Tirta Empul Temple",
+      "Tegallalang Rice Terrace",
     ],
-    included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel & parking fees",
-      "Bottled mineral water",
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/monkey-forest.webp",
+      "/images/destinations/tegenungan.webp",
+      "/images/destinations/tirta-empul.webp",
+      "/images/destinations/tegallalang.webp",
     ],
-    excluded: [
-      "Temple shuttle & entrance tickets",
-      "Lunch & personal expenses",
-      "Local photography tips/donations",
+    tags: ["Monkey Forest", "Waterfalls", "Temples", "Rice terraces"],
+    customDestinationIds: [
+      "dest-monkey-forest",
+      "dest-tegenungan",
+      "dest-tirta-empul",
+      "dest-tegallalang",
     ],
-    practicalNotes: [
-      "Starting around 5:30 AM to 6:30 AM significantly reduces photo queue wait times at Lempuyang.",
-      "Pura Lempuyang requires an official local shuttle bus up the final steep hill (ticket paid on site).",
-      "Comfortable walking shoes help for terraced stone steps and palace bridges.",
+  },
+  {
+    slug: "ubud-barong-dance",
+    title: "Ubud Culture and Barong Dance Tour",
+    category: "day-tour",
+    region: "ubud",
+    durationLabel: "Full day",
+    summary:
+      "Explore morning Barong and Keris dance, Celuk jewelry, batik and Mas woodcarving villages, Batuan Temple, local coffee tasting, and Tegenungan Waterfall.",
+    stops: [
+      "Barong and Keris dance performance",
+      "Celuk Village (gold and silver jewelry)",
+      "Batik workshop",
+      "Mas wood carving village",
+      "Batuan Temple",
+      "Lunch at a local restaurant",
+      "Coffee plantation (luwak coffee)",
+      "Tegenungan Waterfall",
     ],
-    image: {
-      src: "/images/gallery/guest-1.webp",
-      alt: "Multi-tiered Hindu temple shrines in Karangasem, East Bali",
-      width: 1000,
-      height: 666,
-    },
-    gallery: [
-      {
-        src: "/images/gallery/guest-1.webp",
-        alt: "Multi-tiered Hindu temple shrines in Karangasem, East Bali",
-        caption: "Highland temple architecture in Karangasem Regency",
-        width: 1000,
-        height: 666,
-      },
-      {
-        src: "/images/tours/east-lempuyang.webp",
-        alt: "Green terraced hills framed by tropical foliage in East Bali",
-        caption: "Quiet green countryside along the eastern valley roads",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/gallery/guest-4.webp",
-        alt: "Balinese temple gardens surrounded by calm reflecting ponds",
-        caption: "Traditional Balinese royal garden grounds and water pools",
-        width: 1000,
-        height: 662,
-      },
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/barong-dance.webp",
+      "/images/destinations/celuk-silver.webp",
+      "/images/destinations/batuan-temple.webp",
+      "/images/destinations/tegenungan.webp",
     ],
-    itineraryStops: [
-      {
-        id: "east-stop-1",
-        title: "Pura Lempuyang Luhur Mountain View",
-        description:
-          "Arrive ahead of peak crowds for clear morning air overlooking Mount Agung's eastern ridges.",
-        image: {
-          src: "/images/gallery/guest-1.webp",
-          alt: "Hindu shrines against eastern Bali mountain slopes",
-          width: 1000,
-          height: 666,
-        },
-      },
-      {
-        id: "east-stop-2",
-        title: "Tirta Gangga Royal Water Garden",
-        description:
-          "Cross carved stepping stones surrounded by spring-fed pools, lotus blooms, and shaded pavilions.",
-        image: {
-          src: "/images/gallery/guest-4.webp",
-          alt: "Stone shrines and calm water gardens in Bali",
-          width: 1000,
-          height: 662,
-        },
-      },
-      {
-        id: "east-stop-3",
-        title: "East Valley Drive or Coastal Pause",
-        description:
-          "Follow peaceful Sidemen backroads or unwind at a quiet eastern beach cove before returning west.",
-        image: {
-          src: "/images/tours/east-lempuyang.webp",
-          alt: "Lush terraced hillsides across East Bali",
-          width: 960,
-          height: 640,
-        },
-      },
+    tags: ["Culture", "Barong dance", "Craft villages", "Waterfall"],
+    customDestinationIds: ["dest-tegenungan"],
+  },
+  {
+    slug: "ubud-kintamani",
+    title: "Ubud and Kintamani Volcano Tour",
+    category: "day-tour",
+    region: "highlands",
+    durationLabel: "Full day",
+    summary:
+      "Head from Tegallalang Rice Terrace up to the Kintamani viewpoint overlooking Mount Batur and the lake, followed by Penglipuran Village, coffee tasting, and Tirta Empul Temple.",
+    stops: [
+      "Tegallalang Rice Terrace",
+      "Kintamani viewpoint (Mount Batur and the lake)",
+      "Penglipuran Village",
+      "Lunch at a local restaurant",
+      "Coffee plantation (luwak coffee)",
+      "Tirta Empul Temple",
     ],
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/tegallalang.webp",
+      "/images/destinations/kintamani-batur.webp",
+      "/images/destinations/penglipuran.webp",
+      "/images/destinations/tirta-empul.webp",
+    ],
+    tags: ["Volcano view", "Highlands", "Traditional village", "Temples"],
+    customDestinationIds: [
+      "dest-tegallalang",
+      "dest-kintamani",
+      "dest-tirta-empul",
+    ],
+  },
+  {
+    slug: "south-bali-tour",
+    title: "South Bali, Uluwatu and Kecak Dance Tour",
+    category: "day-tour",
+    region: "south",
+    durationLabel: "Full day",
+    summary:
+      "Spend the day on the Bukit Peninsula visiting Tanjung Benoa water sports, Melasti Beach, GWK Cultural Park, and Uluwatu Temple before sunset Kecak dance and Jimbaran Bay seafood.",
+    stops: [
+      "Tanjung Benoa water sports",
+      "Melasti Beach",
+      "Garuda Wisnu Kencana (GWK) Cultural Park",
+      "Uluwatu Temple",
+      "Kecak and fire dance at sunset",
+      "Seafood dinner at Jimbaran Bay",
+    ],
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/melasti-beach.webp",
+      "/images/destinations/gwk-cultural-park.webp",
+      "/images/destinations/uluwatu-temple.webp",
+      "/images/destinations/kecak-dance.webp",
+    ],
+    tags: ["Beaches", "Uluwatu", "Kecak dance", "Sunset"],
+    customDestinationIds: [
+      "dest-melasti-beach",
+      "dest-gwk",
+      "dest-uluwatu-temple",
+      "dest-jimbaran-bay",
+    ],
+  },
+  {
+    slug: "east-bali-tour",
+    title: "East Bali and Lempuyang Temple Tour",
+    category: "day-tour",
+    region: "east",
+    durationLabel: "Full day",
+    summary:
+      "Travel into East Bali to visit Lempuyang Temple, Tirta Gangga Water Palace, a local coffee plantation, Taman Ujung Water Palace, and Virgin Beach.",
+    stops: [
+      "Lempuyang Temple (Gate of Heaven)",
+      "Tirta Gangga Water Palace",
+      "Coffee plantation (luwak coffee)",
+      "Lunch at a local restaurant",
+      "Taman Ujung Water Palace",
+      "Virgin Beach",
+    ],
+    included: [...DAY_TOUR_INCLUDED, "Mineral water"],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: ["08:00 (earlier can be discussed with Wayan)"],
+    images: [
+      "/images/destinations/lempuyang.webp",
+      "/images/destinations/tirta-gangga.webp",
+      "/images/destinations/taman-ujung.webp",
+      "/images/destinations/virgin-beach.webp",
+    ],
+    tags: ["Lempuyang", "Water palaces", "East coast", "Beach"],
     customDestinationIds: [
       "dest-lempuyang",
       "dest-tirta-gangga",
       "dest-virgin-beach",
     ],
-    featured: true,
   },
   {
-    id: "south-uluwatu-sunset",
-    slug: "uluwatu-cliffs-beaches-and-kecak-sunset",
-    title: "Uluwatu Cliffs, Limestone Coves & Sunset Kecak",
-    zone: "south",
-    regionLabel: "South Bali & Uluwatu",
-    durationType: "full",
-    durationLabel: "Full-Day (about 9 to 10 hours)",
-    shortDescription:
-      "Spend an easy coastal day on the Bukit Peninsula: swim at limestone beaches in the afternoon, watch the ocean from Uluwatu cliffs at sunset, and stop for Jimbaran seafood if you wish.",
-    overview:
-      "Built around a relaxed midday departure so you catch calm afternoon light along southern reef coves and arrive at Pura Luhur Uluwatu in time for sunset views over the Indian Ocean.",
-    highlights: [
-      "Melasti or Padang Padang limestone beach",
-      "GWK Cultural Park or Uluwatu cliff walk",
-      "Pura Luhur Uluwatu sunset ocean overlook",
-      "Optional Kecak fire dance & Jimbaran Bay dinner drop-in",
+    slug: "north-bali-tour",
+    title: "North Bali Waterfalls and Temples Tour",
+    category: "day-tour",
+    region: "north",
+    durationLabel: "Full day",
+    summary:
+      "Climb into Bali's cool northern hills to see Leke Leke Waterfall, lakeside Ulun Danu Beratan Temple, Jatiluwih Rice Terraces, a coffee plantation, and Taman Ayun Temple.",
+    stops: [
+      "Leke Leke Waterfall",
+      "Ulun Danu Beratan Temple",
+      "Jatiluwih Rice Terraces",
+      "Lunch at a local restaurant",
+      "Coffee plantation (luwak coffee)",
+      "Taman Ayun Temple",
     ],
-    included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel, toll road & parking fees",
-      "Bottled mineral water",
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/leke-leke.webp",
+      "/images/destinations/ulun-danu.webp",
+      "/images/destinations/jatiluwih.webp",
+      "/images/destinations/taman-ayun.webp",
     ],
-    excluded: [
-      "Beach, temple & Kecak dance tickets",
-      "Meals & Jimbaran seafood dinner",
-      "Personal expenses",
-    ],
-    practicalNotes: [
-      "Hold sunglasses, hats, and phones securely along Uluwatu cliffside walkways around wild monkeys.",
-      "Kecak fire dance seats often sell out before dusk; Wayan helps time arrival cleanly.",
-      "Pack swimwear, reef-safe sunscreen, and a dry change of clothes for sunset.",
-    ],
-    image: {
-      src: "/images/tours/south-uluwatu.webp",
-      alt: "Dramatic ocean cliffs at Uluwatu Temple in South Bali",
-      width: 960,
-      height: 640,
-    },
-    gallery: [
-      {
-        src: "/images/tours/south-uluwatu.webp",
-        alt: "Dramatic ocean cliffs at Uluwatu Temple in South Bali",
-        caption: "Limestone sea cliffs overlooking the Indian Ocean at Uluwatu",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/tours/west-tanah-lot.webp",
-        alt: "Warm golden hour sunset sky over Bali ocean rocks",
-        caption: "Warm coastal sunset sky along Bali's southern and western shore",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/gallery/guest-6.webp",
-        alt: "Traditional Balinese cultural performance",
-        caption: "Traditional Balinese evening dance & performance atmosphere",
-        width: 1000,
-        height: 667,
-      },
-    ],
-    itineraryStops: [
-      {
-        id: "south-stop-1",
-        title: "Melasti or Padang Padang Cove",
-        description:
-          "Take time to swim or walk between tall southern limestone cliffs before the sunset rush.",
-        image: {
-          src: "/images/tours/south-uluwatu.webp",
-          alt: "Coastal cliffs overlooking blue reef water in Uluwatu",
-          width: 960,
-          height: 640,
-        },
-      },
-      {
-        id: "south-stop-2",
-        title: "Pura Luhur Uluwatu Clifftop",
-        description:
-          "Stroll the oceanfront temple promenade 70 meters above breaking waves in late-afternoon light.",
-        image: {
-          src: "/images/tours/west-tanah-lot.webp",
-          alt: "Golden hour light over coastal sea rocks in Bali",
-          width: 960,
-          height: 640,
-        },
-      },
-      {
-        id: "south-stop-3",
-        title: "Optional Kecak Dance & Jimbaran Dinner",
-        description:
-          "Watch the open-air sunset Kecak performance and stop along Jimbaran Bay on the drive back.",
-        image: {
-          src: "/images/gallery/guest-6.webp",
-          alt: "Traditional Balinese performance attire",
-          width: 1000,
-          height: 667,
-        },
-      },
-    ],
-    customDestinationIds: [
-      "dest-melasti-beach",
-      "dest-padang-padang",
-      "dest-uluwatu-temple",
-      "dest-jimbaran-bay",
-    ],
-    featured: true,
-  },
-  {
-    id: "north-highlands-lakes",
-    slug: "bedugul-highlands-and-north-waterfalls",
-    title: "Bedugul Highlands, Twin Lakes & Waterfalls",
-    zone: "north",
-    regionLabel: "North Bali & Bedugul",
-    durationType: "full",
-    durationLabel: "Full-Day (about 10 hours)",
-    shortDescription:
-      "Escape coastal heat into misty mountain air: visit Bali's lakeside temple, peer down at Twin Lakes, and hike to northern jungle cascades.",
-    overview:
-      "Climb from southern beaches or Ubud up into Bali's cool volcanic highlands around Lake Beratan, Buyan, and Tamblingan, pairing lakeside shrines with a forest canyon waterfall trail.",
-    highlights: [
-      "Pura Ulun Danu Beratan lakeside temple",
-      "Wanagiri & Twin Lakes highland viewpoint",
-      "Banyumala or Sekumpul waterfall trail",
-      "Traditional Bedugul fruit & spice market",
-    ],
-    included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel & parking fees",
-      "Bottled mineral water",
-    ],
-    excluded: [
-      "Temple & waterfall entrance tickets",
-      "Local waterfall guide fee (if required at Sekumpul)",
-      "Lunch & personal expenses",
-    ],
-    practicalNotes: [
-      "Pack a light sweater or rain jacket: mountain elevation is noticeably cooler and misty.",
-      "Grip-sole sandals or sneakers are recommended for steep waterfall steps.",
-      "Sekumpul requires a licensed local village guide at the trailhead if you hike to the base.",
-    ],
-    image: {
-      src: "/images/tours/north-bedugul.webp",
-      alt: "Misty mountain lake and temple in Bedugul, North Bali",
-      width: 960,
-      height: 640,
-    },
-    gallery: [
-      {
-        src: "/images/tours/north-bedugul.webp",
-        alt: "Misty mountain lake and temple in Bedugul, North Bali",
-        caption: "Pura Ulun Danu Beratan reflected in Lake Beratan",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/gallery/guest-5.webp",
-        alt: "Mist drifting over Lake Tamblingan in northern Bali",
-        caption: "Cool caldera mist across Twin Lakes in Bedugul",
-        width: 1000,
-        height: 750,
-      },
-      {
-        src: "/images/destinations/sekumpul.webp",
-        alt: "Tall forest cascade waterfall in northern Bali",
-        caption: "Highland jungle waterfall surrounded by northern forest",
-        width: 1200,
-        height: 800,
-      },
-    ],
-    itineraryStops: [
-      {
-        id: "north-stop-1",
-        title: "Pura Ulun Danu Beratan",
-        description:
-          "Walk manicured lakeside gardens around Bali's iconic water shrine set at volcanic elevation.",
-        image: {
-          src: "/images/tours/north-bedugul.webp",
-          alt: "Pura Ulun Danu Beratan on Lake Beratan",
-          width: 960,
-          height: 640,
-        },
-      },
-      {
-        id: "north-stop-2",
-        title: "Twin Lakes Highland Overlook",
-        description:
-          "Pause along the misty caldera ridge overlooking Lake Buyan and Lake Tamblingan.",
-        image: {
-          src: "/images/gallery/guest-5.webp",
-          alt: "Calm mountain lake surrounded by mist in North Bali",
-          width: 1000,
-          height: 750,
-        },
-      },
-      {
-        id: "north-stop-3",
-        title: "Banyumala or Sekumpul Waterfall",
-        description:
-          "Hike shaded green canyon trails for a refreshing stop beside clear mountain waterfalls.",
-        image: {
-          src: "/images/destinations/sekumpul.webp",
-          alt: "Northern Bali canyon waterfall",
-          width: 1200,
-          height: 800,
-        },
-      },
-    ],
+    tags: ["Waterfalls", "Bedugul", "Rice terraces", "Temples"],
     customDestinationIds: [
       "dest-ulun-danu",
-      "dest-twin-lakes",
-      "dest-sekumpul",
-      "dest-gitgit",
+      "dest-jatiluwih",
+      "dest-taman-ayun",
     ],
-    featured: false,
   },
   {
-    id: "west-unesco-terraces",
-    slug: "jatiluwih-unesco-terraces-and-tanah-lot",
-    title: "Jatiluwih UNESCO Terraces & Tanah Lot Sunset",
-    zone: "west",
-    regionLabel: "West Bali & Tanah Lot",
-    durationType: "full",
-    durationLabel: "Full-Day (about 9 hours)",
-    shortDescription:
-      "See a quieter, greener side of Bali. Walk the wide UNESCO rice paddies at Jatiluwih before ending the afternoon at the sea temple of Tanah Lot.",
-    overview:
-      "Swap narrow crowded viewpoints for Mengwi's serene royal water temple and Jatiluwih's sprawling subak-irrigated amphitheater of green rice terraces before arriving at Tanah Lot as the sun dips.",
-    highlights: [
-      "Taman Ayun royal moated temple in Mengwi",
-      "Jatiluwih UNESCO World Heritage rice terraces",
-      "Quiet countryside village lunch overlooking paddies",
-      "Tanah Lot sea temple golden-hour walk",
+    slug: "sunset-tour",
+    title: "Bedugul and Tanah Lot Sunset Tour",
+    category: "day-tour",
+    region: "west",
+    durationLabel: "Full day",
+    summary:
+      "Visit lakeside Ulun Danu Beratan Temple, walk the wide Jatiluwih Rice Terraces, cool off at Yeh Hoo Waterfall, and catch sunset by the ocean at Tanah Lot Temple.",
+    stops: [
+      "Ulun Danu Beratan Temple",
+      "Jatiluwih Rice Terraces",
+      "Yeh Hoo Waterfall",
+      "Tanah Lot Temple at sunset",
     ],
-    included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel & parking fees",
-      "Bottled mineral water",
+    included: [...DAY_TOUR_INCLUDED],
+    excluded: [...DAY_TOUR_EXCLUDED],
+    pickup: [...DAY_TOUR_PICKUP],
+    images: [
+      "/images/destinations/ulun-danu.webp",
+      "/images/destinations/jatiluwih.webp",
+      "/images/destinations/yeh-hoo.webp",
+      "/images/destinations/tanah-lot.webp",
     ],
-    excluded: [
-      "Temple & UNESCO terrace entrance tickets",
-      "Lunch & refreshments",
-      "Personal expenses",
-    ],
-    practicalNotes: [
-      "Flat paved subak paths at Jatiluwih make it one of Bali's easiest rice walks for all ages.",
-      "Tides control whether you can walk across the reef to the base of Tanah Lot temple.",
-      "Afternoon breezes along Tanah Lot's sea cliffs feel wonderful after lunch in the hills.",
-    ],
-    image: {
-      src: "/images/tours/west-tanah-lot.webp",
-      alt: "Pura Tanah Lot sea temple bathed in warm sunset light in West Bali",
-      width: 960,
-      height: 640,
-    },
-    gallery: [
-      {
-        src: "/images/tours/west-tanah-lot.webp",
-        alt: "Pura Tanah Lot sea temple bathed in warm sunset light in West Bali",
-        caption: "Tanah Lot sea shrine at low tide and golden sunset hour",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/destinations/jatiluwih.webp",
-        alt: "Expansive UNESCO rice terraces in Jatiluwih, Tabanan, Bali",
-        caption: "Subak-irrigated green rice paddies at Jatiluwih UNESCO site",
-        width: 1200,
-        height: 504,
-      },
-      {
-        src: "/images/gallery/guest-4.webp",
-        alt: "Pura Taman Ayun royal temple garden and lotus moat in Mengwi",
-        caption: "Pura Taman Ayun royal temple towers ringed by lotus moats",
-        width: 1000,
-        height: 662,
-      },
-    ],
-    itineraryStops: [
-      {
-        id: "west-stop-1",
-        title: "Pura Taman Ayun (Mengwi)",
-        description:
-          "Begin with a calm walk beside broad lotus moats surrounding Mengwi's historic royal temple.",
-        image: {
-          src: "/images/gallery/guest-4.webp",
-          alt: "Pura Taman Ayun temple and reflecting moat",
-          width: 1000,
-          height: 662,
-        },
-      },
-      {
-        id: "west-stop-2",
-        title: "Jatiluwih UNESCO Rice Terraces",
-        description:
-          "Choose a gentle 20-minute or 45-minute loop along flat irrigation trails below Mount Batukaru.",
-        image: {
-          src: "/images/destinations/jatiluwih.webp",
-          alt: "Broad terraced paddies at Jatiluwih",
-          width: 1200,
-          height: 504,
-        },
-      },
-      {
-        id: "west-stop-3",
-        title: "Pura Tanah Lot Golden-Hour Coast",
-        description:
-          "Arrive ahead of sunset for clifftop ocean views and sea temple photography.",
-        image: {
-          src: "/images/tours/west-tanah-lot.webp",
-          alt: "Tanah Lot sea temple at sunset",
-          width: 960,
-          height: 640,
-        },
-      },
-    ],
+    tags: ["Sunset", "Tanah Lot", "Rice terraces", "Temples"],
     customDestinationIds: [
-      "dest-taman-ayun",
+      "dest-ulun-danu",
       "dest-jatiluwih",
       "dest-tanah-lot",
     ],
-    featured: false,
   },
   {
-    id: "ubud-waterfall-half-day",
-    slug: "ubud-waterfalls-and-craft-villages-half-day",
-    title: "Ubud Waterfalls & Craft Villages (Half-Day)",
-    zone: "ubud",
-    regionLabel: "Ubud & Central Bali",
-    durationType: "half",
-    durationLabel: "Half-Day (about 5 hours)",
-    shortDescription:
-      "Short on time or staying in Ubud? Pair two refreshing jungle waterfalls with an artisan village or rice terrace coffee break.",
-    overview:
-      "An easy morning or afternoon loop for arrival days, villa-switch days, or travelers staying around Ubud who want shaded cascades and authentic craft workshops without committing to a 10-hour drive.",
-    highlights: [
-      "Tegenungan or Kanto Lampo jungle waterfall",
-      "Tibumana forest cascade",
-      "Mas woodcarving or Celuk silver craft village",
-      "Flexible morning or afternoon departure",
+    slug: "sunrise-jeep-tour",
+    title: "Mount Batur Sunrise Jeep Tour",
+    category: "sunrise-adventure",
+    region: "highlands",
+    durationLabel: "About 4 hours",
+    minPax: 2,
+    summary:
+      "Watch sunrise across Mount Batur's black sand and black lava fields from a 4WD jeep with a local driver, simple mountain breakfast, and a coffee plantation stop on the return.",
+    stops: [
+      "Hotel pick-up",
+      "Jeep starting point",
+      "Sunrise view of Mount Batur with black sand and black lava",
+      "Simple breakfast during the tour",
+      "Coffee plantation",
+      "Drop-off at hotel",
+    ],
+    schedule: [
+      {
+        time: "03:00",
+        activity: "Hotel pick-up (Ubud area, earlier from South Bali)",
+      },
+      {
+        time: "Start",
+        activity: "Meet at the jeep starting point",
+      },
+      {
+        time: "Sunrise",
+        activity: "Sunrise view of Mount Batur with black sand and black lava",
+      },
+      {
+        time: "Breakfast",
+        activity: "Simple breakfast during the tour",
+      },
+      {
+        time: "Return",
+        activity: "Coffee plantation stop and drop-off at hotel",
+      },
     ],
     included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel & parking fees",
-      "Bottled mineral water",
+      "Hotel pick-up and drop-off (all Bali areas)",
+      "4WD jeep with local jeep driver",
+      "Breakfast box",
+      "Entrance fee",
+      "Insurance",
     ],
     excluded: [
-      "Waterfall entrance fees",
-      "Meals & optional coffee tasting",
-      "Personal shopping",
-    ],
-    practicalNotes: [
-      "Available as a calm 8:30 AM morning run or relaxed 1:30 PM afternoon escape.",
-      "Zero pressure to buy anything at craft workshops; visit only the artisans you care to see.",
-      "Helpful waterproof sandals and swimwear if you want to wade under waterfall mist.",
-    ],
-    image: {
-      src: "/images/tours/bali-waterfalls.webp",
-      alt: "Tropical jungle waterfall cascading into a clear Bali pool",
-      width: 960,
-      height: 640,
-    },
-    gallery: [
-      {
-        src: "/images/tours/bali-waterfalls.webp",
-        alt: "Tropical jungle waterfall cascading into a clear Bali pool",
-        caption: "Shaded central Bali waterfall surrounded by palms",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/gallery/guest-2.webp",
-        alt: "Carved sandstone gates and courtyards in Ubud, Bali",
-        caption: "Traditional sandstone carving & Ubud architectural craft",
-        width: 1000,
-        height: 668,
-      },
-      {
-        src: "/images/hero/ubud-terraces.webp",
-        alt: "Green terraced rice paddies in Ubud countryside",
-        caption: "Scenic countryside lanes around Ubud and Gianyar",
-        width: 1200,
-        height: 800,
-      },
-    ],
-    itineraryStops: [
-      {
-        id: "half-stop-1",
-        title: "Tegenungan or Kanto Lampo Waterfall",
-        description:
-          "Begin at an accessible Gianyar waterfall tucked inside a lush tropical ravine.",
-        image: {
-          src: "/images/tours/bali-waterfalls.webp",
-          alt: "Forest waterfall in central Bali",
-          width: 960,
-          height: 640,
-        },
-      },
-      {
-        id: "half-stop-2",
-        title: "Ubud Artisan Courtyard or Palace",
-        description:
-          "Drop into genuine woodcarving workshops or central Ubud's carved heritage courtyards.",
-        image: {
-          src: "/images/gallery/guest-2.webp",
-          alt: "Traditional carved Ubud gate",
-          width: 1000,
-          height: 668,
-        },
-      },
-      {
-        id: "half-stop-3",
-        title: "Quiet Valley Terrace Break",
-        description:
-          "Wrap up with an unhurried valley overlook or coffee stop before returning to your stay.",
-        image: {
-          src: "/images/hero/ubud-terraces.webp",
-          alt: "Quiet terraced hillsides in Ubud",
-          width: 1200,
-          height: 800,
-        },
-      },
-    ],
-    customDestinationIds: ["dest-tegenungan", "dest-campuhan"],
-    featured: false,
-  },
-  {
-    id: "kintamani-volcano-springs",
-    slug: "kintamani-volcano-views-and-besakih-mother-temple",
-    title: "Kintamani Volcano Caldera & Besakih Temple",
-    zone: "east",
-    regionLabel: "Highlands & East Bali",
-    durationType: "full",
-    durationLabel: "Full-Day (about 9 to 10 hours)",
-    shortDescription:
-      "Breathe crisp highland air overlooking Mount Batur's black lava valley, then visit Bali's grand Mother Temple on the slopes of Mount Agung.",
-    overview:
-      "A cool highland journey combining Mount Batur crater panoramas at Kintamani with the sweeping stone stairways and shrines of Pura Besakih on Mount Agung's slopes.",
-    highlights: [
-      "Kintamani Mount Batur caldera viewpoint",
-      "Penglipuran traditional bamboo-lined village",
-      "Pura Besakih (Bali's Mother Temple)",
-      "Tukad Cepung canyon waterfall option",
-    ],
-    included: [
-      "Private air-conditioned Suzuki APV",
-      "Wayan as English-speaking driver-guide",
-      "Fuel & parking fees",
-      "Bottled mineral water",
-    ],
-    excluded: [
-      "Entrance tickets & Besakih temple shuttle",
-      "Lunch overlooking Mount Batur",
+      "Batur Natural Hot Spring admission (optional extra)",
       "Personal expenses",
     ],
-    practicalNotes: [
-      "Morning clouds gather around volcanic summits later in the day, making early departures clearer.",
-      "Ceremony days at Pura Besakih are bustling and colorful; Wayan keeps your pickup smooth.",
-      "All-in Besakih visitor tickets include official temple transport and licensed temple access.",
+    bring: ["Jacket", "Comfortable clothes", "Sunscreen", "Camera"],
+    pickup: ["03:00 (Ubud area, earlier from South Bali)"],
+    images: [
+      "/images/destinations/batur-sunrise-jeep.webp",
+      "/images/destinations/kintamani-batur.webp",
+      "/images/destinations/coffee-plantation.webp",
     ],
-    image: {
-      src: "/images/tours/ubud-sunrise.webp",
-      alt: "Volcanic mountain peaks and misty valley in Kintamani, Bali",
-      width: 960,
-      height: 640,
-    },
-    gallery: [
-      {
-        src: "/images/tours/ubud-sunrise.webp",
-        alt: "Volcanic mountain peaks and misty valley in Kintamani, Bali",
-        caption: "Crater rim panorama across Lake Batur in Kintamani",
-        width: 960,
-        height: 640,
-      },
-      {
-        src: "/images/gallery/guest-1.webp",
-        alt: "Multi-tiered Hindu shrines at Pura Besakih on Mount Agung slopes",
-        caption: "Pura Besakih stone courtyards beneath Mount Agung",
-        width: 1000,
-        height: 666,
-      },
-      {
-        src: "/images/tours/bali-waterfalls.webp",
-        alt: "Jungle canyon waterfall along central and east Bali return routes",
-        caption: "Optional forest waterfall stop on the return drive",
-        width: 960,
-        height: 640,
-      },
+    tags: ["Sunrise", "4WD Jeep", "Mount Batur", "Black lava"],
+    customDestinationIds: ["dest-kintamani"],
+  },
+  {
+    slug: "mount-batur-sunrise-trek",
+    title: "Mount Batur Sunrise Trekking (1,717 m)",
+    category: "sunrise-adventure",
+    region: "highlands",
+    durationLabel: "About 9 hours",
+    minPax: 2,
+    summary:
+      "Hike up Mount Batur (1,717 m) with a professional local hiking guide for sunrise and a breakfast box at the summit, followed by a crater walk and an optional coffee stop.",
+    stops: [
+      "Drive to the starting point",
+      "Safety briefing with a professional local hiking guide",
+      "Mount Batur summit, sunrise and breakfast box",
+      "Walk around the crater",
+      "Optional coffee plantation stop",
     ],
-    itineraryStops: [
+    schedule: [
+      { time: "02:00 to 02:30", activity: "Drive to the starting point" },
       {
-        id: "kintamani-stop-1",
-        title: "Kintamani Caldera & Mount Batur",
-        description:
-          "Take in cool crater air and sweeping views of Mount Batur and Lake Batur over morning coffee.",
-        image: {
-          src: "/images/tours/ubud-sunrise.webp",
-          alt: "Lake Batur caldera view in Kintamani",
-          width: 960,
-          height: 640,
-        },
+        time: "03:45",
+        activity:
+          "Arrival and safety briefing with a professional local hiking guide",
       },
-      {
-        id: "kintamani-stop-2",
-        title: "Pura Besakih (Mother Temple)",
-        description:
-          "Walk up the grand stepped terraces of Bali's largest temple complex along Mount Agung.",
-        image: {
-          src: "/images/gallery/guest-1.webp",
-          alt: "Pura Besakih multi-tiered shrines in Bali",
-          width: 1000,
-          height: 666,
-        },
-      },
-      {
-        id: "kintamani-stop-3",
-        title: "Optional Canyon Waterfall Stop",
-        description:
-          "Break up the return drive with a refreshing walk beside shaded jungle falls.",
-        image: {
-          src: "/images/tours/bali-waterfalls.webp",
-          alt: "Jungle waterfall along the return drive",
-          width: 960,
-          height: 640,
-        },
-      },
+      { time: "04:00", activity: "Begin the climb" },
+      { time: "06:15", activity: "Summit, sunrise and breakfast box" },
+      { time: "07:00", activity: "Walk around the crater" },
+      { time: "08:00", activity: "Begin the descent" },
+      { time: "09:00", activity: "Back at the finish point" },
+      { time: "09:30", activity: "Optional coffee plantation stop" },
+      { time: "10:30 to 11:00", activity: "Back at the hotel" },
     ],
-    customDestinationIds: ["dest-kintamani", "dest-besakih"],
-    featured: false,
+    included: [
+      "Hotel pick-up and drop-off",
+      "Local hiking guide and safety briefing",
+      "Breakfast box",
+    ],
+    excluded: ["Personal expenses"],
+    pickup: [
+      "02:00 (Ubud)",
+      "01:00 to 01:30 (Canggu, Kuta, Seminyak, Nusa Dua)",
+    ],
+    images: [
+      "/images/destinations/batur-sunrise-trek.webp",
+      "/images/destinations/kintamani-batur.webp",
+      "/images/destinations/coffee-plantation.webp",
+    ],
+    tags: ["Sunrise trek", "Mount Batur", "Local guide", "1,717 m"],
+    customDestinationIds: ["dest-kintamani"],
+  },
+  {
+    slug: "mount-agung-sunrise-trek",
+    title: "Mount Agung Sunrise Trekking",
+    category: "sunrise-adventure",
+    region: "east",
+    durationLabel: "About 12 hours (overnight)",
+    minPax: 2,
+    summary:
+      "Begin late at night with a local hiking guide to climb Mount Agung before dawn, reaching the summit crater for sunrise and breakfast above the clouds.",
+    stops: [
+      "Overnight drive to the starting point",
+      "Arrival and safety briefing",
+      "Ascent to the summit crater",
+      "Summit sunrise and breakfast box",
+      "Optional coffee plantation stop",
+    ],
+    schedule: [
+      { time: "23:00 to 23:30", activity: "Drive to the starting point" },
+      { time: "01:00", activity: "Arrival and safety briefing" },
+      { time: "01:15", activity: "Begin the climb" },
+      { time: "04:20", activity: "Continue to the summit crater" },
+      { time: "06:15", activity: "Summit, sunrise and breakfast box" },
+      { time: "07:00", activity: "Walk around the crater" },
+      { time: "08:00", activity: "Begin the descent" },
+      { time: "09:00", activity: "Back at the finish point" },
+      { time: "09:30", activity: "Optional coffee plantation stop" },
+      { time: "10:30 to 11:00", activity: "Back at the hotel" },
+    ],
+    included: [
+      "Hotel pick-up and drop-off",
+      "Local hiking guide and safety briefing",
+      "Breakfast box",
+    ],
+    excluded: ["Personal expenses"],
+    pickup: [
+      "23:00 to 23:30 (Ubud)",
+      "22:30 to 23:10 (Canggu, Kuta, Seminyak, Nusa Dua)",
+    ],
+    images: [
+      "/images/destinations/mount-agung-trek.webp",
+      "/images/destinations/besakih.webp",
+      "/images/destinations/coffee-plantation.webp",
+    ],
+    tags: ["Overnight trek", "Mount Agung", "Sunrise", "Local guide"],
+    customDestinationIds: ["dest-besakih"],
+  },
+  {
+    slug: "ubud-atv-rafting",
+    title: "Ubud ATV Ride and Rafting Combo",
+    category: "sunrise-adventure",
+    region: "ubud",
+    durationLabel: "Half day",
+    minPax: 2,
+    summary:
+      "Combine a 1.5-hour Ubud ATV quad bike trail with a river rafting session, safety gear, shower facilities, and lunch included.",
+    stops: [
+      "Welcome drink and safety briefing",
+      "1.5-hour ATV ride (single or tandem)",
+      "River rafting",
+      "Showers, changing room and lunch",
+    ],
+    options: [
+      "Single ride ATV + rafting",
+      "Tandem ride ATV + rafting",
+    ],
+    included: [
+      "Air-conditioned return hotel transfer (shared)",
+      "Welcome drink",
+      "Professional ATV instructor",
+      "1.5-hour ATV ride",
+      "Well-maintained bikes and safety gear",
+      "Towels and shower",
+      "Changing room and toilet",
+      "Rafting boat",
+      "Lunch",
+      "Insurance",
+      "Government tax and service charge",
+    ],
+    excluded: [
+      "Drinks at the restaurant",
+      "Photo or video package",
+      "Personal expenses",
+    ],
+    bring: [
+      "Change of clothes",
+      "Socks",
+      "Sunscreen",
+      "Insect repellent",
+      "Some cash",
+    ],
+    pickup: [
+      "Morning 08:00 to 09:00",
+      "Midday 10:00 to 11:00",
+    ],
+    images: [
+      "/images/destinations/ubud-atv.webp",
+      "/images/destinations/ayung-rafting.webp",
+      "/images/destinations/tegallalang.webp",
+    ],
+    tags: ["ATV ride", "Rafting", "Half day", "Ubud"],
+    customDestinationIds: ["dest-tegallalang"],
+  },
+  {
+    slug: "lovina-dolphin-sunrise",
+    title: "Lovina Dolphin and Sunrise Tour",
+    category: "sunrise-adventure",
+    region: "north",
+    durationLabel: "Early morning",
+    minPax: 2,
+    summary:
+      "Depart early from the Ubud area to Lovina Beach for a private traditional boat outing at sunrise to spot wild dolphins and snorkel with equipment provided.",
+    stops: [
+      "Early morning drive to Lovina Beach",
+      "Traditional boat to see wild dolphins",
+      "Snorkeling spot",
+    ],
+    schedule: [
+      { time: "03:30", activity: "Hotel pick-up (Ubud area)" },
+      { time: "05:40", activity: "Arrive at Lovina Beach" },
+      { time: "06:00", activity: "Traditional boat to see wild dolphins" },
+      { time: "08:00", activity: "Snorkeling spot" },
+      { time: "09:00", activity: "Head back to the hotel" },
+    ],
+    included: [
+      "Private car and driver",
+      "Private traditional boat for dolphin watching and snorkeling",
+      "Snorkeling equipment",
+      "Petrol",
+      "Parking fees",
+    ],
+    excluded: ["Meals", "Personal expenses"],
+    pickup: ["03:30 (Ubud area)"],
+    images: [
+      "/images/destinations/lovina-dolphins.webp",
+      "/images/destinations/lovina-snorkeling.webp",
+      "/images/destinations/wanagiri-lakes.webp",
+    ],
+    tags: ["Dolphins", "Sunrise boat", "Snorkeling", "North Bali"],
+    customDestinationIds: ["dest-twin-lakes"],
   },
 ];
 
+export const OLD_TOUR_SLUG_REDIRECTS: Record<string, string> = {
+  "ubud-heart-and-rice-terraces": "ubud-top-attractions",
+  "east-bali-lempuyang-and-water-palaces": "east-bali-tour",
+  "uluwatu-cliffs-beaches-and-kecak-sunset": "south-bali-tour",
+  "bedugul-highlands-and-north-waterfalls": "north-bali-tour",
+  "jatiluwih-unesco-terraces-and-tanah-lot": "sunset-tour",
+  "ubud-waterfalls-and-craft-villages-half-day": "ubud-barong-dance",
+  "kintamani-volcano-views-and-besakih-mother-temple": "ubud-kintamani",
+};
+
+export function resolveTourSlug(slug: string): string {
+  return OLD_TOUR_SLUG_REDIRECTS[slug] ?? slug;
+}
+
 export function getTourBySlug(slug: string): TourPackage | undefined {
-  return tourPackages.find((pkg) => pkg.slug === slug);
+  const canonical = resolveTourSlug(slug);
+  return tourPackages.find((pkg) => pkg.slug === canonical);
 }

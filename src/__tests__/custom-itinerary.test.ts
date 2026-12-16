@@ -56,10 +56,10 @@ describe("custom itinerary helpers", () => {
 
   it("auto-groups multi-region stops cleanly across available days", () => {
     const stops = [
-      { id: "s1", zone: "ubud-central" as const },
-      { id: "s2", zone: "ubud-central" as const },
-      { id: "s3", zone: "east-karangasem" as const },
-      { id: "s4", zone: "south-uluwatu" as const },
+      { id: "s1", region: "ubud" as const },
+      { id: "s2", region: "ubud" as const },
+      { id: "s3", region: "east" as const },
+      { id: "s4", region: "south" as const },
     ];
     const assignments = autoGroupStopsByRegion(stops, 3);
     expect(assignments).toEqual({

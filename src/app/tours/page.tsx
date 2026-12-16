@@ -23,7 +23,7 @@ export default function ToursPage() {
         category="fixed_tour"
       />
       {tourPackages.map((pkg) => (
-        <JsonLd key={pkg.id} data={buildTouristTripSchema(pkg)} />
+        <JsonLd key={pkg.slug} data={buildTouristTripSchema(pkg)} />
       ))}
       <PageHero
         kicker="Private Bali Day Tours"

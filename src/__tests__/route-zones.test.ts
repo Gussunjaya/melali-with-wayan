@@ -6,21 +6,22 @@ describe("Bali route zone analyzer", () => {
     const res = analyzeRoute([], { duration: "full", tripType: "single" });
     expect(res.level).toBe("empty");
     expect(res.zones).toEqual([]);
+    expect(res.hasTooManyStops).toBe(false);
   });
 
-  it("treats duplicate picks in the same zone as single-zone", () => {
-    const res = analyzeRoute(["ubud-central", "ubud-central"], {
+  it("treats duplicate picks in the same region as single-zone", () => {
+    const res = analyzeRoute(["ubud", "ubud"], {
       duration: "full",
       tripType: "single",
     });
     expect(res.level).toBe("single-zone");
-    expect(res.zones).toEqual(["ubud-central"]);
+    expect(res.zones).toEqual(["ubud"]);
     expect(res.title).toBe("Great single-day flow");
     expect(res.suggestFullDay).toBe(false);
   });
 
-  it("recognizes adjacent zones and suggests Full-Day when Half-Day is picked", () => {
-    const ubudEast = analyzeRoute(["ubud-central", "east-karangasem"], {
+  it("recognizes nearby region pairs and suggests Full-Day when Half-Day is picked", () => {
+    const ubudEast = analyzeRoute(["ubud", "east"], {
       duration: "half",
       tripType: "single",
     });
@@ -28,7 +29,7 @@ describe("Bali route zone analyzer", () => {
     expect(ubudEast.title).toBe("Doable in one Full Day");
     expect(ubudEast.suggestFullDay).toBe(true);
 
-    const westSouth = analyzeRoute(["west-tanah-lot", "south-uluwatu"], {
+    const westSouth = analyzeRoute(["west", "south"], {
       duration: "full",
       tripType: "single",
     });
@@ -36,22 +37,30 @@ describe("Bali route zone analyzer", () => {
     expect(westSouth.suggestFullDay).toBe(false);
   });
 
-  it("flags distant pairs and 3+ zones as spread across regions", () => {
-    const farPair = analyzeRoute(["east-karangasem", "south-uluwatu"], {
+  it("flags far-apart pairs and 3+ regions as spread", () => {
+    const farPair = analyzeRoute(["east", "south"], {
       duration: "full",
       tripType: "single",
     });
     expect(farPair.level).toBe("spread");
-    expect(farPair.title).toBe("Covers multiple regions");
-    expect(farPair.message).toContain(
-      "Consider a Full-Day or Multi-Day itinerary with Wayan"
-    );
+    expect(farPair.title).toBe("Covers far-apart regions");
 
-    const threeZones = analyzeRoute(
-      ["ubud-central", "east-karangasem", "north-bedugul"],
-      { duration: "full", tripType: "multi" }
-    );
+    const threeZones = analyzeRoute(["ubud", "east", "north"], {
+      duration: "full",
+      tripType: "multi",
+    });
     expect(threeZones.level).toBe("spread");
-    expect(threeZones.message).toContain("split");
+    expect(threeZones.message).toContain("Group nearby areas");
+  });
+
+  it("warns without blocking when a single day has more than 5 stops", () => {
+    const busyDay = analyzeRoute(["ubud", "ubud", "ubud", "ubud", "ubud", "ubud"], {
+      duration: "full",
+      tripType: "single",
+      stopCount: 6,
+    });
+    expect(busyDay.hasTooManyStops).toBe(true);
+    expect(busyDay.level).toBe("spread");
+    expect(busyDay.title).toBe("More than 5 stops in one day");
   });
 });

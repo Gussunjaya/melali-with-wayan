@@ -12,8 +12,9 @@ import { customDestinations } from "@/data/custom-destinations";
 import { getTourBySlug } from "@/data/tour-packages";
 import type {
   CustomDestination,
-  DestinationCategory,
+  DestinationKind,
   DurationPreference,
+  Region,
   RouteZone,
   TripType,
 } from "@/data/types";
@@ -39,21 +40,25 @@ import { InquiryWizard } from "./InquiryWizard";
 import { LiveWhatsAppPreview } from "./LiveWhatsAppPreview";
 import { RouteZoneIndicator } from "./RouteZoneIndicator";
 
-const CATEGORIES: readonly ("All" | DestinationCategory)[] = [
+const KINDS: readonly ("All" | DestinationKind)[] = [
   "All",
-  "Culture",
-  "Waterfall",
-  "Beach",
-  "Rice Terrace",
-  "Viewpoint",
+  "temple",
+  "nature",
+  "waterfall",
+  "beach",
+  "culture",
+  "adventure",
+  "food",
+  "viewpoint",
 ];
 
-const ZONE_ORDER: readonly RouteZone[] = [
-  "ubud-central",
-  "south-uluwatu",
-  "east-karangasem",
-  "north-bedugul",
-  "west-tanah-lot",
+const ZONE_ORDER: readonly Region[] = [
+  "ubud",
+  "highlands",
+  "east",
+  "north",
+  "west",
+  "south",
 ];
 
 const ROUTE_PRESETS: readonly {
@@ -66,19 +71,19 @@ const ROUTE_PRESETS: readonly {
       id: "preset-ubud",
       label: "Ubud Classics",
       ids: ["dest-tegallalang", "dest-tirta-empul", "dest-tegenungan"],
-      zones: ["ubud-central"],
+      zones: ["ubud"],
     },
     {
       id: "preset-east",
       label: "East Bali & Water Palaces",
       ids: ["dest-lempuyang", "dest-tirta-gangga", "dest-virgin-beach"],
-      zones: ["east-karangasem"],
+      zones: ["east"],
     },
     {
       id: "preset-uluwatu",
       label: "Uluwatu Beaches & Sunset",
       ids: ["dest-melasti-beach", "dest-padang-padang", "dest-uluwatu-temple"],
-      zones: ["south-uluwatu"],
+      zones: ["south"],
     },
   ];
 
@@ -113,9 +118,9 @@ export function CustomTourBuilder() {
     "dest-tegallalang",
     "dest-tirta-empul",
   ]);
-  const [openZones, setOpenZones] = useState<RouteZone[]>(["ubud-central"]);
+  const [openZones, setOpenZones] = useState<RouteZone[]>(["ubud"]);
   const [categoryFilter, setCategoryFilter] = useState<
-    "All" | DestinationCategory
+    "All" | DestinationKind
   >("All");
   const [notes, setNotes] = useState("");
   const [dayById, setDayById] = useState<Record<string, number>>({});
@@ -144,8 +149,8 @@ export function CustomTourBuilder() {
 
     const frame = window.requestAnimationFrame(() => {
       setSelectedIds(validDests.map((d) => d.id));
-      setDuration(matched.durationType);
-      setOpenZones(Array.from(new Set(validDests.map((d) => d.zone))));
+      setDuration(matched.durationLabel.toLowerCase().includes("half") ? "half" : "full");
+      setOpenZones(Array.from(new Set(validDests.map((d) => d.region))));
       setLoadedFromTourTitle(matched.title);
     });
     return () => window.cancelAnimationFrame(frame);
@@ -215,7 +220,7 @@ export function CustomTourBuilder() {
   const zoneCounts = useMemo(() => {
     const counts: Partial<Record<RouteZone, number>> = {};
     for (const d of selectedDestinations) {
-      counts[d.zone] = (counts[d.zone] ?? 0) + 1;
+      counts[d.region] = (counts[d.region] ?? 0) + 1;
     }
     return counts;
   }, [selectedDestinations]);
@@ -235,8 +240,8 @@ export function CustomTourBuilder() {
   const routeAnalysis = useMemo(
     () =>
       analyzeRoute(
-        selectedDestinations.map((d) => d.zone),
-        { duration, tripType }
+        selectedDestinations.map((d) => d.region),
+        { duration, tripType, stopCount: selectedDestinations.length }
       ),
     [selectedDestinations, duration, tripType]
   );
@@ -299,7 +304,7 @@ export function CustomTourBuilder() {
     const hasMatchInCurrentFilter =
       categoryFilter === "All" ||
       customDestinations.some(
-        (d) => d.zone === zone && d.category === categoryFilter
+        (d) => d.region === zone && d.kind === categoryFilter
       );
     if (!hasMatchInCurrentFilter) {
       setCategoryFilter("All");
@@ -468,7 +473,7 @@ export function CustomTourBuilder() {
                       onClick={() => {
                         setTripType("multi");
                         const distinctZones = new Set(
-                          selectedDestinations.map((d) => d.zone)
+                          selectedDestinations.map((d) => d.region)
                         );
                         const hasAssignedOtherDays = Object.values(
                           normalizedDayById
@@ -705,7 +710,7 @@ export function CustomTourBuilder() {
                     role="group"
                     aria-label="Filter destinations by category"
                   >
-                    {CATEGORIES.map((cat) => {
+                    {KINDS.map((cat) => {
                       const active = categoryFilter === cat;
                       return (
                         <button
@@ -713,7 +718,7 @@ export function CustomTourBuilder() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setCategoryFilter(cat)}
-                          className={`relative min-h-[44px] shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${active
+                          className={`relative min-h-[44px] shrink-0 rounded-md px-3.5 py-2 text-xs font-semibold capitalize transition-colors cursor-pointer whitespace-nowrap ${active
                               ? "text-white"
                               : "text-ink hover:bg-paper-deep border border-border bg-surface"
                             }`}
@@ -745,9 +750,9 @@ export function CustomTourBuilder() {
                     {ZONE_ORDER.map((zone) => {
                       const items = customDestinations.filter(
                         (d) =>
-                          d.zone === zone &&
+                          d.region === zone &&
                           (categoryFilter === "All" ||
-                            d.category === categoryFilter)
+                            d.kind === categoryFilter)
                       );
                       if (items.length === 0) return null;
 
@@ -824,8 +829,8 @@ export function CustomTourBuilder() {
                                 >
                                   <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-paper-deep">
                                     <Image
-                                      src={dest.image.src}
-                                      alt={dest.image.alt}
+                                      src={dest.image}
+                                      alt={dest.name}
                                       fill
                                       sizes="48px"
                                       className="object-cover"
@@ -836,8 +841,8 @@ export function CustomTourBuilder() {
                                     <span className="block text-sm font-semibold text-ink leading-snug">
                                       {dest.name}
                                     </span>
-                                    <span className="block text-xs text-ink-muted line-clamp-2">
-                                      {dest.category} / {dest.shortNote}
+                                    <span className="block text-xs text-ink-muted capitalize">
+                                      {dest.kind} / ~{dest.hours} hrs
                                     </span>
                                   </span>
 

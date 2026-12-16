@@ -1,0 +1,75 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/tours/ubud-heart-and-rice-terraces",
+      "destination": "/tours/ubud-top-attractions/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/ubud-heart-and-rice-terraces/",
+      "destination": "/tours/ubud-top-attractions/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/east-bali-lempuyang-and-water-palaces",
+      "destination": "/tours/east-bali-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/east-bali-lempuyang-and-water-palaces/",
+      "destination": "/tours/east-bali-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/uluwatu-cliffs-beaches-and-kecak-sunset",
+      "destination": "/tours/south-bali-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/uluwatu-cliffs-beaches-and-kecak-sunset/",
+      "destination": "/tours/south-bali-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/bedugul-highlands-and-north-waterfalls",
+      "destination": "/tours/north-bali-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/bedugul-highlands-and-north-waterfalls/",
+      "destination": "/tours/north-bali-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/jatiluwih-unesco-terraces-and-tanah-lot",
+      "destination": "/tours/sunset-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/jatiluwih-unesco-terraces-and-tanah-lot/",
+      "destination": "/tours/sunset-tour/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/ubud-waterfalls-and-craft-villages-half-day",
+      "destination": "/tours/ubud-barong-dance/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/ubud-waterfalls-and-craft-villages-half-day/",
+      "destination": "/tours/ubud-barong-dance/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/kintamani-volcano-views-and-besakih-mother-temple",
+      "destination": "/tours/ubud-kintamani/",
+      "permanent": true
+    },
+    {
+      "source": "/tours/kintamani-volcano-views-and-besakih-mother-temple/",
+      "destination": "/tours/ubud-kintamani/",
+      "permanent": true
+    }
+  ]
+}

@@ -8,32 +8,35 @@ import { TourInquiryModal } from "@/components/interactive/TourInquiryModal";
 import { TourDossierDrawer } from "@/components/interactive/tour-dossier/TourDossierDrawer";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { getDestinationAlt } from "@/data/destination-media";
 import { tourPackages } from "@/data/tour-packages";
-import type { TourPackage, TourZone } from "@/data/types";
+import type { Region, TourCategory, TourPackage } from "@/data/types";
+import { ZONE_LABELS } from "@/lib/route-zones";
 
-const ZONE_OPTIONS: readonly { value: "all" | TourZone; label: string }[] = [
+const ZONE_OPTIONS: readonly { value: "all" | Region; label: string }[] = [
   { value: "all", label: "All Regions" },
   { value: "ubud", label: "Ubud & Central" },
+  { value: "highlands", label: "Highlands" },
   { value: "east", label: "East Bali" },
-  { value: "south", label: "South & Uluwatu" },
-  { value: "north", label: "North Highlands" },
+  { value: "north", label: "North Bali" },
   { value: "west", label: "West & Tanah Lot" },
+  { value: "south", label: "South & Uluwatu" },
 ];
 
-const DURATION_OPTIONS: readonly {
-  value: "all" | "full" | "half";
+const CATEGORY_OPTIONS: readonly {
+  value: "all" | TourCategory;
   label: string;
 }[] = [
-    { value: "all", label: "Any Duration" },
-    { value: "full", label: "Full-Day" },
-    { value: "half", label: "Half-Day" },
-  ];
+  { value: "all", label: "All" },
+  { value: "day-tour", label: "Day Tours" },
+  { value: "sunrise-adventure", label: "Sunrise & Adventure" },
+];
 
 export function TourCatalog() {
-  const [zone, setZone] = useState<"all" | TourZone>("all");
-  const [duration, setDuration] = useState<"all" | "full" | "half">("all");
+  const [zone, setZone] = useState<"all" | Region>("all");
+  const [category, setCategory] = useState<"all" | TourCategory>("all");
   const [expandedId, setExpandedId] = useState<string | null>(
-    tourPackages[0]?.id ?? null
+    tourPackages[0]?.slug ?? null
   );
   const [dossierTour, setDossierTour] = useState<TourPackage | null>(null);
   const [selectedTour, setSelectedTour] = useState<TourPackage | null>(null);
@@ -42,30 +45,30 @@ export function TourCatalog() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const regionParam = params.get("region");
-    const durationParam = params.get("duration");
+    const catParam = params.get("category");
     const validZone = ZONE_OPTIONS.some((o) => o.value === regionParam)
-      ? (regionParam as "all" | TourZone)
+      ? (regionParam as "all" | Region)
       : null;
-    const validDuration = DURATION_OPTIONS.some((o) => o.value === durationParam)
-      ? (durationParam as "all" | "full" | "half")
+    const validCategory = CATEGORY_OPTIONS.some((o) => o.value === catParam)
+      ? (catParam as "all" | TourCategory)
       : null;
-    if (!validZone && !validDuration) return;
+    if (!validZone && !validCategory) return;
     const frame = window.requestAnimationFrame(() => {
       if (validZone) setZone(validZone);
-      if (validDuration) setDuration(validDuration);
+      if (validCategory) setCategory(validCategory);
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
   const syncFilterUrl = (
-    nextZone: "all" | TourZone,
-    nextDuration: "all" | "full" | "half"
+    nextZone: "all" | Region,
+    nextCategory: "all" | TourCategory
   ) => {
     const params = new URLSearchParams(window.location.search);
     if (nextZone === "all") params.delete("region");
     else params.set("region", nextZone);
-    if (nextDuration === "all") params.delete("duration");
-    else params.set("duration", nextDuration);
+    if (nextCategory === "all") params.delete("category");
+    else params.set("category", nextCategory);
     const qs = params.toString();
     const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
     window.history.replaceState(null, "", nextUrl);
@@ -75,10 +78,10 @@ export function TourCatalog() {
     () =>
       tourPackages.filter(
         (tour) =>
-          (zone === "all" || tour.zone === zone) &&
-          (duration === "all" || tour.durationType === duration)
+          (zone === "all" || tour.region === zone) &&
+          (category === "all" || tour.category === category)
       ),
-    [zone, duration]
+    [zone, category]
   );
 
   const leadIsWide = filtered.length > 1 && filtered.length % 2 === 1;
@@ -111,7 +114,7 @@ export function TourCatalog() {
                   aria-pressed={active}
                   onClick={() => {
                     setZone(opt.value);
-                    syncFilterUrl(opt.value, duration);
+                    syncFilterUrl(opt.value, category);
                   }}
                   className={`relative min-h-[44px] shrink-0 rounded-md px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${active
                       ? "text-white font-semibold"
@@ -138,21 +141,21 @@ export function TourCatalog() {
           <div className="flex flex-wrap items-center justify-between gap-2.5">
             <div
               role="group"
-              aria-label="Filter by duration"
+              aria-label="Filter by category"
               className="flex flex-wrap items-center gap-1.5"
             >
               <span className="text-xs font-semibold text-ink-muted mr-1">
-                Duration:
+                Category:
               </span>
-              {DURATION_OPTIONS.map((opt) => {
-                const active = duration === opt.value;
+              {CATEGORY_OPTIONS.map((opt) => {
+                const active = category === opt.value;
                 return (
                   <button
                     key={opt.value}
                     type="button"
                     aria-pressed={active}
                     onClick={() => {
-                      setDuration(opt.value);
+                      setCategory(opt.value);
                       syncFilterUrl(zone, opt.value);
                     }}
                     className={`relative min-h-[44px] rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${active
@@ -195,7 +198,7 @@ export function TourCatalog() {
               variant="outline"
               onClick={() => {
                 setZone("all");
-                setDuration("all");
+                setCategory("all");
               }}
             >
               Show all tour packages
@@ -204,12 +207,12 @@ export function TourCatalog() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2">
             {filtered.map((tour, index) => {
-              const expanded = expandedId === tour.id;
+              const expanded = expandedId === tour.slug;
               const isWide = leadIsWide && index === 0;
 
               return (
                 <Card
-                  key={tour.id}
+                  key={tour.slug}
                   className={
                     isWide
                       ? "group md:col-span-2 grid overflow-hidden md:grid-cols-12"
@@ -227,8 +230,8 @@ export function TourCatalog() {
                     }
                   >
                     <Image
-                      src={tour.image.src}
-                      alt={tour.image.alt}
+                      src={tour.images[0]}
+                      alt={getDestinationAlt(tour.images[0], tour.title)}
                       fill
                       priority={index === 0}
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -246,11 +249,8 @@ export function TourCatalog() {
                     <div className="space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.15em]">
                         <span className="text-forest">
-                          {tour.regionLabel} / {tour.durationLabel}
+                          {ZONE_LABELS[tour.region]} / {tour.durationLabel}
                         </span>
-                        {tour.featured ? (
-                          <span className="text-senja">Popular route</span>
-                        ) : null}
                       </div>
 
                       <h2 className="font-display text-2xl font-semibold text-ink">
@@ -264,7 +264,7 @@ export function TourCatalog() {
                       </h2>
 
                       <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                        {tour.shortDescription}
+                        {tour.summary}
                       </p>
 
                       <div>
@@ -272,7 +272,7 @@ export function TourCatalog() {
                           Route highlights
                         </h3>
                         <ul className="space-y-1.5">
-                          {tour.highlights.map((h) => (
+                          {tour.stops.map((h) => (
                             <li
                               key={h}
                               className="flex items-start gap-2 text-sm text-ink"
@@ -292,7 +292,7 @@ export function TourCatalog() {
                           type="button"
                           aria-expanded={expanded}
                           onClick={() =>
-                            setExpandedId(expanded ? null : tour.id)
+                            setExpandedId(expanded ? null : tour.slug)
                           }
                           className="flex w-full items-center justify-between py-1 text-left text-sm font-semibold text-segara hover:text-segara-dark cursor-pointer min-h-[44px]"
                         >

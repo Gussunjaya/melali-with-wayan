@@ -4,7 +4,17 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Play } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { TourGalleryItem, TourVideoAsset } from "@/data/types";
+import type { ImageAsset } from "@/data/types";
+
+export interface TourVideoAsset {
+  src: string;
+  poster?: string;
+  caption?: string;
+}
+
+export interface TourGalleryItem extends ImageAsset {
+  caption?: string;
+}
 
 export interface TourDossierGalleryProps {
   items: TourGalleryItem[];
