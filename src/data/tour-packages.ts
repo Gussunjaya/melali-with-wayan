@@ -43,7 +43,14 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/ubud-jungle-swing.webp",
     ],
     tags: ["Rice terraces", "Jungle swing", "Temples", "Waterfall"],
-    customDestinationIds: ["dest-tegallalang", "dest-tirta-empul"],
+    customDestinationIds: [
+      "dest-tegallalang",
+      "dest-jungle-swing",
+      "dest-gunung-kawi-sebatu",
+      "dest-ulu-petanu",
+      "dest-coffee-plantation",
+      "dest-tirta-empul",
+    ],
   },
   {
     slug: "ubud-top-attractions",
@@ -75,6 +82,8 @@ export const tourPackages: TourPackage[] = [
     customDestinationIds: [
       "dest-monkey-forest",
       "dest-tegenungan",
+      "dest-kanto-lampo",
+      "dest-coffee-plantation",
       "dest-tirta-empul",
       "dest-tegallalang",
     ],
@@ -107,7 +116,15 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/celuk-silver.webp",
     ],
     tags: ["Culture", "Barong dance", "Craft villages", "Waterfall"],
-    customDestinationIds: ["dest-tegenungan"],
+    customDestinationIds: [
+      "dest-barong-dance",
+      "dest-celuk-silver",
+      "dest-batik-workshop",
+      "dest-mas-woodcarving",
+      "dest-batuan-temple",
+      "dest-coffee-plantation",
+      "dest-tegenungan",
+    ],
   },
   {
     slug: "ubud-kintamani",
@@ -138,6 +155,8 @@ export const tourPackages: TourPackage[] = [
     customDestinationIds: [
       "dest-tegallalang",
       "dest-kintamani",
+      "dest-penglipuran",
+      "dest-coffee-plantation",
       "dest-tirta-empul",
     ],
   },
@@ -168,9 +187,11 @@ export const tourPackages: TourPackage[] = [
     ],
     tags: ["Beaches", "Uluwatu", "Kecak dance", "Sunset"],
     customDestinationIds: [
+      "dest-tanjung-benoa",
       "dest-melasti-beach",
       "dest-gwk",
       "dest-uluwatu-temple",
+      "dest-kecak-dance",
       "dest-jimbaran-bay",
     ],
   },
@@ -203,6 +224,8 @@ export const tourPackages: TourPackage[] = [
     customDestinationIds: [
       "dest-lempuyang",
       "dest-tirta-gangga",
+      "dest-coffee-plantation",
+      "dest-taman-ujung",
       "dest-virgin-beach",
     ],
   },
@@ -233,8 +256,10 @@ export const tourPackages: TourPackage[] = [
     ],
     tags: ["Waterfalls", "Bedugul", "Rice terraces", "Temples"],
     customDestinationIds: [
+      "dest-leke-leke",
       "dest-ulun-danu",
       "dest-jatiluwih",
+      "dest-coffee-plantation",
       "dest-taman-ayun",
     ],
   },
@@ -265,6 +290,7 @@ export const tourPackages: TourPackage[] = [
     customDestinationIds: [
       "dest-ulun-danu",
       "dest-jatiluwih",
+      "dest-yeh-hoo",
       "dest-tanah-lot",
     ],
   },
@@ -326,7 +352,7 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/coffee-plantation.webp",
     ],
     tags: ["Sunrise", "4WD Jeep", "Mount Batur", "Black lava"],
-    customDestinationIds: ["dest-kintamani"],
+    customDestinationIds: ["dest-batur-jeep", "dest-coffee-plantation"],
   },
   {
     slug: "mount-batur-sunrise-trek",
@@ -375,7 +401,7 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/batur-sunrise-trek.webp",
     ],
     tags: ["Sunrise trek", "Mount Batur", "Local guide", "1,717 m"],
-    customDestinationIds: ["dest-kintamani"],
+    customDestinationIds: ["dest-batur-trek", "dest-coffee-plantation"],
   },
   {
     slug: "mount-agung-sunrise-trek",
@@ -421,7 +447,7 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/coffee-plantation.webp",
     ],
     tags: ["Overnight trek", "Mount Agung", "Sunrise", "Local guide"],
-    customDestinationIds: ["dest-besakih"],
+    customDestinationIds: ["dest-mount-agung-trek", "dest-coffee-plantation"],
   },
   {
     slug: "ubud-atv-rafting",
@@ -477,7 +503,7 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/ubud-atv.webp",
     ],
     tags: ["ATV ride", "Rafting", "Half day", "Ubud"],
-    customDestinationIds: ["dest-tegallalang"],
+    customDestinationIds: ["dest-atv-ride", "dest-ayung-rafting"],
   },
   {
     slug: "lovina-dolphin-sunrise",
@@ -515,7 +541,7 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/wanagiri-lakes.webp",
     ],
     tags: ["Dolphins", "Sunrise boat", "Snorkeling", "North Bali"],
-    customDestinationIds: ["dest-twin-lakes"],
+    customDestinationIds: ["dest-lovina"],
   },
 ];
 

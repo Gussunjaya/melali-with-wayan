@@ -7,6 +7,16 @@ import {
   OLD_TOUR_SLUG_REDIRECTS,
   tourPackages,
 } from "@/data/tour-packages";
+import type { Region } from "@/data/types";
+
+const VALID_REGIONS = new Set<Region>([
+  "ubud",
+  "highlands",
+  "east",
+  "north",
+  "west",
+  "south",
+]);
 
 const REQUIRED_SLUGS = [
   "best-of-ubud-jungle-swing",
@@ -85,6 +95,29 @@ describe("tour packages data integrity", () => {
       }
 
       const serialized = JSON.stringify(pkg);
+      expect(serialized).not.toMatch(PRICE_PATTERN);
+      expect(serialized).not.toMatch(/[\u2014\u2013]/);
+    }
+  });
+
+  it("includes all 59 custom destinations with valid regions, existing WebP thumbnails, and zero price strings", () => {
+    expect(customDestinations.length).toBe(59);
+    const ids = new Set<string>();
+    for (const dest of customDestinations) {
+      expect("price" in dest).toBe(false);
+      expect(ids.has(dest.id)).toBe(false);
+      ids.add(dest.id);
+      expect(VALID_REGIONS.has(dest.region)).toBe(true);
+      expect(dest.hours).toBeGreaterThan(0);
+      expect(dest.image.startsWith("/images/destinations/")).toBe(true);
+      expect(dest.image.endsWith(".webp")).toBe(true);
+      const diskPath = path.join(
+        process.cwd(),
+        "public",
+        dest.image.replace(/^\/+/, "")
+      );
+      expect(fs.existsSync(diskPath), `Missing image ${dest.image}`).toBe(true);
+      const serialized = JSON.stringify(dest);
       expect(serialized).not.toMatch(PRICE_PATTERN);
       expect(serialized).not.toMatch(/[\u2014\u2013]/);
     }

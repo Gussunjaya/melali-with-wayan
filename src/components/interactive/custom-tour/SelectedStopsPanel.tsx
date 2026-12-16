@@ -68,6 +68,8 @@ export function SelectedStopsPanel({
       ? groupStopsByDay(stops, dayById, Math.max(2, days))
       : [{ day: 1, stops }];
 
+  const totalHoursAll = stops.reduce((sum, s) => sum + s.hours, 0);
+
   return (
     <div
       data-selected-stops-panel
@@ -81,7 +83,8 @@ export function SelectedStopsPanel({
               : "Your stop order"}
           </h2>
           <p className="text-xs text-ink-muted tabular-nums">
-            {stops.length} {stops.length === 1 ? "stop" : "stops"} selected
+            {stops.length} {stops.length === 1 ? "stop" : "stops"} selected /
+            ~{Number(totalHoursAll.toFixed(1))} hrs sightseeing
             {tripType === "single" ? " (drag or use arrows to reorder)" : ""}
           </p>
         </div>
@@ -108,24 +111,36 @@ export function SelectedStopsPanel({
                 )
               : null;
 
+          const dayHours = group.stops.reduce((sum, s) => sum + s.hours, 0);
+
           return (
             <div key={group.day} className="space-y-2">
               {tripType === "multi" ? (
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-1">
-                  <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-charcoal tabular-nums">
-                    Day {group.day}
-                  </h3>
-                  {dayFlow ? (
-                    <span
-                      className={`text-[11px] font-semibold ${FLOW_TEXT_CLASS[dayFlow.level]}`}
-                    >
-                      {dayFlow.title}
-                    </span>
-                  ) : (
-                    <span className="text-[11px] text-ink-muted">
-                      Open day
-                    </span>
-                  )}
+                <div className="space-y-1 border-b border-border/70 pb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-charcoal tabular-nums">
+                      Day {group.day}{" "}
+                      {group.stops.length > 0
+                        ? `(~${Number(dayHours.toFixed(1))} hrs)`
+                        : ""}
+                    </h3>
+                    {dayFlow ? (
+                      <span
+                        className={`text-[11px] font-semibold ${FLOW_TEXT_CLASS[dayFlow.level]}`}
+                      >
+                        {dayFlow.title}
+                      </span>
+                    ) : (
+                      <span className="text-[11px] text-ink-muted">
+                        Open day
+                      </span>
+                    )}
+                  </div>
+                  {dayFlow && dayFlow.level === "spread" ? (
+                    <p className="text-[11px] leading-snug text-terracotta">
+                      {dayFlow.message}
+                    </p>
+                  ) : null}
                 </div>
               ) : null}
 
