@@ -11,9 +11,11 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
+import { getDestinationAlt } from "@/data/destination-media";
 import { siteConfig } from "@/data/site-config";
 import type { TourPackage } from "@/data/types";
 import { trackConversion } from "@/lib/meta-pixel";
+import { ZONE_LABELS } from "@/lib/route-zones";
 import { buildTourDossierMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 import { TourDossierGallery } from "./TourDossierGallery";
 import { TourItineraryTimeline } from "./TourItineraryTimeline";
@@ -41,11 +43,21 @@ export function TourDossierDrawer({
         siteConfig.whatsappNumber,
         buildTourDossierMessage({
           packageTitle: tour.title,
-          regionLabel: tour.regionLabel,
+          regionLabel: ZONE_LABELS[tour.region],
           durationLabel: tour.durationLabel,
         })
       )
     : "";
+
+  const galleryItems = tour
+    ? tour.images.map((src, idx) => ({
+        src,
+        alt: getDestinationAlt(src, `${tour.title} photo ${idx + 1}`),
+        caption: tour.stops[idx] ?? tour.title,
+        width: 800,
+        height: 600,
+      }))
+    : [];
 
   return (
     <AnimatePresence>
@@ -83,7 +95,7 @@ export function TourDossierDrawer({
             <header className="flex items-start justify-between gap-4 border-b border-border bg-ivory px-5 sm:px-7 py-4">
               <div className="min-w-0 space-y-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-forest">
-                  {tour.regionLabel} / {tour.durationLabel}
+                  {ZONE_LABELS[tour.region]} / {tour.durationLabel}
                 </p>
                 <h2
                   id="dossier-title"
@@ -106,9 +118,8 @@ export function TourDossierDrawer({
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-7 py-6 space-y-8">
               <TourDossierGallery
-                key={tour.id}
-                items={tour.gallery}
-                video={tour.video}
+                key={tour.slug}
+                items={galleryItems}
                 tourTitle={tour.title}
               />
 
@@ -117,11 +128,14 @@ export function TourDossierDrawer({
                   About this route
                 </h3>
                 <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                  {tour.overview}
+                  {tour.summary}
                 </p>
               </section>
 
-              <TourItineraryTimeline stops={tour.itineraryStops} />
+              <TourItineraryTimeline
+                stops={tour.stops}
+                schedule={tour.schedule}
+              />
 
               <section className="grid gap-5 border-t border-border pt-6 sm:grid-cols-2">
                 <div className="space-y-2.5">
@@ -159,22 +173,24 @@ export function TourDossierDrawer({
                 </div>
               </section>
 
-              <section className="rounded-md border border-border bg-linen/55 p-4 sm:p-5 space-y-2.5">
-                <h3 className="font-display text-lg font-semibold text-charcoal">
-                  Practical travel notes
-                </h3>
-                <ul className="space-y-2 text-sm leading-relaxed text-ink-muted">
-                  {tour.practicalNotes.map((note) => (
-                    <li key={note} className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 bg-olive"
-                      />
-                      <span>{note}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              {tour.bring?.length ? (
+                <section className="rounded-md border border-border bg-linen/55 p-4 sm:p-5 space-y-2.5">
+                  <h3 className="font-display text-lg font-semibold text-charcoal">
+                    What to bring
+                  </h3>
+                  <ul className="space-y-2 text-sm leading-relaxed text-ink-muted">
+                    {tour.bring.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 bg-olive"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
             </div>
 
             <footer className="border-t border-border bg-ivory px-5 sm:px-7 py-3.5 pb-[calc(0.9rem+env(safe-area-inset-bottom))] space-y-2.5">

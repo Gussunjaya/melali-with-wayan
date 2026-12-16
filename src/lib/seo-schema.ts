@@ -51,15 +51,15 @@ export function buildTouristTripSchema(pkg: TourPackage): Record<string, unknown
     "@context": "https://schema.org",
     "@type": "TouristTrip",
     name: pkg.title,
-    description: pkg.shortDescription,
-    image: absoluteUrl(pkg.image.src),
+    description: pkg.summary,
+    image: absoluteUrl(pkg.images[0] ?? "/images/hero/ubud-terraces.webp"),
     touristType: "International travelers visiting Bali",
     provider: {
       "@type": "LocalBusiness",
       name: siteConfig.brandName,
       areaServed: "Bali",
     },
-    itinerary: pkg.highlights.map((item) => ({
+    itinerary: pkg.stops.map((item) => ({
       "@type": "TouristAttraction",
       name: item,
     })),

@@ -75,7 +75,7 @@ export function buildFixedTourMessage(input: FixedTourMessageInput): string {
   }
   lines.push(
     "",
-    "Could you please let me know the total price and availability for this tour?"
+    "Could you please let me know the availability and quote for this tour?"
   );
   return lines.join("\n");
 }
@@ -92,11 +92,11 @@ export function buildTourDossierMessage(
   return [
     greetingLine(),
     "",
-    `I am looking at the tour package: ${input.packageTitle}`,
+    `I would like to ask Wayan for a quote on: ${input.packageTitle}`,
     `Region: ${input.regionLabel}`,
     `Duration: ${input.durationLabel}`,
     "",
-    "Could you share availability and your private car quote for this route?",
+    "Could you share availability and your private quote for this tour?",
   ].join("\n");
 }
 
@@ -169,7 +169,7 @@ export function buildCustomTourMessage(input: CustomTourMessageInput): string {
   }
   lines.push(
     "",
-    "Could you please let me know the total price and any route advice for this itinerary?"
+    "Could you please share your quote and route advice for this itinerary?"
   );
   return lines.join("\n");
 }
@@ -211,7 +211,7 @@ export function buildAirportTransferMessage(
   }
   lines.push(
     "",
-    "Could you please let me know the price for this transfer?"
+    "Could you please share your quote for this airport transfer?"
   );
   return lines.join("\n");
 }

@@ -81,7 +81,7 @@ function TourInquiryModalBody({
     notes?: string;
   }) => {
     const res = fixedTourSchema.safeParse({
-      packageId: tour.id,
+      packageId: tour.slug,
       packageTitle: tour.title,
       date: nextValues?.date ?? date,
       pax: nextValues?.pax ?? pax,
@@ -300,7 +300,7 @@ export function TourInquiryModal({ tour, onClose }: TourInquiryModalProps) {
   return (
     <AnimatePresence>
       {tour ? (
-        <TourInquiryModalBody key={tour.id} tour={tour} onClose={onClose} />
+        <TourInquiryModalBody key={tour.slug} tour={tour} onClose={onClose} />
       ) : null}
     </AnimatePresence>
   );

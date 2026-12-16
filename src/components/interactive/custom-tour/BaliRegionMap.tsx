@@ -18,35 +18,42 @@ const REGION_PATHS: readonly {
   labelY: number;
 }[] = [
   {
-    zone: "west-tanah-lot",
+    zone: "west",
     shortLabel: "West",
     path: "M24 94 L62 66 L124 72 L138 118 L112 146 L48 134 Z",
     labelX: 84,
     labelY: 108,
   },
   {
-    zone: "north-bedugul",
+    zone: "north",
     shortLabel: "North",
     path: "M124 72 L182 40 L256 46 L246 92 L138 100 Z",
     labelX: 188,
     labelY: 72,
   },
   {
-    zone: "ubud-central",
+    zone: "highlands",
+    shortLabel: "Highlands",
+    path: "M212 44 L258 46 L264 94 L208 96 Z",
+    labelX: 236,
+    labelY: 70,
+  },
+  {
+    zone: "ubud",
     shortLabel: "Ubud",
     path: "M138 100 L246 92 L252 138 L160 144 L138 118 Z",
     labelX: 194,
     labelY: 121,
   },
   {
-    zone: "east-karangasem",
+    zone: "east",
     shortLabel: "East",
     path: "M256 46 L334 62 L374 96 L332 132 L252 138 L246 92 Z",
     labelX: 306,
     labelY: 96,
   },
   {
-    zone: "south-uluwatu",
+    zone: "south",
     shortLabel: "South",
     path: "M160 144 L232 142 L222 178 L184 190 L146 182 L152 160 Z",
     labelX: 188,
@@ -149,7 +156,7 @@ export function BaliRegionMap({
       </div>
 
       <div
-        className="grid grid-cols-5 gap-1.5"
+        className="grid grid-cols-3 sm:grid-cols-6 gap-1.5"
         role="group"
         aria-label="Jump to Bali route region"
       >

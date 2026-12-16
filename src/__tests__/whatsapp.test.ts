@@ -34,7 +34,7 @@ describe("whatsapp message builders", () => {
     expect(msg).not.toContain("Notes:");
     expect(
       msg.endsWith(
-        "Could you please let me know the total price and availability for this tour?"
+        "Could you please let me know the availability and quote for this tour?"
       )
     ).toBe(true);
   });
@@ -57,7 +57,7 @@ describe("whatsapp message builders", () => {
     expect(single).toContain("Notes: Early start at 7:30 AM");
     expect(
       single.endsWith(
-        "Could you please let me know the total price and any route advice for this itinerary?"
+        "Could you please share your quote and route advice for this itinerary?"
       )
     ).toBe(true);
 
@@ -94,7 +94,7 @@ describe("whatsapp message builders", () => {
     expect(withFlight).toContain("Luggage: 4");
     expect(
       withFlight.endsWith(
-        "Could you please let me know the price for this transfer?"
+        "Could you please share your quote for this airport transfer?"
       )
     ).toBe(true);
 
@@ -177,12 +177,12 @@ describe("whatsapp message builders", () => {
     });
 
     const dossierMsg = buildTourDossierMessage({
-      packageTitle: "East Bali Gates & Royal Water Palaces",
+      packageTitle: "East Bali and Lempuyang Temple Tour",
       regionLabel: "East Bali & Karangasem",
-      durationLabel: "Full-Day (about 10 to 11 hours)",
+      durationLabel: "Full day",
     });
     expect(dossierMsg).toContain(
-      "I am looking at the tour package: East Bali Gates & Royal Water Palaces"
+      "I would like to ask Wayan for a quote on: East Bali and Lempuyang Temple Tour"
     );
     expect(dossierMsg).toContain("Region: East Bali & Karangasem");
     expect(dossierMsg).not.toMatch(/[\u2014\u2013]/);

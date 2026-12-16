@@ -103,8 +103,8 @@ export function SelectedStopsPanel({
           const dayFlow =
             tripType === "multi" && group.stops.length > 0
               ? analyzeRoute(
-                  group.stops.map((s) => s.zone),
-                  { duration, tripType: "single" }
+                  group.stops.map((s) => s.region),
+                  { duration, tripType: "single", stopCount: group.stops.length }
                 )
               : null;
 
@@ -191,7 +191,7 @@ export function SelectedStopsPanel({
                               {stop.name}
                             </p>
                             <p className="truncate text-[11px] text-ink-muted">
-                              {ZONE_LABELS[stop.zone]}
+                              {ZONE_LABELS[stop.region]}
                             </p>
                           </div>
                         </div>

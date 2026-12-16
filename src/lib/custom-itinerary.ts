@@ -1,4 +1,4 @@
-import type { RouteZone } from "@/data/types";
+import type { Region } from "@/data/types";
 
 export interface CustomDayGroup<T> {
   day: number;
@@ -69,24 +69,24 @@ export function groupStopsByDay<T extends { id: string }>(
 }
 
 export function autoGroupStopsByRegion<
-  T extends { id: string; zone: RouteZone },
+  T extends { id: string; region: Region },
 >(orderedStops: readonly T[], days: number): Record<string, number> {
   const totalDays = Math.max(1, days);
-  const uniqueZones: RouteZone[] = [];
+  const uniqueRegions: Region[] = [];
   for (const stop of orderedStops) {
-    if (!uniqueZones.includes(stop.zone)) {
-      uniqueZones.push(stop.zone);
+    if (!uniqueRegions.includes(stop.region)) {
+      uniqueRegions.push(stop.region);
     }
   }
 
-  const zoneToDay = new Map<RouteZone, number>();
-  uniqueZones.forEach((zone, idx) => {
-    zoneToDay.set(zone, (idx % totalDays) + 1);
+  const regionToDay = new Map<Region, number>();
+  uniqueRegions.forEach((region, idx) => {
+    regionToDay.set(region, (idx % totalDays) + 1);
   });
 
   const assignments: Record<string, number> = {};
   for (const stop of orderedStops) {
-    assignments[stop.id] = zoneToDay.get(stop.zone) ?? 1;
+    assignments[stop.id] = regionToDay.get(stop.region) ?? 1;
   }
   return assignments;
 }

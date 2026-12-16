@@ -8,13 +8,15 @@ import { TourInquiryModal } from "@/components/interactive/TourInquiryModal";
 import { TourDossierDrawer } from "@/components/interactive/tour-dossier/TourDossierDrawer";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { getDestinationAlt } from "@/data/destination-media";
 import { tourPackages } from "@/data/tour-packages";
 import type { TourPackage } from "@/data/types";
+import { ZONE_LABELS } from "@/lib/route-zones";
 
 export function FeaturedTours() {
   const [dossierTour, setDossierTour] = useState<TourPackage | null>(null);
   const [quoteTour, setQuoteTour] = useState<TourPackage | null>(null);
-  const featured = tourPackages.filter((t) => t.featured).slice(0, 3);
+  const featured = tourPackages.slice(0, 3);
   const leadTour = featured[0];
   const secondaryLeft = featured[1];
   const secondaryRight = featured[2];
@@ -55,8 +57,8 @@ export function FeaturedTours() {
                 className="relative aspect-[16/10] lg:col-span-7 overflow-hidden rounded-md border border-border bg-surface text-left cursor-pointer"
               >
                 <Image
-                  src={leadTour.image.src}
-                  alt={leadTour.image.alt}
+                  src={leadTour.images[0]}
+                  alt={getDestinationAlt(leadTour.images[0], leadTour.title)}
                   fill
                   sizes="(max-width: 1024px) 100vw, 58vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -66,7 +68,7 @@ export function FeaturedTours() {
               <div className="flex flex-col justify-between lg:col-span-5 space-y-5">
                 <div className="space-y-3">
                   <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-forest">
-                    {leadTour.regionLabel} / {leadTour.durationLabel}
+                    {ZONE_LABELS[leadTour.region]} / {leadTour.durationLabel}
                   </p>
                   <h3 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-charcoal">
                     <button
@@ -78,10 +80,10 @@ export function FeaturedTours() {
                     </button>
                   </h3>
                   <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                    {leadTour.shortDescription}
+                    {leadTour.summary}
                   </p>
                   <ul className="space-y-2 border-t border-border pt-3.5">
-                    {leadTour.highlights.slice(0, 4).map((item) => (
+                    {leadTour.stops.slice(0, 4).map((item) => (
                       <li
                         key={item}
                         className="flex items-start gap-2 text-sm text-charcoal"
@@ -131,8 +133,11 @@ export function FeaturedTours() {
                       className="relative aspect-[16/10] w-full overflow-hidden rounded-md border border-border bg-surface text-left cursor-pointer"
                     >
                       <Image
-                        src={secondaryLeft.image.src}
-                        alt={secondaryLeft.image.alt}
+                        src={secondaryLeft.images[0]}
+                        alt={getDestinationAlt(
+                          secondaryLeft.images[0],
+                          secondaryLeft.title
+                        )}
                         fill
                         sizes="(max-width: 1024px) 100vw, 56vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -141,7 +146,7 @@ export function FeaturedTours() {
 
                     <div className="space-y-2.5">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-forest">
-                        {secondaryLeft.regionLabel} /{" "}
+                        {ZONE_LABELS[secondaryLeft.region]} /{" "}
                         {secondaryLeft.durationLabel}
                       </p>
                       <h3 className="font-display text-2xl font-semibold text-charcoal">
@@ -154,10 +159,10 @@ export function FeaturedTours() {
                         </button>
                       </h3>
                       <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                        {secondaryLeft.shortDescription}
+                        {secondaryLeft.summary}
                       </p>
                       <ul className="space-y-1.5 border-t border-border/80 pt-3">
-                        {secondaryLeft.highlights.slice(0, 3).map((item) => (
+                        {secondaryLeft.stops.slice(0, 3).map((item) => (
                           <li
                             key={item}
                             className="flex items-start gap-2 text-xs sm:text-sm text-charcoal"
@@ -205,8 +210,11 @@ export function FeaturedTours() {
                       className="relative aspect-[4/3] w-full overflow-hidden rounded-md border border-border bg-surface text-left cursor-pointer"
                     >
                       <Image
-                        src={secondaryRight.image.src}
-                        alt={secondaryRight.image.alt}
+                        src={secondaryRight.images[0]}
+                        alt={getDestinationAlt(
+                          secondaryRight.images[0],
+                          secondaryRight.title
+                        )}
                         fill
                         sizes="(max-width: 1024px) 100vw, 40vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
@@ -215,7 +223,7 @@ export function FeaturedTours() {
 
                     <div className="space-y-2.5">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-forest">
-                        {secondaryRight.regionLabel} /{" "}
+                        {ZONE_LABELS[secondaryRight.region]} /{" "}
                         {secondaryRight.durationLabel}
                       </p>
                       <h3 className="font-display text-2xl font-semibold text-charcoal">
@@ -228,10 +236,10 @@ export function FeaturedTours() {
                         </button>
                       </h3>
                       <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                        {secondaryRight.shortDescription}
+                        {secondaryRight.summary}
                       </p>
                       <ul className="space-y-1.5 border-t border-border/80 pt-3">
-                        {secondaryRight.highlights.slice(0, 3).map((item) => (
+                        {secondaryRight.stops.slice(0, 3).map((item) => (
                           <li
                             key={item}
                             className="flex items-start gap-2 text-xs sm:text-sm text-charcoal"
