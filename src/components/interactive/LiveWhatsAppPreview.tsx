@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { CheckCheck } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
@@ -31,15 +31,15 @@ export function LiveWhatsAppPreview({
   }, [message]);
 
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_10px_30px_-10px_rgba(18,33,48,0.08)]">
-      <div className="flex items-center justify-between gap-3 bg-[#104441] px-4 py-3 text-white">
+    <div className="overflow-hidden rounded-md border border-border bg-surface">
+      <div className="flex items-center justify-between gap-3 bg-forest px-4 py-3 text-white">
         <div className="flex min-w-0 items-center gap-3">
           <Image
             src="/images/brand/logo.webp"
             alt="Wayan avatar"
             width={36}
             height={36}
-            className="h-9 w-9 rounded-md object-cover border border-white/25"
+            className="h-9 w-9 rounded-sm object-cover border border-white/25"
           />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">
@@ -51,40 +51,40 @@ export function LiveWhatsAppPreview({
           </div>
         </div>
         {pulseKey > 0 ? (
-          <motion.span
+          <m.span
             key={pulseKey}
             initial={{ opacity: 0.95 }}
-            animate={{ opacity: 0.45 }}
+            animate={{ opacity: 0.55 }}
             transition={{ duration: 0.9 }}
-            className="text-[10px] font-semibold uppercase tracking-[0.14em] text-kamboja shrink-0"
+            className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C3D1A8] shrink-0"
           >
             Synced
-          </motion.span>
+          </m.span>
         ) : null}
       </div>
 
-      <div className="bg-paper-deep/85 p-4 sm:p-5">
+      <div className="bg-linen/70 p-4 sm:p-5">
         <p className="mb-2 text-xs font-medium text-ink-muted">{label}</p>
-        <motion.div
+        <m.div
           key={prefersReduced ? "static" : pulseKey}
           initial={
             prefersReduced || pulseKey === 0
               ? false
-              : { borderColor: "#165A56", backgroundColor: "#DCF3E6" }
+              : { borderColor: "#1F4433", backgroundColor: "#DCEEE1" }
           }
-          animate={{ borderColor: "#BFE3CC", backgroundColor: "#E7F7EE" }}
+          animate={{ borderColor: "#BFD9C7", backgroundColor: "#EAF5ED" }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           aria-live="polite"
-          className="ml-auto max-w-[95%] rounded-xl rounded-tr-xs border border-[#BFE3CC] bg-[#E7F7EE] px-4 py-3 text-sm leading-relaxed text-ink shadow-xs"
+          className="ml-auto max-w-[95%] rounded-md rounded-tr-xs border border-[#BFD9C7] bg-[#EAF5ED] px-4 py-3 text-sm leading-relaxed text-charcoal"
         >
-          <pre className="whitespace-pre-wrap font-sans text-[13.5px] leading-relaxed text-ink">
+          <pre className="whitespace-pre-wrap break-words font-sans text-[13.5px] leading-relaxed text-charcoal">
             {message}
           </pre>
-          <div className="mt-1.5 flex items-center justify-end gap-1 text-[11px] text-ink-muted">
+          <div className="mt-2 flex items-center justify-end gap-1 text-[11px] font-medium text-ink-muted">
             <span>Draft</span>
-            <CheckCheck className="h-3.5 w-3.5 text-segara" aria-hidden="true" />
+            <CheckCheck className="h-3.5 w-3.5 text-forest" aria-hidden="true" />
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );

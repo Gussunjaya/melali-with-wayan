@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-const OBSTRUCTION_SELECTOR = "[data-submit-zone], [data-hero-wa], footer";
+const OBSTRUCTION_SELECTOR =
+  "[data-submit-zone], [data-hero-wa], [data-page-hero], [data-tour-dossier], footer";
 
 export function useSubmitZoneVisible(): boolean {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;

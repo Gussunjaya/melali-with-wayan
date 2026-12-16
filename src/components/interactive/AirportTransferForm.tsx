@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { PlaneLanding, PlaneTakeoff } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Card } from "@/components/ui/Card";
@@ -184,7 +184,7 @@ export function AirportTransferForm() {
                       }`}
                   >
                     {direction === "pickup" ? (
-                      <motion.span
+                      <m.span
                         layoutId="airport-direction"
                         transition={{
                           type: "spring",
@@ -208,7 +208,7 @@ export function AirportTransferForm() {
                       }`}
                   >
                     {direction === "dropoff" ? (
-                      <motion.span
+                      <m.span
                         layoutId="airport-direction"
                         transition={{
                           type: "spring",

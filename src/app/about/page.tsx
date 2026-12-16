@@ -19,20 +19,22 @@ export const metadata = buildMetadata({
 });
 
 export default function AboutPage() {
+  const hasVerifiedPortrait = Boolean(guideFleet.portrait);
+  const profileImage = guideFleet.portrait ?? guideFleet.editorialScene;
+
   return (
     <>
       <PageHero
-        kicker={guideFleet.baseVillage}
         title="Meet Wayan, your local Bali driver and guide"
         subtitle="When you book Melali With Wayan, you ride directly with the local host who plans your route, meets you at your lobby, and drives you safely around Bali."
         metaItems={[
+          guideFleet.baseVillage,
           `${guideFleet.yearsExperience}+ years on Bali roads`,
-          "Zero agency middlemen",
           "Personal Suzuki APV",
         ]}
         accentImage={{
           src: "/images/gallery/guest-2.webp",
-          alt: "Morning views across Ubud hills and temples in Bali",
+          alt: "Traditional carved gateway and courtyard at Ubud Palace, Bali",
         }}
       />
 
@@ -41,28 +43,38 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <ClipReveal>
-                <figure className="overflow-hidden rounded-xl border border-border bg-surface">
-                  <div className="relative aspect-[4/5] w-full bg-paper-deep">
+                <figure className="overflow-hidden rounded-md border border-border bg-surface">
+                  <div className="relative aspect-[4/3] sm:aspect-[4/5] w-full bg-linen">
                     <Image
-                      src={guideFleet.portrait.src}
-                      alt={guideFleet.portrait.alt}
+                      src={profileImage.src}
+                      alt={profileImage.alt}
                       fill
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover object-top"
+                      className={
+                        hasVerifiedPortrait
+                          ? "object-cover object-top"
+                          : "object-cover object-center"
+                      }
                     />
                   </div>
                   <figcaption className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-ink-muted">
-                    <span className="font-semibold text-ink">
-                      {guideFleet.guideName}
+                    <span className="font-semibold text-charcoal">
+                      {hasVerifiedPortrait
+                        ? guideFleet.guideName
+                        : "Bali Countryside Routes"}
                     </span>
-                    <span>{guideFleet.roleTitle}</span>
+                    <span>
+                      {hasVerifiedPortrait
+                        ? guideFleet.roleTitle
+                        : guideFleet.baseVillage}
+                    </span>
                   </figcaption>
                 </figure>
               </ClipReveal>
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <div className="flex flex-wrap gap-5 text-xs sm:text-sm font-medium text-segara">
+              <div className="flex flex-wrap gap-5 text-xs sm:text-sm font-medium text-forest">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   {guideFleet.baseVillage}
@@ -108,19 +120,16 @@ export default function AboutPage() {
           </div>
 
           <div className="space-y-6 border-t border-border pt-12">
-            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+            <h2 className="font-display text-2xl sm:text-3xl font-semibold text-charcoal">
               Why travelers book directly with a local driver
             </h2>
             <div className="grid gap-8 border-t border-border pt-8 sm:grid-cols-2">
-              {guideFleet.directBenefits.map((benefit, idx) => (
+              {guideFleet.directBenefits.map((benefit) => (
                 <div
                   key={benefit.title}
                   className="space-y-2 border-b border-border/70 pb-6"
                 >
-                  <span className="block font-display text-xs font-semibold tracking-[0.16em] text-segara">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="font-display text-xl font-semibold text-ink">
+                  <h3 className="font-display text-xl font-semibold text-charcoal">
                     {benefit.title}
                   </h3>
                   <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
@@ -135,10 +144,7 @@ export default function AboutPage() {
 
       <FleetShowcase />
       <Gallery />
-      <TestimonialGrid
-        title="Traveler stories"
-        subtitle="Notes from travelers who rode with Wayan around the island."
-      />
+      <TestimonialGrid />
       <CtaBand />
     </>
   );

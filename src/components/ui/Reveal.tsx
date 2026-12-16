@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -19,7 +19,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: prefersReduced ? 0 : 14 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
@@ -31,7 +31,7 @@ export function Reveal({ children, delay = 0, className }: RevealProps) {
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -50,7 +50,7 @@ export function ClipReveal({
 
   if (prefersReduced) {
     return (
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: 0.15 }}
@@ -58,12 +58,12 @@ export function ClipReveal({
         className={className}
       >
         {children}
-      </motion.div>
+      </m.div>
     );
   }
 
   return (
-    <motion.div
+    <m.div
       initial={{ clipPath: "inset(10% 0% 0% 0%)", opacity: 0.4 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -75,7 +75,7 @@ export function ClipReveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -98,7 +98,7 @@ export function LineReveal({
     <span className={cn("block", className)}>
       {lines.map((line, idx) => (
         <span key={line} className="block overflow-hidden">
-          <motion.span
+          <m.span
             initial={{ y: prefersReduced ? 0 : "105%", opacity: prefersReduced ? 0 : 1 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{
@@ -110,7 +110,7 @@ export function LineReveal({
           >
             {line}
             {idx < lines.length - 1 ? " " : ""}
-          </motion.span>
+          </m.span>
         </span>
       ))}
     </span>
@@ -138,12 +138,12 @@ export function ParallaxImage({
 
   return (
     <div ref={ref} className={cn("relative overflow-hidden", className)}>
-      <motion.div
+      <m.div
         style={prefersReduced ? undefined : { y }}
         className="relative h-full w-full will-change-transform scale-[1.08]"
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

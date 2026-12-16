@@ -87,7 +87,7 @@ export default function AirportTransferPage() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-border bg-paper-deep/65 p-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-md border border-border bg-linen/65 p-6">
             <div className="space-y-1">
               <p className="font-display text-lg font-semibold text-ink">
                 Included in every DPS transfer

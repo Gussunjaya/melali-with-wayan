@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { Input, Textarea } from "@/components/ui/Input";
@@ -20,6 +20,7 @@ import { CapacityAdvisory } from "./CapacityAdvisory";
 import type { ContactStepValue } from "./ContactStep";
 import { InquiryWizard } from "./InquiryWizard";
 import { LiveWhatsAppPreview } from "./LiveWhatsAppPreview";
+import { useDialogFocusTrap } from "./tour-dossier/useDialogFocusTrap";
 
 export interface TourInquiryModalProps {
   tour: TourPackage | null;
@@ -61,6 +62,10 @@ function TourInquiryModalBody({
   const [step2Errors, setStep2Errors] = useState<Record<string, string>>({});
   const [attempted1, setAttempted1] = useState(false);
   const [attempted2, setAttempted2] = useState(false);
+  const prefersReduced = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useDialogFocusTrap(true, dialogRef, onClose);
 
   const todayIso = useMemo(() => {
     const d = new Date();
@@ -68,19 +73,6 @@ function TourInquiryModalBody({
     const day = String(d.getDate()).padStart(2, "0");
     return `${d.getFullYear()}-${m}-${day}`;
   }, []);
-
-  useEffect(() => {
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [onClose]);
 
   const validateStep1 = (nextValues?: {
     date?: string;
@@ -162,29 +154,32 @@ function TourInquiryModalBody({
       aria-modal="true"
       aria-labelledby="tour-modal-title"
     >
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        transition={{ duration: prefersReduced ? 0.08 : 0.2 }}
         onClick={onClose}
-        className="fixed inset-0 bg-ink/60 backdrop-blur-xs"
+        className="fixed inset-0 bg-charcoal/60 backdrop-blur-xs"
       />
 
-      <motion.div
-        initial={{ opacity: 0, y: 28, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.98 }}
-        transition={{ type: "spring", stiffness: 340, damping: 32 }}
-        className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-xl bg-paper p-5 sm:p-7 shadow-2xl border border-border"
+      <m.div
+        ref={dialogRef}
+        tabIndex={-1}
+        initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
+        animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
+        exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 16 }}
+        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto overscroll-contain rounded-t-lg sm:rounded-md bg-ivory p-5 sm:p-7 shadow-xl border border-border focus:outline-none"
       >
         <div className="mb-5 flex items-start justify-between gap-4 border-b border-border pb-4">
           <div>
-            <p className="text-xs font-semibold text-segara">
+            <p className="text-xs font-semibold text-forest">
               {tour.durationLabel}
             </p>
             <h2
               id="tour-modal-title"
-              className="font-display text-xl sm:text-2xl font-semibold text-ink"
+              className="font-display text-xl sm:text-2xl font-semibold text-charcoal"
             >
               {tour.title}
             </h2>
@@ -193,7 +188,7 @@ function TourInquiryModalBody({
             type="button"
             onClick={onClose}
             aria-label="Close quote drawer"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-ink hover:bg-paper-deep cursor-pointer transition-colors"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-charcoal hover:bg-linen cursor-pointer transition-colors"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -296,7 +291,7 @@ function TourInquiryModalBody({
           contentName={tour.title}
           validateAndPrepare={validateAndPrepare}
         />
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import {
   buildCustomTourMessage,
   buildFixedTourMessage,
   buildGeneralContactMessage,
+  buildTourDossierMessage,
   buildWhatsAppUrl,
   formatDisplayDate,
   sanitizeWhatsAppNumber,
@@ -175,10 +176,43 @@ describe("whatsapp message builders", () => {
       message: "Can we leave at 7:00 AM? Thanks!",
     });
 
+    const dossierMsg = buildTourDossierMessage({
+      packageTitle: "East Bali Gates & Royal Water Palaces",
+      regionLabel: "East Bali & Karangasem",
+      durationLabel: "Full-Day (about 10 to 11 hours)",
+    });
+    expect(dossierMsg).toContain(
+      "I am looking at the tour package: East Bali Gates & Royal Water Palaces"
+    );
+    expect(dossierMsg).toContain("Region: East Bali & Karangasem");
+    expect(dossierMsg).not.toMatch(/[\u2014\u2013]/);
+
+    const multiGrouped = buildCustomTourMessage({
+      guestName: "Daniel",
+      tripType: "multi",
+      days: 2,
+      startDate: "2026-12-21",
+      duration: "full",
+      pax: 2,
+      pickupLocation: "Ubud",
+      destinations: ["Tegallalang Rice Terrace", "Pura Lempuyang (Gates of Heaven)"],
+      dayGroups: [
+        { day: 1, destinations: ["Tegallalang Rice Terrace"] },
+        { day: 2, destinations: ["Pura Lempuyang (Gates of Heaven)"] },
+      ],
+      notes: "",
+    });
+    expect(multiGrouped).toContain("Itinerary Plan:");
+    expect(multiGrouped).toContain("Day 1:\n• Tegallalang Rice Terrace");
+    expect(multiGrouped).toContain("Day 2:\n• Pura Lempuyang (Gates of Heaven)");
+    expect(multiGrouped).not.toMatch(/[\u2014\u2013]/);
+
     for (const rawMsg of [
       fixedMsg,
+      dossierMsg,
       customSingleMsg,
       customMultiMsg,
+      multiGrouped,
       airportMsg,
       contactMsg,
     ]) {

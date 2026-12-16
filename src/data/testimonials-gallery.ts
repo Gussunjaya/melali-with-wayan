@@ -1,123 +1,101 @@
-import type { GalleryItem, Testimonial } from "./types";
+import type { DirectExpectation, GalleryItem, Testimonial } from "./types";
 
-// PLACEHOLDER: Replace sample guest reviews below with verified real reviews from Wayan's guests.
-export const testimonials: Testimonial[] = [
+// Verified guest reviews supplied by Wayan belong here. Keep empty until real reviews are provided.
+export const testimonials: Testimonial[] = [];
+
+// Factual service commitments shown on-site when verified guest reviews are not yet published.
+export const directExpectations: DirectExpectation[] = [
   {
-    id: "rev-1",
-    guestName: "Sarah & Tom M.",
-    country: "Melbourne, Australia",
-    tripType: "Full-Day Ubud & Tirta Empul",
-    quote:
-      "Wayan picked us up at 7:30 AM so we reached Tegallalang before the buses arrived. His Suzuki APV was spotless, cold water was ready, and he explained Balinese temple etiquette kindly without ever rushing us.",
+    id: "exp-direct-reply",
+    title: "Personal replies from Wayan",
+    detail:
+      "Your WhatsApp message goes directly to Wayan in Ubud, never an automated dispatch desk or commission agent.",
   },
   {
-    id: "rev-2",
-    guestName: "Daniel K.",
-    country: "London, UK",
-    tripType: "Airport Pickup (DPS -> Ubud) + 2-Day Custom",
-    quote:
-      "Our flight into Denpasar was delayed by over an hour and Wayan was still smiling at Arrivals with a clear sign. We liked him so much we booked two custom days in East and North Bali right on WhatsApp.",
+    id: "exp-clear-quote",
+    title: "Upfront vehicle quote on WhatsApp",
+    detail:
+      "Receive a clear car-and-driver quote covering fuel and parking before confirming your dates.",
   },
   {
-    id: "rev-3",
-    guestName: "Anja & Lukas",
-    country: "Munich, Germany",
-    tripType: "East Bali Gates & Water Palaces",
-    quote:
-      "Zero pushy souvenir stops. Wayan gave honest advice on when to leave, took us to a great local warung for lunch, and drove calmly on narrow mountain roads. Booking directly with him felt completely personal.",
+    id: "exp-flexible-payment",
+    title: "Pay in cash or bank transfer",
+    detail:
+      "No online prepayment checkout. Agree on your schedule first and pay Wayan directly in cash or bank transfer.",
   },
   {
-    id: "rev-4",
-    guestName: "Claire R.",
-    country: "San Diego, USA",
-    tripType: "Uluwatu Sunset & Beaches",
-    quote:
-      "As a solo traveler, feeling safe matters most. Wayan waited right outside Uluwatu after the Kecak dance and checked in the next day to make sure I arrived at my Seminyak hotel fine.",
-  },
-  {
-    id: "rev-5",
-    guestName: "Wei Lin & Family",
-    country: "Singapore",
-    tripType: "Family Day Tour (5 Guests)",
-    quote:
-      "Five of us, including my parents, fit comfortably in the Suzuki APV with strong rear AC. Wayan adjusted our walking pace for my mum and knew the flattest entrances to Jatiluwih.",
-  },
-  {
-    id: "rev-6",
-    guestName: "Bram V.",
-    country: "Utrecht, Netherlands",
-    tripType: "Custom 3-Day North & West Bali",
-    quote:
-      "What you see on the website is exactly what you get: clear quote on WhatsApp beforehand, easy cash payment at the end, and a genuine local friend showing you his island.",
+    id: "exp-clean-apv",
+    title: "Private air-conditioned Suzuki APV",
+    detail:
+      "Travel at your own pace with dual front and rear AC, cold bottled mineral water, USB phone chargers, and zero forced shopping stops.",
   },
 ];
 
-// PLACEHOLDER: Replace gallery images below with real guest & tour photos from Wayan.
 export const galleryImages: GalleryItem[] = [
   {
     id: "gal-1",
-    caption: "Morning light over Bali's highland temple tiers",
+    caption: "Multi-tiered Hindu shrines along Mount Agung's slopes",
     location: "Karangasem, East Bali",
     image: {
       src: "/images/gallery/guest-1.webp",
-      alt: "Balinese temple tiers in East Bali",
-      width: 800,
-      height: 534,
+      alt: "Multi-tiered Hindu temple shrines at Besakih in Karangasem, East Bali",
+      width: 1000,
+      height: 666,
     },
   },
   {
     id: "gal-2",
-    caption: "Quiet morning walks through Ubud's hills and palaces",
+    caption: "Balinese stone gateways and royal courtyards in Ubud",
     location: "Ubud, Central Bali",
     image: {
       src: "/images/gallery/guest-2.webp",
-      alt: "Morning views in Ubud, Bali",
-      width: 800,
-      height: 534,
+      alt: "Traditional carved gateway and pavilion at Ubud Palace, Bali",
+      width: 1000,
+      height: 668,
     },
   },
   {
     id: "gal-3",
-    caption: "Golden hour along Bali's southern bays",
-    location: "Jimbaran & Uluwatu",
+    caption: "Traditional carved drummer sculpture along the Sanur coast",
+    location: "Sanur, South Bali",
     image: {
       src: "/images/gallery/guest-3.webp",
-      alt: "Warm sunset light on Bali's southern coast",
-      width: 800,
-      height: 534,
+      alt: "Traditional Balinese stone drummer statue near Sanur Beach, Bali",
+      width: 1000,
+      height: 668,
     },
   },
   {
     id: "gal-4",
-    caption: "Calm royal temple gardens and lotus moats",
+    caption: "Royal 17th-century temple gardens and lotus moats",
     location: "Mengwi, West Bali",
     image: {
       src: "/images/gallery/guest-4.webp",
-      alt: "Traditional Balinese temple garden and moat",
-      width: 800,
-      height: 534,
+      alt: "Pura Taman Ayun temple garden and lotus moat in Mengwi, Bali",
+      width: 1000,
+      height: 662,
     },
   },
   {
     id: "gal-5",
-    caption: "Misty mountain air around the Bedugul caldera lakes",
+    caption: "Misty caldera waters and lakeside shrine in the northern hills",
     location: "Bedugul, North Bali",
     image: {
       src: "/images/gallery/guest-5.webp",
-      alt: "Northern Bali mountain lake scenery",
-      width: 800,
-      height: 534,
+      alt: "Mist drifting over Lake Tamblingan in northern Bali",
+      width: 1000,
+      height: 750,
     },
   },
   {
     id: "gal-6",
-    caption: "Traditional Balinese dance & cultural storytelling",
-    location: "Ubud & Uluwatu",
+    caption: "Traditional Barong dance and Balinese cultural storytelling",
+    location: "Gianyar, Central Bali",
     image: {
       src: "/images/gallery/guest-6.webp",
-      alt: "Balinese cultural performance",
-      width: 800,
-      height: 534,
+      alt: "Traditional Balinese Barong performance in Bali",
+      width: 1000,
+      height: 667,
     },
   },
 ];

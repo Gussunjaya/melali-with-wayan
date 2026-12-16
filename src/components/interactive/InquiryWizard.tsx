@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import type { ConversionCategory } from "@/data/types";
@@ -57,7 +57,7 @@ export function InquiryWizard({
           </span>
         </div>
         <div className="relative h-1 w-full overflow-hidden rounded-sm bg-paper-deep">
-          <motion.div
+          <m.div
             initial={false}
             animate={{ width: step === 1 ? "50%" : "100%" }}
             transition={{

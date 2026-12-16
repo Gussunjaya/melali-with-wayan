@@ -35,8 +35,8 @@ export default function ToursPage() {
           "Quote first on WhatsApp",
         ]}
         accentImage={{
-          src: "/images/destinations/tirta-empul.webp",
-          alt: "Holy spring stone pools at Tirta Empul in Ubud, Bali",
+          src: "/images/destinations/jatiluwih.webp",
+          alt: "Wide green UNESCO rice terraces in Bali",
         }}
       />
       <TourCatalog />

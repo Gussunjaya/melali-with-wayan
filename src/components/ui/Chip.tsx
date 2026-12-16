@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
@@ -22,7 +22,7 @@ export function Chip({
   const prefersReduced = useReducedMotion();
 
   return (
-    <motion.button
+    <m.button
       type={type}
       aria-pressed={active}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
@@ -37,6 +37,6 @@ export function Chip({
       {...props}
     >
       {children}
-    </motion.button>
+    </m.button>
   );
 }

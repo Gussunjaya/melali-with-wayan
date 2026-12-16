@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -54,7 +54,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
           aria-modal="true"
           aria-label="Site navigation"
         >
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -63,7 +63,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
             className="fixed inset-0 bg-ink/60 backdrop-blur-xs"
           />
 
-          <motion.nav
+          <m.nav
             initial={{ x: prefersReduced ? 0 : "100%", opacity: prefersReduced ? 0 : 1 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: prefersReduced ? 0 : "100%", opacity: prefersReduced ? 0 : 1 }}
@@ -97,7 +97,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
                       ? pathname === "/"
                       : pathname.startsWith(item.href);
                   return (
-                    <motion.li
+                    <m.li
                       key={item.href}
                       initial={prefersReduced ? false : { opacity: 0, x: 12 }}
                       animate={{ opacity: 1, x: 0 }}
@@ -123,7 +123,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
                           </span>
                         ) : null}
                       </Link>
-                    </motion.li>
+                    </m.li>
                   );
                 })}
               </ul>
@@ -151,7 +151,7 @@ export function MobileNav({ open, onClose, links }: MobileNavProps) {
                 Chat with Wayan on WhatsApp
               </a>
             </div>
-          </motion.nav>
+          </m.nav>
         </div>
       ) : null}
     </AnimatePresence>

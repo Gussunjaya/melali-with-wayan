@@ -89,8 +89,8 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Sheltered turquoise cove reached through a limestone crevice.",
     image: {
-      src: "/images/thumbs/nusa-dua-beach.webp",
-      alt: "Clear turquoise beach cove in South Bali",
+      src: "/images/thumbs/south-uluwatu.webp",
+      alt: "South Bali limestone cliffs meeting clear coastal ocean water",
       width: 160,
       height: 160,
     },
@@ -102,8 +102,8 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Towering limestone cliffs framing calm southern reef water.",
     image: {
-      src: "/images/thumbs/guest-3.webp",
-      alt: "South Bali coastline and warm sunset water",
+      src: "/images/thumbs/south-uluwatu.webp",
+      alt: "Bukit Peninsula limestone coastline above ocean waves in South Bali",
       width: 160,
       height: 160,
     },
@@ -128,8 +128,8 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Golden sand bay known for toes-in-the-sand sunset dining.",
     image: {
-      src: "/images/thumbs/guest-3.webp",
-      alt: "Golden hour along Jimbaran Bay in Bali",
+      src: "/images/thumbs/west-tanah-lot.webp",
+      alt: "Warm golden sunset light along Bali's western and southern coastline",
       width: 160,
       height: 160,
     },
@@ -143,8 +143,8 @@ export const customDestinations: CustomDestination[] = [
     category: "Viewpoint",
     shortNote: "Sacred split gateway framing Mount Agung (early start best).",
     image: {
-      src: "/images/thumbs/east-lempuyang.webp",
-      alt: "East Bali stone gateway and royal gardens",
+      src: "/images/thumbs/guest-1.webp",
+      alt: "Multi-tiered Hindu temple shrines in Karangasem, East Bali",
       width: 160,
       height: 160,
     },
@@ -157,7 +157,7 @@ export const customDestinations: CustomDestination[] = [
     shortNote: "Royal spring pools, lotus ponds, and stone stepping paths.",
     image: {
       src: "/images/thumbs/east-lempuyang.webp",
-      alt: "Tirta Gangga water palace gardens in East Bali",
+      alt: "Green terraced hills and countryside in Karangasem, East Bali",
       width: 160,
       height: 160,
     },
@@ -195,8 +195,8 @@ export const customDestinations: CustomDestination[] = [
     category: "Beach",
     shortNote: "Quiet white-and-black sand cove tucked between headlands.",
     image: {
-      src: "/images/thumbs/nusa-dua-beach.webp",
-      alt: "Peaceful tropical beach in Bali",
+      src: "/images/thumbs/south-uluwatu.webp",
+      alt: "Quiet turquoise coastal inlet framed by rocky Bali cliffs",
       width: 160,
       height: 160,
     },

@@ -1,10 +1,11 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Check, ChevronDown, Minus } from "lucide-react";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { TourInquiryModal } from "@/components/interactive/TourInquiryModal";
+import { TourDossierDrawer } from "@/components/interactive/tour-dossier/TourDossierDrawer";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { tourPackages } from "@/data/tour-packages";
@@ -34,8 +35,41 @@ export function TourCatalog() {
   const [expandedId, setExpandedId] = useState<string | null>(
     tourPackages[0]?.id ?? null
   );
+  const [dossierTour, setDossierTour] = useState<TourPackage | null>(null);
   const [selectedTour, setSelectedTour] = useState<TourPackage | null>(null);
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const regionParam = params.get("region");
+    const durationParam = params.get("duration");
+    const validZone = ZONE_OPTIONS.some((o) => o.value === regionParam)
+      ? (regionParam as "all" | TourZone)
+      : null;
+    const validDuration = DURATION_OPTIONS.some((o) => o.value === durationParam)
+      ? (durationParam as "all" | "full" | "half")
+      : null;
+    if (!validZone && !validDuration) return;
+    const frame = window.requestAnimationFrame(() => {
+      if (validZone) setZone(validZone);
+      if (validDuration) setDuration(validDuration);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
+  const syncFilterUrl = (
+    nextZone: "all" | TourZone,
+    nextDuration: "all" | "full" | "half"
+  ) => {
+    const params = new URLSearchParams(window.location.search);
+    if (nextZone === "all") params.delete("region");
+    else params.set("region", nextZone);
+    if (nextDuration === "all") params.delete("duration");
+    else params.set("duration", nextDuration);
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+    window.history.replaceState(null, "", nextUrl);
+  };
 
   const filtered = useMemo(
     () =>
@@ -52,7 +86,7 @@ export function TourCatalog() {
   return (
     <section className="py-6 sm:py-14">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-6 sm:space-y-8">
-        <div className="rounded-xl border border-border bg-surface p-3.5 sm:p-5 space-y-3">
+        <div className="rounded-md border border-border bg-surface p-3.5 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
               Filter by Bali region
@@ -75,21 +109,24 @@ export function TourCatalog() {
                   key={opt.value}
                   type="button"
                   aria-pressed={active}
-                  onClick={() => setZone(opt.value)}
+                  onClick={() => {
+                    setZone(opt.value);
+                    syncFilterUrl(opt.value, duration);
+                  }}
                   className={`relative min-h-[44px] shrink-0 rounded-md px-3.5 py-2 text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${active
                       ? "text-white font-semibold"
-                      : "text-ink hover:bg-paper-deep"
+                      : "text-charcoal hover:bg-linen"
                     }`}
                 >
                   {active ? (
-                    <motion.span
+                    <m.span
                       layoutId="zone-filter-tab"
                       transition={{
                         type: "spring",
                         stiffness: 450,
                         damping: 32,
                       }}
-                      className="absolute inset-0 rounded-md bg-segara"
+                      className="absolute inset-0 rounded-md bg-forest"
                     />
                   ) : null}
                   <span className="relative z-10">{opt.label}</span>
@@ -114,21 +151,24 @@ export function TourCatalog() {
                     key={opt.value}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => setDuration(opt.value)}
+                    onClick={() => {
+                      setDuration(opt.value);
+                      syncFilterUrl(zone, opt.value);
+                    }}
                     className={`relative min-h-[44px] rounded-md px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${active
                         ? "text-white"
-                        : "text-ink hover:bg-paper-deep border border-border bg-paper/60"
+                        : "text-charcoal hover:bg-linen border border-border bg-ivory/60"
                       }`}
                   >
                     {active ? (
-                      <motion.span
+                      <m.span
                         layoutId="duration-filter-tab"
                         transition={{
                           type: "spring",
                           stiffness: 450,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-md bg-ink"
+                        className="absolute inset-0 rounded-md bg-charcoal"
                       />
                     ) : null}
                     <span className="relative z-10">{opt.label}</span>
@@ -176,11 +216,14 @@ export function TourCatalog() {
                       : "group flex flex-col overflow-hidden"
                   }
                 >
-                  <div
+                  <button
+                    type="button"
+                    onClick={() => setDossierTour(tour)}
+                    aria-label={`Open full details for ${tour.title}`}
                     className={
                       isWide
-                        ? "relative aspect-[16/10] md:aspect-auto md:min-h-[360px] md:col-span-6 overflow-hidden bg-paper-deep"
-                        : "relative aspect-[16/10] w-full overflow-hidden bg-paper-deep"
+                        ? "relative aspect-[16/10] md:aspect-auto md:min-h-[360px] md:col-span-6 overflow-hidden bg-paper-deep text-left cursor-pointer"
+                        : "relative aspect-[16/10] w-full overflow-hidden bg-paper-deep text-left cursor-pointer"
                     }
                   >
                     <Image
@@ -191,7 +234,7 @@ export function TourCatalog() {
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                     />
-                  </div>
+                  </button>
 
                   <div
                     className={
@@ -202,9 +245,8 @@ export function TourCatalog() {
                   >
                     <div className="space-y-3.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5 text-[11px] font-semibold uppercase tracking-[0.15em]">
-                        <span className="text-segara">
-                          {String(index + 1).padStart(2, "0")} /{" "}
-                          {tour.durationLabel}
+                        <span className="text-forest">
+                          {tour.regionLabel} / {tour.durationLabel}
                         </span>
                         {tour.featured ? (
                           <span className="text-senja">Popular route</span>
@@ -212,7 +254,13 @@ export function TourCatalog() {
                       </div>
 
                       <h2 className="font-display text-2xl font-semibold text-ink">
-                        {tour.title}
+                        <button
+                          type="button"
+                          onClick={() => setDossierTour(tour)}
+                          className="text-left hover:text-forest transition-colors cursor-pointer"
+                        >
+                          {tour.title}
+                        </button>
                       </h2>
 
                       <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
@@ -258,7 +306,7 @@ export function TourCatalog() {
 
                         <AnimatePresence initial={false}>
                           {expanded ? (
-                            <motion.div
+                            <m.div
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: "auto", opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
@@ -270,17 +318,17 @@ export function TourCatalog() {
                             >
                               <div className="mt-3 grid gap-4 sm:grid-cols-2 rounded-lg border border-border/80 bg-paper p-3.5 text-xs sm:text-sm">
                                 <div className="space-y-1.5">
-                                  <p className="font-semibold text-segara">
+                                  <p className="font-semibold text-forest">
                                     Included
                                   </p>
-                                  <ul className="space-y-1 text-ink">
+                                  <ul className="space-y-1 text-charcoal">
                                     {tour.included.map((item) => (
                                       <li
                                         key={item}
                                         className="flex items-start gap-1.5"
                                       >
                                         <Check
-                                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-segara"
+                                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest"
                                           aria-hidden="true"
                                         />
                                         <span>{item}</span>
@@ -290,7 +338,7 @@ export function TourCatalog() {
                                 </div>
 
                                 <div className="space-y-1.5">
-                                  <p className="font-semibold text-senja">
+                                  <p className="font-semibold text-terracotta">
                                     Excluded
                                   </p>
                                   <ul className="space-y-1 text-ink-muted">
@@ -300,7 +348,7 @@ export function TourCatalog() {
                                         className="flex items-start gap-1.5"
                                       >
                                         <Minus
-                                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-senja"
+                                          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-terracotta"
                                           aria-hidden="true"
                                         />
                                         <span>{item}</span>
@@ -309,17 +357,24 @@ export function TourCatalog() {
                                   </ul>
                                 </div>
                               </div>
-                            </motion.div>
+                            </m.div>
                           ) : null}
                         </AnimatePresence>
                       </div>
                     </div>
 
-                    <div className="pt-1">
+                    <div className="pt-1 flex flex-col sm:flex-row gap-2.5">
                       <Button
                         variant="primary"
-                        size="lg"
-                        fullWidth
+                        size="md"
+                        className="flex-1"
+                        onClick={() => setDossierTour(tour)}
+                      >
+                        View Route &amp; Photos
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="md"
                         onClick={() => setSelectedTour(tour)}
                       >
                         Ask Wayan for a Quote
@@ -332,6 +387,12 @@ export function TourCatalog() {
           </div>
         )}
       </div>
+
+      <TourDossierDrawer
+        tour={dossierTour}
+        onClose={() => setDossierTour(null)}
+        onOpenQuoteModal={(tour) => setSelectedTour(tour)}
+      />
 
       <TourInquiryModal
         tour={selectedTour}

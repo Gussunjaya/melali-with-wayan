@@ -28,7 +28,7 @@ export function ContactStep({
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="font-display text-lg font-semibold text-ink">
+          <h3 className="font-display text-lg font-semibold text-charcoal">
             Your contact details
           </h3>
           <p className="text-sm text-ink-muted">
@@ -39,7 +39,7 @@ export function ContactStep({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-ink hover:bg-paper-deep cursor-pointer min-h-[40px] transition-colors"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-charcoal hover:bg-linen cursor-pointer min-h-[44px] transition-colors"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           Edit trip
@@ -49,6 +49,7 @@ export function ContactStep({
       <Field id="guest-name" label="Your Name" required error={errors.name}>
         <Input
           id="guest-name"
+          name="name"
           type="text"
           autoComplete="name"
           placeholder="e.g. Sarah Miller"
@@ -58,7 +59,7 @@ export function ContactStep({
         />
       </Field>
 
-      <div className="rounded-xl border border-border bg-paper-deep/55 p-3.5 space-y-3">
+      <div className="rounded-md border border-border bg-linen/55 p-3.5 space-y-3">
         <p className="text-xs font-medium text-ink-muted">
           Add your WhatsApp number or email (at least one is required):
         </p>
@@ -71,8 +72,11 @@ export function ContactStep({
           >
             <Input
               id="guest-phone"
+              name="phone"
               type="tel"
+              inputMode="tel"
               autoComplete="tel"
+              spellCheck={false}
               placeholder="e.g. +61 412 345 678"
               value={value.phone}
               hasError={Boolean(errors.phone)}
@@ -83,8 +87,11 @@ export function ContactStep({
           <Field id="guest-email" label="Email Address" error={errors.email}>
             <Input
               id="guest-email"
+              name="email"
               type="email"
+              inputMode="email"
               autoComplete="email"
+              spellCheck={false}
               placeholder="e.g. sarah@example.com"
               value={value.email}
               hasError={Boolean(errors.email)}
@@ -107,7 +114,7 @@ export function ContactStep({
       />
 
       <p className="flex items-center gap-1.5 text-xs text-ink-muted">
-        <Lock className="h-3.5 w-3.5 shrink-0 text-segara" />
+        <Lock className="h-3.5 w-3.5 shrink-0 text-forest" aria-hidden="true" />
         <span>We only use your details to reply to your inquiry.</span>
       </p>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { Check, Copy, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
@@ -105,7 +105,7 @@ export function WhatsAppActions({
         >
           <AnimatePresence mode="wait" initial={false}>
             {copied ? (
-              <motion.span
+              <m.span
                 key="copied"
                 initial={{ opacity: 0, y: prefersReduced ? 0 : 4 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -115,9 +115,9 @@ export function WhatsAppActions({
               >
                 <Check className="h-4 w-4" aria-hidden="true" />
                 <span>Copied to Clipboard</span>
-              </motion.span>
+              </m.span>
             ) : (
-              <motion.span
+              <m.span
                 key="copy"
                 initial={{ opacity: 0, y: prefersReduced ? 0 : 4 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -127,7 +127,7 @@ export function WhatsAppActions({
               >
                 <Copy className="h-4 w-4" aria-hidden="true" />
                 <span>Copy Message</span>
-              </motion.span>
+              </m.span>
             )}
           </AnimatePresence>
         </Button>
