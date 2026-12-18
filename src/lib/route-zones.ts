@@ -23,9 +23,9 @@ export const REGION_SHORT_LABELS: Record<Region, string> = {
 };
 
 export const ZONE_ADJACENCY: Record<Region, Region[]> = {
-  ubud: ["highlands", "east", "west"],
+  ubud: ["highlands", "west"],
   highlands: ["ubud", "east", "north"],
-  east: ["ubud", "highlands"],
+  east: ["highlands"],
   north: ["highlands", "west"],
   west: ["ubud", "north", "south"],
   south: ["west"],
@@ -40,6 +40,35 @@ export interface RouteAnalysis {
   message: string;
   suggestFullDay: boolean;
   hasTooManyStops: boolean;
+  isFarApart: boolean;
+  isBlockedSingleDay: boolean;
+  recommendedDays: number;
+}
+
+export function evaluateSingleDayCandidate(
+  currentRegions: Region[],
+  candidateRegion: Region
+): { isFar: boolean; recommendedDays: number; regions: Region[] } {
+  const uniqueCurrent = Array.from(new Set(currentRegions));
+  if (uniqueCurrent.length === 0 || uniqueCurrent.includes(candidateRegion)) {
+    const regions =
+      uniqueCurrent.length === 0 ? [candidateRegion] : uniqueCurrent;
+    return { isFar: false, recommendedDays: 1, regions };
+  }
+
+  const nextRegions = Array.from(new Set([...uniqueCurrent, candidateRegion]));
+  if (nextRegions.length === 2) {
+    const [a, b] = nextRegions;
+    if (ZONE_ADJACENCY[a].includes(b)) {
+      return { isFar: false, recommendedDays: 1, regions: nextRegions };
+    }
+  }
+
+  return {
+    isFar: true,
+    recommendedDays: Math.min(14, Math.max(2, nextRegions.length)),
+    regions: nextRegions,
+  };
 }
 
 export function analyzeRoute(
@@ -63,6 +92,9 @@ export function analyzeRoute(
         "Tap any spots on your Bali wishlist to see how smoothly they fit together on the road.",
       suggestFullDay: false,
       hasTooManyStops: false,
+      isFarApart: false,
+      isBlockedSingleDay: false,
+      recommendedDays: 1,
     };
   }
 
@@ -74,10 +106,13 @@ export function analyzeRoute(
         ? "More than 5 stops in one day"
         : "Great single-day flow",
       message: hasTooManyStops
-        ? `You picked ${stopCount} stops in ${ZONE_LABELS[zones[0]]}. Most relaxed days fit up to 5 stops cleanly, or Wayan can advise what timing works.`
+        ? `You picked ${stopCount} stops in ${ZONE_LABELS[zones[0]]}. Most relaxed days fit up to 5 stops cleanly, or split into 2 days for a slower pace.`
         : `All selected spots are in ${ZONE_LABELS[zones[0]]}, keeping driving time short and relaxed.`,
       suggestFullDay: false,
       hasTooManyStops,
+      isFarApart: false,
+      isBlockedSingleDay: false,
+      recommendedDays: 1,
     };
   }
 
@@ -100,21 +135,30 @@ export function analyzeRoute(
             : `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} pair well on a Full-Day loop with Wayan.`,
         suggestFullDay,
         hasTooManyStops,
+        isFarApart: false,
+        isBlockedSingleDay: false,
+        recommendedDays: 1,
       };
     }
   }
 
+  const recommendedDays = Math.min(14, Math.max(2, zones.length));
+  const isBlockedSingleDay = opts.tripType === "single";
+
   return {
     level: "spread",
     zones,
-    title: "Covers far-apart regions",
+    title: isBlockedSingleDay
+      ? "Too far apart for a 1-day tour"
+      : "Multi-day route across Bali regions",
     message:
       opts.tripType === "multi"
         ? "These spots span distinct Bali regions. Group nearby areas into separate days so you spend less time in traffic."
-        : hasTooManyStops
-          ? `This day mixes distant regions with ${stopCount} stops. Consider splitting into a Multi-Day plan or trimmed single-day route with Wayan.`
-          : "These spots mix distant Bali regions. Wayan can advise on real driving time or help split them across a Multi-Day itinerary.",
-    suggestFullDay: opts.tripType === "single" && opts.duration === "half",
+        : "Combining far-apart Bali regions in one day (like Ubud with East or North Bali) means hours in heavy traffic, rushed stops, and a higher quote for distance and petrol. Switch to Multi-Day to continue.",
+    suggestFullDay: false,
     hasTooManyStops,
+    isFarApart: true,
+    isBlockedSingleDay,
+    recommendedDays,
   };
 }

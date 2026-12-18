@@ -54,10 +54,8 @@ export function WayanIntro() {
               person on WhatsApp, same driver waiting at your hotel lobby.&rdquo;
             </blockquote>
 
-            <div className="max-w-[65ch] space-y-3 text-base leading-relaxed text-ink-muted">
-              {guideFleet.homeStory.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <div className="max-w-[65ch] text-base leading-relaxed text-ink-muted">
+              <p>{guideFleet.homeStory[0]}</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border pt-5">

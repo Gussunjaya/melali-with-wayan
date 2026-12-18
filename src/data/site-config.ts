@@ -43,3 +43,16 @@ export const AIRPORT_HARBOR_ISLANDS = [
   "Nusa Lembongan",
   "Gili Islands",
 ] as const;
+
+export const TRANSFER_POPULAR_PLACES = [
+  "Sanur Fast Boat Harbor",
+  "Padangbai Harbor",
+  "Serangan Harbor",
+  "Ngurah Rai Airport (DPS)",
+  "Ubud Center (Hotel / Villa)",
+  "Seminyak Beach Area",
+  "Canggu / Berawa",
+  "Uluwatu Cliff Area",
+  "Jimbaran Bay Seafood / Resort",
+  "Nusa Dua Resort Area",
+] as const;

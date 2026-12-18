@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Check, Clock, Plus, X } from "lucide-react";
+import { AlertTriangle, CalendarRange, Check, Clock, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { useRef } from "react";
 import { useDialogFocusTrap } from "@/components/interactive/tour-dossier/useDialogFocusTrap";
@@ -12,6 +12,8 @@ import { ZONE_LABELS } from "@/lib/route-zones";
 export interface DestinationDetailModalProps {
   destination: CustomDestination | null;
   selected: boolean;
+  farDaysRecommended?: number | null;
+  onAutoSplitAndAdd?: (recommendedDays: number, destId: string) => void;
   onToggle: (id: string) => void;
   onClose: () => void;
 }
@@ -19,6 +21,8 @@ export interface DestinationDetailModalProps {
 export function DestinationDetailModal({
   destination,
   selected,
+  farDaysRecommended,
+  onAutoSplitAndAdd,
   onToggle,
   onClose,
 }: DestinationDetailModalProps) {
@@ -27,6 +31,12 @@ export function DestinationDetailModal({
   const prefersReduced = useReducedMotion();
 
   useDialogFocusTrap(Boolean(destination), dialogRef, onClose, closeBtnRef);
+
+  const isFarSingleDay =
+    Boolean(destination) &&
+    !selected &&
+    typeof farDaysRecommended === "number" &&
+    farDaysRecommended >= 2;
 
   return (
     <AnimatePresence>
@@ -97,7 +107,10 @@ export function DestinationDetailModal({
               </div>
 
               <div className="flex items-center gap-2 text-xs text-ink-muted border-y border-border/70 py-2.5">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-forest" aria-hidden="true" />
+                <Clock
+                  className="h-3.5 w-3.5 shrink-0 text-forest"
+                  aria-hidden="true"
+                />
                 <span>
                   Typical visit: ~{destination.hours} hrs at stop. Driving time
                   depends on Bali traffic.
@@ -108,7 +121,25 @@ export function DestinationDetailModal({
                 {destination.description}
               </p>
 
-              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-2">
+              {isFarSingleDay ? (
+                <div
+                  role="alert"
+                  className="flex items-start gap-2.5 rounded-md border border-terracotta/40 bg-terracotta/10 p-3 text-xs leading-relaxed text-charcoal"
+                >
+                  <AlertTriangle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-terracotta"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    This stop is in a far-apart region from your current 1-day
+                    stops. Adding it will switch your plan to{" "}
+                    <strong>{farDaysRecommended} days</strong> to avoid heavy
+                    driving and higher distance/fuel cost.
+                  </span>
+                </div>
+              ) : null}
+
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={onClose}
@@ -117,28 +148,43 @@ export function DestinationDetailModal({
                   Close
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => onToggle(destination.id)}
-                  aria-pressed={selected}
-                  className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2 text-sm font-semibold cursor-pointer transition-colors ${
-                    selected
-                      ? "border border-segara bg-segara/12 text-segara hover:bg-segara/20"
-                      : "bg-forest text-white hover:bg-forest-dark"
-                  }`}
-                >
-                  {selected ? (
-                    <>
-                      <Check className="h-4 w-4" aria-hidden="true" />
-                      <span>Selected (Remove from Route)</span>
-                    </>
-                  ) : (
-                    <>
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                      <span>Add to My Route</span>
-                    </>
-                  )}
-                </button>
+                {isFarSingleDay && onAutoSplitAndAdd && farDaysRecommended ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onAutoSplitAndAdd(farDaysRecommended, destination.id)
+                    }
+                    className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-forest px-5 py-2 text-sm font-semibold text-white hover:bg-forest-dark cursor-pointer transition-colors"
+                  >
+                    <CalendarRange className="h-4 w-4" aria-hidden="true" />
+                    <span>
+                      Auto-Split into {farDaysRecommended} Days &amp; Add
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onToggle(destination.id)}
+                    aria-pressed={selected}
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md px-5 py-2 text-sm font-semibold cursor-pointer transition-colors ${
+                      selected
+                        ? "border border-segara bg-segara/12 text-segara hover:bg-segara/20"
+                        : "bg-forest text-white hover:bg-forest-dark"
+                    }`}
+                  >
+                    {selected ? (
+                      <>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                        <span>Selected (Remove from Route)</span>
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-4 w-4" aria-hidden="true" />
+                        <span>Add to My Route</span>
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
             </div>
           </m.div>

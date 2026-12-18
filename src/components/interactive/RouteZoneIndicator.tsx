@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
-import { Compass, Route, Sparkles } from "lucide-react";
+import { CalendarRange, Compass, Route, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import type { RouteZone } from "@/data/types";
 import { ZONE_LABELS, type RouteAnalysis } from "@/lib/route-zones";
@@ -12,6 +12,7 @@ export interface RouteZoneIndicatorProps {
   zoneCounts?: Partial<Record<RouteZone, number>>;
   onZoneSelect?: (zone: RouteZone) => void;
   onSwitchToFullDay?: () => void;
+  onAutoSplitMultiDay?: (recommendedDays: number) => void;
 }
 
 const STYLE_BY_LEVEL = {
@@ -42,6 +43,7 @@ export function RouteZoneIndicator({
   zoneCounts,
   onZoneSelect,
   onSwitchToFullDay,
+  onAutoSplitMultiDay,
 }: RouteZoneIndicatorProps) {
   const style = STYLE_BY_LEVEL[analysis.level];
   const Icon = style.Icon;
@@ -94,7 +96,20 @@ export function RouteZoneIndicator({
             </m.div>
           </AnimatePresence>
 
-          {analysis.suggestFullDay && onSwitchToFullDay ? (
+          {analysis.isBlockedSingleDay && onAutoSplitMultiDay ? (
+            <div className="pt-1">
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => onAutoSplitMultiDay(analysis.recommendedDays)}
+              >
+                <CalendarRange className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  Auto-Configure {analysis.recommendedDays}-Day Trip
+                </span>
+              </Button>
+            </div>
+          ) : analysis.suggestFullDay && onSwitchToFullDay ? (
             <div className="pt-1">
               <Button
                 variant="outline"

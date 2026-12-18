@@ -28,6 +28,7 @@ import { evaluateDayTourCapacity } from "@/lib/fleet-capacity";
 import { focusFirstFieldError } from "@/lib/focus-error";
 import {
   analyzeRoute,
+  evaluateSingleDayCandidate,
   REGION_SHORT_LABELS,
   ZONE_LABELS,
 } from "@/lib/route-zones";
@@ -40,6 +41,7 @@ import { buildCustomTourMessage, DURATION_LABELS } from "@/lib/whatsapp";
 import { CapacityAdvisory } from "./CapacityAdvisory";
 import type { ContactStepValue } from "./ContactStep";
 import { DestinationDetailModal } from "./custom-tour/DestinationDetailModal";
+import { FarRouteAlertModal } from "./custom-tour/FarRouteAlertModal";
 import { SelectedStopsPanel } from "./custom-tour/SelectedStopsPanel";
 import { InquiryWizard } from "./InquiryWizard";
 import { LiveWhatsAppPreview } from "./LiveWhatsAppPreview";
@@ -140,6 +142,9 @@ export function CustomTourBuilder() {
   const [mobilePreviewOpen, setMobilePreviewOpen] = useState(false);
   const [previewDestination, setPreviewDestination] =
     useState<CustomDestination | null>(null);
+  const [pendingFarDestination, setPendingFarDestination] =
+    useState<CustomDestination | null>(null);
+  const [autoConfigNotice, setAutoConfigNotice] = useState<string | null>(null);
   const [submitZoneVisible, setSubmitZoneVisible] = useState(false);
   const [loadedFromTourTitle, setLoadedFromTourTitle] = useState<string | null>(
     null
@@ -287,11 +292,82 @@ export function CustomTourBuilder() {
     ]
   );
 
-  const toggleDestination = (id: string) => {
-    const nextIds = selectedIds.includes(id)
-      ? selectedIds.filter((item) => item !== id)
-      : [...selectedIds, id];
+  const handleAutoSplitMultiDay = (
+    targetDays: number,
+    extraDestId?: string
+  ) => {
+    const nextIds =
+      extraDestId && !selectedIds.includes(extraDestId)
+        ? [...selectedIds, extraDestId]
+        : [...selectedIds];
+    const destMap = new Map(customDestinations.map((d) => [d.id, d]));
+    const nextDests = nextIds
+      .map((item) => destMap.get(item))
+      .filter((d): d is CustomDestination => Boolean(d));
+    const finalDays = Math.min(14, Math.max(2, targetDays));
+    setTripType("multi");
+    setDays(finalDays);
     setSelectedIds(nextIds);
+    setDayById(autoGroupStopsByRegion(nextDests, finalDays));
+    setPendingFarDestination(null);
+    setPreviewDestination(null);
+    setAutoConfigNotice(
+      `Auto-configured as a ${finalDays}-day trip grouped by Bali region.`
+    );
+    if (attempted1) {
+      validateStep1({
+        tripType: "multi",
+        days: finalDays,
+        selectedIds: nextIds,
+      });
+    }
+  };
+
+  const toggleDestination = (id: string) => {
+    const alreadySelected = selectedIds.includes(id);
+    if (alreadySelected) {
+      const nextIds = selectedIds.filter((item) => item !== id);
+      setSelectedIds(nextIds);
+      if (attempted1) {
+        validateStep1({ selectedIds: nextIds });
+      }
+      return;
+    }
+
+    const dest = customDestinations.find((item) => item.id === id);
+    if (!dest) return;
+
+    if (tripType === "single" && selectedDestinations.length > 0) {
+      const candidate = evaluateSingleDayCandidate(
+        selectedDestinations.map((d) => d.region),
+        dest.region
+      );
+      if (candidate.isFar) {
+        setPreviewDestination(null);
+        setPendingFarDestination(dest);
+        return;
+      }
+    }
+
+    const nextIds = [...selectedIds, id];
+    setSelectedIds(nextIds);
+
+    if (tripType === "multi") {
+      const destMap = new Map(customDestinations.map((d) => [d.id, d]));
+      const nextDests = nextIds
+        .map((item) => destMap.get(item))
+        .filter((d): d is CustomDestination => Boolean(d));
+      const uniqueZones = Array.from(new Set(nextDests.map((d) => d.region)));
+      if (uniqueZones.length > days) {
+        const bumpedDays = Math.min(14, uniqueZones.length);
+        setDays(bumpedDays);
+        setDayById(autoGroupStopsByRegion(nextDests, bumpedDays));
+        setAutoConfigNotice(
+          `Adjusted to ${bumpedDays} consecutive days to fit ${uniqueZones.length} Bali regions cleanly.`
+        );
+      }
+    }
+
     if (attempted1) {
       validateStep1({ selectedIds: nextIds });
     }
@@ -408,11 +484,22 @@ export function CustomTourBuilder() {
   const handleNext = () => {
     setAttempted1(true);
     const { ok, errors } = validateStep1();
-    if (ok) {
-      setStep(2);
-    } else {
+    if (!ok) {
       focusFirstFieldError(errors, STEP1_FIELD_IDS);
+      return;
     }
+    if (routeAnalysis.isBlockedSingleDay) {
+      setStep1Errors((prev) => ({
+        ...prev,
+        destinations:
+          "Selected regions are too far apart for a 1-day trip. Click Auto-Configure Multi-Day or keep stops in nearby regions.",
+      }));
+      document
+        .querySelector('[data-route-level="spread"]')
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setStep(2);
   };
 
   const validateAndPrepare = () => {
@@ -474,6 +561,24 @@ export function CustomTourBuilder() {
                       type="button"
                       aria-label="Dismiss loaded route notice"
                       onClick={() => setLoadedFromTourTitle(null)}
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:text-charcoal cursor-pointer"
+                    >
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                ) : null}
+
+                {autoConfigNotice ? (
+                  <div
+                    role="status"
+                    data-auto-config-notice
+                    className="flex items-center justify-between gap-3 rounded-md border border-forest/35 bg-forest/8 px-4 py-3 text-xs sm:text-sm text-charcoal"
+                  >
+                    <p>{autoConfigNotice}</p>
+                    <button
+                      type="button"
+                      aria-label="Dismiss auto-configure notice"
+                      onClick={() => setAutoConfigNotice(null)}
                       className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-ink-muted hover:text-charcoal cursor-pointer"
                     >
                       <X className="h-4 w-4" aria-hidden="true" />
@@ -667,6 +772,9 @@ export function CustomTourBuilder() {
                   zoneCounts={zoneCounts}
                   onZoneSelect={handleZoneSelect}
                   onSwitchToFullDay={() => setDuration("full")}
+                  onAutoSplitMultiDay={(recDays) =>
+                    handleAutoSplitMultiDay(recDays)
+                  }
                 />
 
                 <div
@@ -924,6 +1032,16 @@ export function CustomTourBuilder() {
                             <div className="grid gap-2.5 sm:grid-cols-2">
                             {items.map((dest) => {
                               const selected = selectedIds.includes(dest.id);
+                              const farCheck =
+                                !selected &&
+                                tripType === "single" &&
+                                selectedDestinations.length > 0
+                                  ? evaluateSingleDayCandidate(
+                                      selectedDestinations.map((d) => d.region),
+                                      dest.region
+                                    )
+                                  : null;
+                              const isFarFor1Day = Boolean(farCheck?.isFar);
                               return (
                                 <div
                                   key={dest.id}
@@ -931,7 +1049,9 @@ export function CustomTourBuilder() {
                                   className={`flex min-w-0 overflow-hidden items-stretch rounded-md border transition-colors ${
                                     selected
                                       ? "border-segara bg-segara/8 shadow-xs"
-                                      : "border-border bg-surface hover:bg-paper-deep/55"
+                                      : isFarFor1Day
+                                        ? "border-terracotta/40 bg-terracotta/5 hover:bg-terracotta/10"
+                                        : "border-border bg-surface hover:bg-paper-deep/55"
                                   }`}
                                 >
                                   <button
@@ -957,6 +1077,11 @@ export function CustomTourBuilder() {
                                       </span>
                                       <span className="block text-[11px] text-ink-muted capitalize">
                                         {dest.kind} / ~{dest.hours} hrs
+                                        {isFarFor1Day ? (
+                                          <span className="ml-1.5 font-semibold normal-case text-terracotta">
+                                            · Far for 1 day (2+ days)
+                                          </span>
+                                        ) : null}
                                       </span>
                                       <span className="block truncate text-xs text-ink-muted/90">
                                         {dest.description}
@@ -1144,8 +1269,49 @@ export function CustomTourBuilder() {
             ? selectedIds.includes(previewDestination.id)
             : false
         }
+        farDaysRecommended={
+          previewDestination &&
+          tripType === "single" &&
+          selectedDestinations.length > 0 &&
+          !selectedIds.includes(previewDestination.id)
+            ? evaluateSingleDayCandidate(
+                selectedDestinations.map((d) => d.region),
+                previewDestination.region
+              ).isFar
+              ? evaluateSingleDayCandidate(
+                  selectedDestinations.map((d) => d.region),
+                  previewDestination.region
+                ).recommendedDays
+              : null
+            : null
+        }
+        onAutoSplitAndAdd={(recDays, destId) =>
+          handleAutoSplitMultiDay(recDays, destId)
+        }
         onToggle={toggleDestination}
         onClose={() => setPreviewDestination(null)}
+      />
+
+      <FarRouteAlertModal
+        destination={pendingFarDestination}
+        currentRegions={selectedDestinations.map((d) => d.region)}
+        recommendedDays={
+          pendingFarDestination
+            ? evaluateSingleDayCandidate(
+                selectedDestinations.map((d) => d.region),
+                pendingFarDestination.region
+              ).recommendedDays
+            : 2
+        }
+        onAutoConfigureMultiDay={() => {
+          if (!pendingFarDestination) return;
+          const rec = evaluateSingleDayCandidate(
+            selectedDestinations.map((d) => d.region),
+            pendingFarDestination.region
+          ).recommendedDays;
+          handleAutoSplitMultiDay(rec, pendingFarDestination.id);
+        }}
+        onCancel={() => setPendingFarDestination(null)}
       />
 
       <AnimatePresence>

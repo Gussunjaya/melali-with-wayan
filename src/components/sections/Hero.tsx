@@ -51,9 +51,9 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-base sm:text-lg leading-relaxed text-ivory/90">
-            Chat straight with Wayan in Ubud. No middlemen, no surprise shopping
-            stops, and honest local route tips in a cool air-conditioned Suzuki
-            APV.
+            Skip tourist traps and middlemen. Ride straight with Wayan in a
+            cool, private Suzuki APV with honest local tips and pay only after
+            your trip.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
@@ -94,21 +94,21 @@ export function Hero() {
 
         <div className="grid gap-4 border-t border-white/20 pt-4 sm:pt-5 text-xs sm:grid-cols-3 sm:gap-8">
           <div>
-            <p className="uppercase tracking-[0.14em] text-ivory/65">Vehicle</p>
+            <p className="uppercase tracking-[0.14em] text-ivory/65">Private Car</p>
             <p className="mt-0.5 font-medium text-ivory/95">
-              Private Suzuki APV, dual AC &amp; cold water
+              Clean Suzuki APV, cold AC &amp; free water
             </p>
           </div>
           <div>
-            <p className="uppercase tracking-[0.14em] text-ivory/65">Booking</p>
+            <p className="uppercase tracking-[0.14em] text-ivory/65">No Deposit</p>
             <p className="mt-0.5 font-medium text-ivory/95">
-              Direct WhatsApp quote before you commit
+              Ask Wayan for a quote on WhatsApp first
             </p>
           </div>
           <div>
-            <p className="uppercase tracking-[0.14em] text-ivory/65">Payment</p>
+            <p className="uppercase tracking-[0.14em] text-ivory/65">Flexible Pay</p>
             <p className="mt-0.5 font-medium text-ivory/95">
-              Cash (IDR or foreign) or bank transfer after chat
+              Pay cash or bank transfer after your ride
             </p>
           </div>
         </div>

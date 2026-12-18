@@ -11,12 +11,11 @@ export function QuickEntry() {
             <div className="flex flex-col justify-between gap-5 lg:col-span-7 lg:pr-10">
               <div className="space-y-2.5">
                 <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-charcoal">
-                  Want to choose your own places?
+                  Want a custom Bali route?
                 </h2>
                 <p className="max-w-lg text-sm sm:text-base leading-relaxed text-ink-muted">
-                  Pick your favorite Bali spots for 1 day or a multi-day trip (2
-                  to 14 days), see if they fit together smoothly, and send your
-                  list to Wayan.
+                  Pick your own spots for 1 day or 2 to 14 days. Our route check
+                  keeps driving smooth before you ask Wayan for a quote.
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-between gap-4">
@@ -40,12 +39,11 @@ export function QuickEntry() {
             <div className="flex flex-col justify-between gap-5 border-t border-border pt-7 lg:border-t-0 lg:pt-0 lg:col-span-5 lg:pl-10">
               <div className="space-y-2.5">
                 <h2 className="font-display text-2xl sm:text-3xl font-semibold leading-tight text-charcoal">
-                  Flying into Bali Airport (DPS)?
+                  Need a direct Bali transfer?
                 </h2>
                 <p className="text-sm sm:text-base leading-relaxed text-ink-muted">
-                  Book a private pickup or drop-off between DPS Airport and your
-                  hotel in Ubud, Canggu, Seminyak, Sanur, Uluwatu, or harbor
-                  boats.
+                  Easy private rides between DPS Airport, hotels, villas, boat
+                  harbors, beaches, or any two spots in Bali.
                 </p>
               </div>
               <div>
@@ -54,7 +52,7 @@ export function QuickEntry() {
                   prefetch={false}
                   className="group inline-flex min-h-[46px] items-center justify-center gap-2 rounded-md bg-forest px-5 py-2.5 text-sm sm:text-base font-semibold text-white hover:bg-forest-dark hover:-translate-y-[1px] transition-[background-color,transform] duration-200"
                 >
-                  <span>Plan Airport Transfer</span>
+                  <span>Book Airport or Point-to-Point Transfer</span>
                   <ArrowUpRight
                     className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     aria-hidden="true"

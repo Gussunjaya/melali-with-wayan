@@ -76,7 +76,7 @@ describe("whatsapp message builders", () => {
     expect(multi).toContain("Duration: Flexible / Ask Wayan");
   });
 
-  it("builds airport transfer message omitting Flight line when empty", () => {
+  it("builds airport and point-to-point transfer messages cleanly", () => {
     const withFlight = buildAirportTransferMessage({
       guestName: "Anja",
       direction: "pickup",
@@ -88,8 +88,11 @@ describe("whatsapp message builders", () => {
       luggage: 4,
       notes: "",
     });
-    expect(withFlight).toContain("Service: Airport Pickup (DPS -> Hotel)");
+    expect(withFlight).toContain(
+      "Service: Airport Pickup (DPS -> Bali Location)"
+    );
     expect(withFlight).toContain("Flight: GA 404");
+    expect(withFlight).toContain("Drop-off Location: Ubud");
     expect(withFlight).toContain("Guests: 3");
     expect(withFlight).toContain("Luggage: 4");
     expect(
@@ -108,8 +111,35 @@ describe("whatsapp message builders", () => {
       luggage: 2,
       notes: "",
     });
-    expect(withoutFlight).toContain("Service: Airport Drop-off (Hotel -> DPS)");
+    expect(withoutFlight).toContain(
+      "Service: Airport Drop-off (Bali Location -> DPS)"
+    );
+    expect(withoutFlight).toContain("Pickup Location: Canggu");
     expect(withoutFlight).not.toContain("Flight:");
+
+    const pointToPoint = buildAirportTransferMessage({
+      guestName: "Marco",
+      direction: "point-to-point",
+      date: "2026-12-26",
+      time: "11:00",
+      flightNumber: "GA 404",
+      hotelArea: "Ubud Center",
+      dropoffLocation: "Sanur Fast Boat Harbor",
+      pax: 2,
+      luggage: 3,
+      notes: "",
+    });
+    expect(pointToPoint).toContain(
+      "Service: Point-to-Point Transfer (Bali Location -> Location)"
+    );
+    expect(pointToPoint).toContain("Pickup From: Ubud Center");
+    expect(pointToPoint).toContain("Drop-off To: Sanur Fast Boat Harbor");
+    expect(pointToPoint).not.toContain("Flight:");
+    expect(
+      pointToPoint.endsWith(
+        "Could you please share your quote for this private transfer?"
+      )
+    ).toBe(true);
   });
 
   it("builds general contact message cleanly", () => {
