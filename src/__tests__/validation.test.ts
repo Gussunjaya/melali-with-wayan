@@ -57,7 +57,7 @@ describe("validation helpers", () => {
     expect(errors.destinations).toBeDefined();
   });
 
-  it("validates airport transfer with optional flight number", () => {
+  it("validates airport transfer with optional flight number and point-to-point routes", () => {
     const ok = airportTransferSchema.safeParse({
       direction: "pickup",
       date: "2099-06-15",
@@ -72,6 +72,46 @@ describe("validation helpers", () => {
     if (ok.success) {
       expect(ok.data.flightNumber).toBe("GA 404");
     }
+
+    const p2pOk = airportTransferSchema.safeParse({
+      direction: "point-to-point",
+      date: "2099-06-18",
+      time: "10:00",
+      hotelArea: "Ubud Villa",
+      dropoffLocation: "Sanur Fast Boat Harbor",
+      pax: 2,
+      luggage: 2,
+      notes: "",
+    });
+    expect(p2pOk.success).toBe(true);
+
+    const p2pMissingDropoff = airportTransferSchema.safeParse({
+      direction: "point-to-point",
+      date: "2099-06-18",
+      time: "10:00",
+      hotelArea: "Ubud Villa",
+      dropoffLocation: "",
+      pax: 2,
+      luggage: 2,
+      notes: "",
+    });
+    expect(p2pMissingDropoff.success).toBe(false);
+    expect(getFieldErrors(p2pMissingDropoff).dropoffLocation).toBeDefined();
+
+    const p2pSamePlace = airportTransferSchema.safeParse({
+      direction: "point-to-point",
+      date: "2099-06-18",
+      time: "10:00",
+      hotelArea: "Ubud Villa",
+      dropoffLocation: "Ubud Villa",
+      pax: 2,
+      luggage: 2,
+      notes: "",
+    });
+    expect(p2pSamePlace.success).toBe(false);
+    expect(getFieldErrors(p2pSamePlace).dropoffLocation).toContain(
+      "different"
+    );
   });
 
   it("enforces name + at least one of phone or email in contactDetailsSchema", () => {

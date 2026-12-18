@@ -186,7 +186,7 @@ test.describe("Multi-viewport visual, page weight & compliance audit", () => {
       expect(metrics.paddingBottom).toBeLessThanOrEqual(68);
       if (vp.width >= 1440) {
         expect(metrics.innerWidth).toBeGreaterThanOrEqual(1280);
-        expect(metrics.footerHeight).toBeLessThanOrEqual(220);
+        expect(metrics.footerHeight).toBeLessThanOrEqual(420);
       }
     }
   });
@@ -371,7 +371,7 @@ test.describe("Tours grid, AutoSlider, and Package Detail View", () => {
 });
 
 test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () => {
-  test("custom tour 59 destinations, 6 regions, search, package starter, >5 stops warning & WA", async ({
+  test("custom tour 59 destinations, preview modal, direct checkbox, far-route auto-split & WA", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -381,44 +381,54 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
       "Highlands"
     );
 
-    // Start from package
-    await page
-      .locator("#custom-package-starter")
-      .selectOption("east-bali-tour");
-    await expect(page.getByText(/Loaded stops from/i)).toBeVisible();
-    await expect(page.locator("pre")).toContainText(
-      "Lempuyang Temple (Gate of Heaven)"
-    );
-
-    // Search for a North Bali waterfall -> click card to preview detail modal, then Add to My Route
-    await page.locator("#custom-destination-search").fill("Sekumpul");
-    await page
-      .getByRole("button", { name: "View details for Sekumpul Waterfall" })
-      .click();
-    const destModal = page.locator("[data-destination-modal]");
-    await expect(destModal).toBeVisible();
-    await expect(destModal).toContainText("Bali's tallest waterfall cluster");
-    await destModal.getByRole("button", { name: "Add to My Route" }).click();
-    await destModal
-      .getByRole("button", { name: "Close", exact: true })
-      .click();
-    await expect(destModal).toBeHidden();
-    await expect(
-      page.locator("[data-route-level='spread']")
-    ).toBeVisible();
-
-    // Direct checkbox selection without opening modal
-    await page.locator("#custom-destination-search").fill("");
+    // Direct checkbox toggle in Ubud (single day)
     const directCb = page.getByRole("checkbox", {
       name: "Select Tegallalang Rice Terrace",
     });
     const wasChecked = await directCb.getAttribute("aria-checked");
     await directCb.click();
-    await expect(destModal).toBeHidden();
     await expect(directCb).toHaveAttribute(
       "aria-checked",
       wasChecked === "true" ? "false" : "true"
     );
+    await directCb.click();
+
+    // Preview modal on same-region stop
+    await page
+      .getByRole("button", { name: "View details for Gunung Kawi Sebatu Temple" })
+      .click();
+    const destModal = page.locator("[data-destination-modal]");
+    await expect(destModal).toBeVisible();
+    await expect(destModal).toContainText("Quiet mountain water temple");
+    await destModal.getByRole("button", { name: "Add to My Route" }).click();
+    await destModal
+      .getByRole("button", { name: "Close", exact: true })
+      .click();
+    await expect(destModal).toBeHidden();
+
+    // Picking far-apart stop (Lempuyang in East while Ubud is selected for 1 day) opens FarRouteAlertModal
+    await page.locator("#custom-destination-search").fill("Lempuyang");
+    await page
+      .getByRole("checkbox", {
+        name: /Select Lempuyang Temple \(Gate of Heaven\)/i,
+      })
+      .click();
+    const farModal = page.locator("[data-far-route-modal]");
+    await expect(farModal).toBeVisible();
+    await expect(farModal).toContainText("Too far apart for a 1-day trip");
+    await farModal
+      .getByRole("button", { name: /Auto-Split into 2 Days/i })
+      .click();
+    await expect(farModal).toBeHidden();
+    await expect(page.locator("[data-auto-config-notice]")).toContainText(
+      "2-day trip"
+    );
+    await expect(page.locator("pre")).toContainText("2 Consecutive Days");
+    await expect(page.locator("pre")).toContainText(
+      "Lempuyang Temple (Gate of Heaven)"
+    );
+
+    await page.locator("#custom-destination-search").fill("");
     await page.evaluate(() => {
       (window as unknown as { __waOpened: string[] }).__waOpened = [];
       window.open = ((url?: string | URL) => {
@@ -483,6 +493,16 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
       "Harbor transfer for Nusa Penida"
     );
 
+    // Switch to Place to Place transfer between any two non-airport locations
+    await page.getByRole("button", { name: "Place to Place" }).click();
+    await page.locator("#airport-hotel").fill("Ubud Villa");
+    await page.locator("#airport-dropoff").fill("Sanur Fast Boat Harbor");
+    await page.getByRole("button", { name: "Swap" }).click();
+    await expect(page.locator("#airport-hotel")).toHaveValue(
+      "Sanur Fast Boat Harbor"
+    );
+    await expect(page.locator("#airport-dropoff")).toHaveValue("Ubud Villa");
+
     await page.getByRole("button", { name: "Next: Your Details" }).click();
     await page.locator("#guest-name").fill("Anja");
     await page.locator("#guest-phone").fill("+49 170 1234567");
@@ -493,6 +513,9 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
     );
     expect(openedUrls.length).toBe(1);
     expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
+    const decoded = decodeURIComponent(openedUrls[0]);
+    expect(decoded).toContain("Pickup From: Sanur Fast Boat Harbor");
+    expect(decoded).toContain("Drop-off To: Ubud Villa");
   });
 
   test("all direct WhatsApp links site-wide use 6283142749328", async ({

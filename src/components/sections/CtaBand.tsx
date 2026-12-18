@@ -12,8 +12,8 @@ export interface CtaBandProps {
 }
 
 export function CtaBand({
-  title = "Ready to plan your Bali trip?",
-  subtitle = "Send your dates or questions on WhatsApp. No online card payment needed. Agree on the price in chat and pay Wayan in cash or bank transfer.",
+  title = "Plan your Bali trip with Wayan today",
+  subtitle = "Zero deposit to ask. Send your dates on WhatsApp, get a clear car quote, and pay only in cash or bank transfer after your trip.",
 }: CtaBandProps) {
   const waUrl = buildWhatsAppUrl(
     siteConfig.whatsappNumber,

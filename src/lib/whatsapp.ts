@@ -7,8 +7,9 @@ export const DURATION_LABELS: Record<DurationPreference, string> = {
 };
 
 export const DIRECTION_LABELS: Record<TransferDirection, string> = {
-  pickup: "Airport Pickup (DPS -> Hotel)",
-  dropoff: "Airport Drop-off (Hotel -> DPS)",
+  pickup: "Airport Pickup (DPS -> Bali Location)",
+  dropoff: "Airport Drop-off (Bali Location -> DPS)",
+  "point-to-point": "Point-to-Point Transfer (Bali Location -> Location)",
 };
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] as const;
@@ -181,6 +182,7 @@ export interface AirportTransferMessageInput {
   time: string;
   flightNumber?: string;
   hotelArea: string;
+  dropoffLocation?: string;
   pax: number;
   luggage: number;
   notes?: string;
@@ -196,22 +198,35 @@ export function buildAirportTransferMessage(
     `Date: ${input.date ? formatDisplayDate(input.date) : "To be decided"}`,
     `Time: ${input.time || "To be confirmed"}`,
   ];
-  const cleanFlight = input.flightNumber?.trim();
+  const cleanFlight =
+    input.direction !== "point-to-point" ? input.flightNumber?.trim() : "";
   if (cleanFlight) {
     lines.push(`Flight: ${cleanFlight}`);
   }
-  lines.push(
-    `Hotel / Area: ${input.hotelArea.trim() || "To be confirmed"}`,
-    `Guests: ${input.pax}`,
-    `Luggage: ${input.luggage}`
-  );
+  if (input.direction === "point-to-point") {
+    lines.push(
+      `Pickup From: ${input.hotelArea.trim() || "To be confirmed"}`,
+      `Drop-off To: ${input.dropoffLocation?.trim() || "To be confirmed"}`
+    );
+  } else if (input.direction === "pickup") {
+    lines.push(
+      `Drop-off Location: ${input.hotelArea.trim() || "To be confirmed"}`
+    );
+  } else {
+    lines.push(
+      `Pickup Location: ${input.hotelArea.trim() || "To be confirmed"}`
+    );
+  }
+  lines.push(`Guests: ${input.pax}`, `Luggage: ${input.luggage}`);
   const cleanNotes = input.notes?.trim();
   if (cleanNotes) {
     lines.push(`Notes: ${cleanNotes}`);
   }
   lines.push(
     "",
-    "Could you please share your quote for this airport transfer?"
+    input.direction === "point-to-point"
+      ? "Could you please share your quote for this private transfer?"
+      : "Could you please share your quote for this airport transfer?"
   );
   return lines.join("\n");
 }

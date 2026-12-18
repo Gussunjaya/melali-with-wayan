@@ -9,11 +9,11 @@ import {
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Bali Airport Transfer (DPS) | Melali With Wayan",
+  title: "Bali Airport & Point-to-Point Drop-Off Transfers | Melali With Wayan",
   description:
-    "Reliable private Bali airport pickup and drop-off at Ngurah Rai (DPS) across Bali and island harbor connections in a clean AC Suzuki APV. Request a WhatsApp quote.",
+    "Private Bali airport transfers at Ngurah Rai (DPS) and point-to-point drop-offs between hotels, villas, harbors, and any Bali destination in a clean AC Suzuki APV.",
   path: "/airport-transfer",
-  image: "/images/about/apv-placeholder.jpg",
+  image: "/images/about/apv-placeholder.webp",
 });
 
 const MEET_STEPS = [
@@ -45,11 +45,11 @@ export default function AirportTransferPage() {
         category="airport_transfer"
       />
       <PageHero
-        kicker="Bali Airport (DPS)"
-        title="Private Bali airport pickup & drop-off"
-        subtitle="Start or finish your Bali trip smoothly with a private ride between DPS Airport, hotels across Bali, and island ferry harbors."
+        kicker="Bali Airport (DPS) & Anywhere in Bali"
+        title="Airport &amp; private Bali drop-off transfers"
+        subtitle="Book a direct private ride between DPS Airport, any Bali hotel or villa, boat harbors, beaches, or restaurants with clear luggage advice."
         metaItems={[
-          "Meet at Arrivals with name sign",
+          "Airport, hotel, harbor & villa",
           "Flight delay check",
           "Clear price on WhatsApp",
         ]}

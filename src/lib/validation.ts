@@ -103,38 +103,67 @@ export const customTourSchema = z
 
 export type CustomTourInquiry = z.infer<typeof customTourSchema>;
 
-export const airportTransferSchema = z.object({
-  direction: z.enum(["pickup", "dropoff"]),
-  date: futureDateSchema,
-  time: z
-    .string()
-    .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Please select a pickup time"),
-  flightNumber: z
-    .string()
-    .optional()
-    .default("")
-    .transform((v) => sanitizeText(v, 12).toUpperCase())
-    .refine((v) => v === "" || /^[A-Z0-9 ]{2,10}$/.test(v), {
-      message: "Flight number should look like GA 404 or SQ 938",
-    }),
-  hotelArea: z
-    .string()
-    .transform((v) => sanitizeText(v, 140))
-    .refine((v) => v.length >= 2, {
-      message: "Please enter your hotel name or Bali area",
-    }),
-  pax: z.coerce
-    .number()
-    .int()
-    .min(1, "At least 1 passenger is required")
-    .max(8, "Please select up to 8 passengers"),
-  luggage: z.coerce
-    .number()
-    .int()
-    .min(0, "Luggage count cannot be negative")
-    .max(12, "Please select up to 12 bags"),
-  notes: notesSchema,
-});
+export const airportTransferSchema = z
+  .object({
+    direction: z.enum(["pickup", "dropoff", "point-to-point"]),
+    date: futureDateSchema,
+    time: z
+      .string()
+      .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Please select a pickup time"),
+    flightNumber: z
+      .string()
+      .optional()
+      .default("")
+      .transform((v) => sanitizeText(v, 12).toUpperCase())
+      .refine((v) => v === "" || /^[A-Z0-9 ]{2,10}$/.test(v), {
+        message: "Flight number should look like GA 404 or SQ 938",
+      }),
+    hotelArea: z
+      .string()
+      .transform((v) => sanitizeText(v, 140))
+      .refine((v) => v.length >= 2, {
+        message: "Please enter a location (hotel, villa, harbor, or area)",
+      }),
+    dropoffLocation: z
+      .string()
+      .optional()
+      .default("")
+      .transform((v) => sanitizeText(v, 140)),
+    pax: z.coerce
+      .number()
+      .int()
+      .min(1, "At least 1 passenger is required")
+      .max(8, "Please select up to 8 passengers"),
+    luggage: z.coerce
+      .number()
+      .int()
+      .min(0, "Luggage count cannot be negative")
+      .max(12, "Please select up to 12 bags"),
+    notes: notesSchema,
+  })
+  .superRefine((data, ctx) => {
+    if (data.direction === "point-to-point") {
+      if (data.dropoffLocation.length < 2) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["dropoffLocation"],
+          message:
+            "Please enter your drop-off location (hotel, villa, harbor, or place)",
+        });
+        return;
+      }
+      if (
+        data.hotelArea.trim().toLowerCase() ===
+        data.dropoffLocation.trim().toLowerCase()
+      ) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["dropoffLocation"],
+          message: "Pickup and drop-off locations should be different",
+        });
+      }
+    }
+  });
 
 export type AirportTransferInquiry = z.infer<typeof airportTransferSchema>;
 

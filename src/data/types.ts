@@ -35,7 +35,7 @@ export type FaqCategory =
 
 export type TripType = "single" | "multi";
 export type DurationPreference = "half" | "full" | "flexible";
-export type TransferDirection = "pickup" | "dropoff";
+export type TransferDirection = "pickup" | "dropoff" | "point-to-point";
 export type ConversionCategory =
   | "fixed_tour"
   | "custom_tour"
