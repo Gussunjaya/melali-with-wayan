@@ -18,7 +18,7 @@ export function IslandShowcase() {
         src: item.image.src,
         alt: item.image.alt,
         caption: item.caption,
-        objectPosition: "top" as const,
+        objectPosition: "center" as const,
       })),
     []
   );
@@ -91,7 +91,7 @@ export function IslandShowcase() {
                     alt={item.image.alt}
                     fill
                     sizes="192px"
-                    className={`object-cover transition-[opacity,transform] duration-300 ${
+                    className={`object-cover object-center transition-[opacity,transform] duration-300 ${
                       isActive
                         ? "opacity-100 scale-[1.03]"
                         : "opacity-60 group-hover:opacity-90"

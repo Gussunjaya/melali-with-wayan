@@ -7,7 +7,7 @@ export const guideFleet: GuideAndFleetProfile = {
   yearsExperience: 10,
   languages: ["English (Fluent)", "Indonesian", "Balinese"],
   portrait: {
-    src: "/images/about/wayan-portrait.webp",
+    src: "/images/dokumentasi/wayan/wayan-portrait.webp",
     alt: "Wayan smiling with thumbs up on stepping stones at Tirta Gangga water garden in Bali",
     width: 640,
     height: 800,
@@ -66,7 +66,7 @@ export const guideFleet: GuideAndFleetProfile = {
       {
         label: "With guests beside the car",
         image: {
-          src: "/images/about/apv-with-guests.webp",
+          src: "/images/dokumentasi/mobil/apv-with-guests.webp",
           alt: "Wayan smiling with guests beside his silver Suzuki APV after a day tour in Bali",
           width: 800,
           height: 600,
@@ -75,7 +75,7 @@ export const guideFleet: GuideAndFleetProfile = {
       {
         label: "Inside the AC cabin",
         image: {
-          src: "/images/about/apv-cabin-ride.webp",
+          src: "/images/dokumentasi/mobil/apv-cabin-ride.webp",
           alt: "Wayan driving happy guests inside the air-conditioned cabin during a Bali trip",
           width: 800,
           height: 500,

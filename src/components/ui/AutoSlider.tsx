@@ -26,6 +26,7 @@ export interface AutoSliderProps {
   interval: number;
   transition: number;
   pauseOnHover?: boolean;
+  paused?: boolean;
   showDots?: boolean;
   showProgress?: boolean;
   showArrows?: boolean;
@@ -49,6 +50,7 @@ export function AutoSlider({
   interval,
   transition,
   pauseOnHover = true,
+  paused = false,
   showDots = true,
   showProgress = false,
   showArrows = false,
@@ -150,6 +152,7 @@ export function AutoSlider({
 
   const isPaused =
     Boolean(prefersReduced) ||
+    Boolean(paused) ||
     count <= 1 ||
     !inView ||
     tabHidden ||

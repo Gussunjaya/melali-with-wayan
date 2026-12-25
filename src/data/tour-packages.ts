@@ -45,7 +45,7 @@ export const tourPackages: TourPackage[] = [
     ],
     video: {
       src: "/videos/ubud-jungle-swing.mp4",
-      poster: "/images/videos/ubud-jungle-swing-poster.webp",
+      poster: "/images/dokumentasi/video-posters/ubud-jungle-swing-poster.webp",
       caption: "Real guest clip from a jungle swing stop above Ubud palm trees.",
     },
     tags: ["Rice terraces", "Jungle swing", "Temples", "Waterfall"],
@@ -125,7 +125,7 @@ export const tourPackages: TourPackage[] = [
     ],
     video: {
       src: "/videos/bali-barong-dance.mp4",
-      poster: "/images/videos/bali-barong-dance-poster.webp",
+      poster: "/images/dokumentasi/video-posters/bali-barong-dance-poster.webp",
       caption: "Short clip from the morning Barong and Keris dance performance.",
     },
     tags: ["Culture", "Barong dance", "Craft villages", "Waterfall"],
@@ -525,7 +525,7 @@ export const tourPackages: TourPackage[] = [
     ],
     video: {
       src: "/videos/ubud-atv.mp4",
-      poster: "/images/videos/ubud-atv-poster.webp",
+      poster: "/images/dokumentasi/video-posters/ubud-atv-poster.webp",
       caption: "Guests starting their guided ATV quad bike ride in Ubud.",
     },
     tags: ["ATV ride", "Rafting", "Half day", "Ubud"],
@@ -569,7 +569,7 @@ export const tourPackages: TourPackage[] = [
     ],
     video: {
       src: "/videos/bali-snorkeling.mp4",
-      poster: "/images/videos/bali-snorkeling-poster.webp",
+      poster: "/images/dokumentasi/video-posters/bali-snorkeling-poster.webp",
       caption: "Clear coastal reef snorkeling stop during a Bali boat trip.",
     },
     tags: ["Dolphins", "Sunrise boat", "Snorkeling", "North Bali"],
