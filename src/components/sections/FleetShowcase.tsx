@@ -171,7 +171,11 @@ export function FleetShowcase() {
                 </figcaption>
               </figure>
               {vehicle.gallery && vehicle.gallery.length > 0 ? (
-                <div className="mt-3 grid grid-cols-3 gap-2.5">
+                <div
+                  className={`mt-3 grid gap-2.5 ${
+                    vehicle.gallery.length === 2 ? "grid-cols-2" : "grid-cols-3"
+                  }`}
+                >
                   {vehicle.gallery.slice(0, 3).map((item) => (
                     <figure
                       key={item.image.src}
@@ -182,8 +186,12 @@ export function FleetShowcase() {
                           src={item.image.src}
                           alt={item.image.alt}
                           fill
-                          sizes="(max-width: 1024px) 33vw, 16vw"
-                          className="object-cover"
+                          sizes={
+                            vehicle.gallery?.length === 2
+                              ? "(max-width: 1024px) 50vw, 25vw"
+                              : "(max-width: 1024px) 33vw, 16vw"
+                          }
+                          className="object-cover object-top"
                         />
                       </div>
                       <figcaption className="px-2 py-1 text-[11px] font-medium text-ink-muted truncate">

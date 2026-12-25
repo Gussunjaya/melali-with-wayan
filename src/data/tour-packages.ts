@@ -43,6 +43,11 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/gunung-kawi-sebatu.webp",
       "/images/destinations/ulu-petanu.webp",
     ],
+    video: {
+      src: "/videos/ubud-jungle-swing.mp4",
+      poster: "/images/videos/ubud-jungle-swing-poster.webp",
+      caption: "Real guest clip from a jungle swing stop above Ubud palm trees.",
+    },
     tags: ["Rice terraces", "Jungle swing", "Temples", "Waterfall"],
     customDestinationIds: [
       "dest-tegallalang",
@@ -118,6 +123,11 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/batik-workshop.webp",
       "/images/destinations/batuan-temple.webp",
     ],
+    video: {
+      src: "/videos/bali-barong-dance.mp4",
+      poster: "/images/videos/bali-barong-dance-poster.webp",
+      caption: "Short clip from the morning Barong and Keris dance performance.",
+    },
     tags: ["Culture", "Barong dance", "Craft villages", "Waterfall"],
     customDestinationIds: [
       "dest-barong-dance",
@@ -513,6 +523,11 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/ubud-atv.webp",
       "/images/destinations/tegallalang.webp",
     ],
+    video: {
+      src: "/videos/ubud-atv.mp4",
+      poster: "/images/videos/ubud-atv-poster.webp",
+      caption: "Guests starting their guided ATV quad bike ride in Ubud.",
+    },
     tags: ["ATV ride", "Rafting", "Half day", "Ubud"],
     customDestinationIds: ["dest-atv-ride", "dest-ayung-rafting"],
   },
@@ -552,6 +567,11 @@ export const tourPackages: TourPackage[] = [
       "/images/destinations/lovina-snorkeling.webp",
       "/images/destinations/wanagiri-lakes.webp",
     ],
+    video: {
+      src: "/videos/bali-snorkeling.mp4",
+      poster: "/images/videos/bali-snorkeling-poster.webp",
+      caption: "Clear coastal reef snorkeling stop during a Bali boat trip.",
+    },
     tags: ["Dolphins", "Sunrise boat", "Snorkeling", "North Bali"],
     customDestinationIds: ["dest-lovina"],
   },

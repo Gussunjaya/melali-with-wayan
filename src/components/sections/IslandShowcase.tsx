@@ -18,6 +18,7 @@ export function IslandShowcase() {
         src: item.image.src,
         alt: item.image.alt,
         caption: item.caption,
+        objectPosition: "top" as const,
       })),
     []
   );
@@ -30,7 +31,7 @@ export function IslandShowcase() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8 space-y-6 sm:space-y-8">
         <div className="max-w-xl space-y-1.5">
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C3D1A8]">
-            Across Bali by private car
+            Real moments with guests across Bali
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
             On the road with Wayan
@@ -49,7 +50,7 @@ export function IslandShowcase() {
             showCounter
             showPauseButton
             zoomActive
-            aspect="aspect-[16/10] sm:aspect-[21/10]"
+            aspect="aspect-[16/10] sm:aspect-[16/9]"
             sizes="(max-width: 768px) 100vw, 1152px"
             ariaLabel="On the road with Wayan photo slider"
             activeIndex={activeIndex}

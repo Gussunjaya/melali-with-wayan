@@ -1,5 +1,14 @@
 import type { DirectExpectation, GalleryItem, Testimonial } from "./types";
 
+export interface TripVideoClip {
+  id: string;
+  title: string;
+  location: string;
+  src: string;
+  poster: string;
+  caption: string;
+}
+
 // Verified guest reviews supplied by Wayan belong here. Keep empty until real reviews are provided.
 export const testimonials: Testimonial[] = [];
 
@@ -31,71 +40,99 @@ export const directExpectations: DirectExpectation[] = [
   },
 ];
 
+// 6 real documentation photos featuring 6 completely different guest groups
 export const galleryImages: GalleryItem[] = [
   {
     id: "gal-1",
-    caption: "Multi-tiered Hindu shrines along Mount Agung's slopes",
-    location: "Karangasem, East Bali",
+    caption: "Coffee tasting pause in a shaded Ubud garden pavilion",
+    location: "Ubud, Central Bali",
     image: {
       src: "/images/gallery/guest-1.webp",
-      alt: "Multi-tiered Hindu temple shrines at Besakih in Karangasem, East Bali",
-      width: 1000,
-      height: 666,
+      alt: "Wayan enjoying a Bali coffee and herbal tea tasting stop with guests in Ubud",
+      width: 840,
+      height: 525,
     },
   },
   {
     id: "gal-2",
-    caption: "Balinese stone gateways and royal courtyards in Ubud",
-    location: "Ubud, Central Bali",
+    caption: "Exploring the royal koi ponds and gardens at Tirta Gangga",
+    location: "Karangasem, East Bali",
     image: {
       src: "/images/gallery/guest-2.webp",
-      alt: "Traditional carved gateway and pavilion at Ubud Palace, Bali",
-      width: 1000,
-      height: 668,
+      alt: "Wayan smiling with a guest beside the spring pools at Tirta Gangga water palace",
+      width: 840,
+      height: 525,
     },
   },
   {
     id: "gal-3",
-    caption: "Traditional carved drummer sculpture along the Sanur coast",
-    location: "Sanur, South Bali",
+    caption: "Sunny day tour stop with happy travelers in Bali",
+    location: "Bali Day Tour",
     image: {
       src: "/images/gallery/guest-3.webp",
-      alt: "Traditional Balinese stone drummer statue near Sanur Beach, Bali",
-      width: 1000,
-      height: 668,
+      alt: "Wayan taking a selfie with a smiling couple during a private Bali tour",
+      width: 960,
+      height: 600,
     },
   },
   {
     id: "gal-4",
-    caption: "Royal 17th-century temple gardens and lotus moats",
-    location: "Mengwi, West Bali",
+    caption: "Warm welcome pickup at Ngurah Rai Airport (DPS)",
+    location: "Denpasar Airport (DPS)",
     image: {
       src: "/images/gallery/guest-4.webp",
-      alt: "Pura Taman Ayun temple garden and lotus moat in Mengwi, Bali",
-      width: 1000,
-      height: 662,
+      alt: "Wayan greeting a guest at Ngurah Rai International Airport arrivals in Bali",
+      width: 840,
+      height: 525,
     },
   },
   {
     id: "gal-5",
-    caption: "Misty caldera waters and lakeside shrine in the northern hills",
-    location: "Bedugul, North Bali",
+    caption: "Early morning 4WD sunrise jeep above Lake Batur",
+    location: "Kintamani, Highlands",
     image: {
       src: "/images/gallery/guest-5.webp",
-      alt: "Mist drifting over Lake Tamblingan in northern Bali",
-      width: 1000,
-      height: 750,
+      alt: "Two guests sitting on a white 4WD sunrise jeep overlooking Mount Batur and Lake Batur",
+      width: 960,
+      height: 600,
     },
   },
   {
     id: "gal-6",
-    caption: "Traditional Barong dance and Balinese cultural storytelling",
-    location: "Gianyar, Central Bali",
+    caption: "Traditional outrigger boat ride over clear coastal water",
+    location: "Bali Coast",
     image: {
       src: "/images/gallery/guest-6.webp",
-      alt: "Traditional Balinese Barong performance in Bali",
-      width: 1000,
-      height: 667,
+      alt: "Guests riding a traditional Balinese outrigger boat across blue coastal water",
+      width: 960,
+      height: 600,
     },
+  },
+];
+
+export const tripVideoClips: TripVideoClip[] = [
+  {
+    id: "vid-snorkeling",
+    title: "Reef snorkeling stop",
+    location: "Bali Coast",
+    src: "/videos/bali-snorkeling.mp4",
+    poster: "/images/videos/bali-snorkeling-poster.webp",
+    caption: "Short clip of guests swimming above tropical fish and coral reef.",
+  },
+  {
+    id: "vid-barong",
+    title: "Barong dance stage",
+    location: "Gianyar, Central Bali",
+    src: "/videos/bali-barong-dance.mp4",
+    poster: "/images/videos/bali-barong-dance-poster.webp",
+    caption: "Traditional morning Barong performance during a cultural day tour.",
+  },
+  {
+    id: "vid-atv",
+    title: "Ubud ATV quad ride",
+    location: "Ubud, Central Bali",
+    src: "/videos/ubud-atv.mp4",
+    poster: "/images/videos/ubud-atv-poster.webp",
+    caption: "Guests heading out for a guided ATV quad bike trail ride.",
   },
 ];

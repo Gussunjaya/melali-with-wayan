@@ -41,6 +41,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# raw local photo/video archive (never commit large source media)
+/dokum bapak/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

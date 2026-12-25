@@ -18,6 +18,7 @@ export interface AutoSliderImage {
   src: string;
   alt: string;
   caption?: string;
+  objectPosition?: "center" | "top";
 }
 
 export interface AutoSliderProps {
@@ -293,7 +294,10 @@ export function AutoSlider({
                 priority={isFirst && eagerFirst}
                 loading={isFirst && eagerFirst ? "eager" : "lazy"}
                 sizes={sizes}
-                className="object-cover"
+                className={cn(
+                  "object-cover",
+                  item.objectPosition === "top" ? "object-top" : "object-center"
+                )}
               />
             </div>
           </div>

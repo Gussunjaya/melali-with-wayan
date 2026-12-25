@@ -157,7 +157,7 @@ export function TourDetailContent({
               poster={tour.video.poster}
               controls
               playsInline
-              preload="metadata"
+              preload="none"
               aria-label={tour.video.caption ?? `${tour.title} short clip`}
               className="aspect-video w-full object-cover"
             />

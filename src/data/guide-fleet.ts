@@ -6,7 +6,12 @@ export const guideFleet: GuideAndFleetProfile = {
   baseVillage: "Ubud, Gianyar, Bali",
   yearsExperience: 10,
   languages: ["English (Fluent)", "Indonesian", "Balinese"],
-  // Optional portrait: add Wayan's verified photo when supplied; omit until available.
+  portrait: {
+    src: "/images/about/wayan-portrait.webp",
+    alt: "Wayan smiling with thumbs up on stepping stones at Tirta Gangga water garden in Bali",
+    width: 640,
+    height: 800,
+  },
   editorialScene: {
     src: "/images/destinations/jatiluwih.webp",
     alt: "Sunlit green terraced rice paddies in Bali with a local farmer walking along the path",
@@ -50,14 +55,33 @@ export const guideFleet: GuideAndFleetProfile = {
   ],
   vehicle: {
     model: "Suzuki APV",
-    // PLACEHOLDER: Replace with real photos of Wayan's Suzuki APV (exterior, cabin interior, and trunk space)
+    // PLACEHOLDER: Replace vehicle.photo with a standalone daytime exterior photo of Wayan's Suzuki APV when ready
     photo: {
       src: "/images/about/apv-placeholder.webp",
       alt: "Clean, air-conditioned Suzuki APV private tour car in Bali",
       width: 960,
       height: 596,
     },
-    gallery: [],
+    gallery: [
+      {
+        label: "With guests beside the car",
+        image: {
+          src: "/images/about/apv-with-guests.webp",
+          alt: "Wayan smiling with guests beside his silver Suzuki APV after a day tour in Bali",
+          width: 800,
+          height: 600,
+        },
+      },
+      {
+        label: "Inside the AC cabin",
+        image: {
+          src: "/images/about/apv-cabin-ride.webp",
+          alt: "Wayan driving happy guests inside the air-conditioned cabin during a Bali trip",
+          width: 800,
+          height: 500,
+        },
+      },
+    ],
     dayTourOptimalPax: 5,
     dayTourMaxComfortPax: 6,
     airportTransferOptimalPax: 4,

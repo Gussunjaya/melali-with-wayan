@@ -32,7 +32,7 @@ export default function AboutPage() {
           "Personal Suzuki APV",
         ]}
         accentImage={{
-          src: "/images/gallery/guest-2.webp",
+          src: "/images/destinations/ubud-palace.webp",
           alt: "Traditional carved gateway and courtyard at Ubud Palace, Bali",
         }}
       />
