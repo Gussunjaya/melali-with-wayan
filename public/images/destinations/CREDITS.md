@@ -25,12 +25,12 @@ All 61 landmark images are verified Bali and travel photographs from Melali With
 | `gunung-kawi-sebatu.webp` | wikimedia | 720x540 | 53.8 | Chainwit. | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Bali_-_Pura_Gunung_Kawi_Sebatu_(2025)_-_img_02.jpg |
 | `gwk-cultural-park.webp` | wikimedia | 800x533 | 56.9 | Sanko | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:GarudaPlaza1.jpg |
 | `handara-gate.webp` | wikimedia | 480x497 | 43.7 | Shankara42 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bali_gate.jpg |
-| `jatiluwih.webp` | local-verified | 720x302 | 56.1 | Melali With Wayan existing asset library | Project asset | public/images/destinations/jatiluwih.jpg |
+| `jatiluwih.webp` | wikimedia | 800x533 | 53.0 | Wikimedia Commons contributor | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bali_ebike_cycling_jatiluwih_UNESCO_fahrrad_bersepda_fietsen_harvest_time.jpg |
 | `jimbaran-seafood.webp` | wikimedia | 800x600 | 56.1 | GeoffClarke | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Sunset_at_Jimbaran_Beach.jpg |
 | `kanto-lampo.webp` | wikimedia | 480x360 | 39.1 | Lamacchiacosta | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Kanto_lampo.jpg |
 | `kecak-dance.webp` | wikimedia | 800x600 | 19.8 | Arian Zwegers | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Ubud,_kecak_dance_(6843336498).jpg |
-| `kintamani-batur.webp` | local-verified | 800x339 | 49.2 | Melali With Wayan existing asset library | Project asset | public/images/tours/ubud-sunrise.jpg |
-| `leke-leke.webp` | wikimedia | 480x360 | 48.2 | Chainwit. | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Bali_-_Leke_Leke_Waterfall_(2025)_-_img_01.jpg |
+| `kintamani-batur.webp` | wikimedia | 800x533 | 33.0 | Wikimedia Commons contributor | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Bangli_Mount_Batur.jpg |
+| `leke-leke.webp` | wikimedia | 680x510 | 49.3 | Chainwit. | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Bali_-_Leke_Leke_Waterfall_(2025)_-_img_11.jpg |
 | `lempuyang.webp` | wikimedia | 800x533 | 52.6 | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Pura_Agung_Lempuyang,_Balinese_priests,_Hinduism_in_Bali,_Indonesia.jpg |
 | `lovina-dolphins.webp` | wikimedia | 800x533 | 55 | Michelle Maria | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Dolphins_and_Sunrise_in_Lovina,_Indonesia_Bali_-_panoramio.jpg |
 | `lovina-snorkeling.webp` | wikimedia | 480x360 | 38.8 | Gökhan Tolun | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_Corals.jpg |
@@ -52,7 +52,7 @@ All 61 landmark images are verified Bali and travel photographs from Melali With
 | `tanah-lot.webp` | local-verified | 800x533 | 58.9 | Melali With Wayan existing asset library | Project asset | public/images/tours/west-tanah-lot.jpg |
 | `tanjung-benoa.webp` | wikimedia | 800x533 | 46.1 | Anton Leddin | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tanjung_Benoa.JPG |
 | `tegallalang.webp` | local-verified | 720x480 | 53 | Melali With Wayan existing asset library | Project asset | public/images/hero/ubud-terraces.jpg |
-| `tegenungan.webp` | wikimedia | 640x426 | 56.7 | Michelle Maria | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Tegenungan_Waterfall_Ubud_Indonesia_-_panoramio_(1).jpg |
+| `tegenungan.webp` | wikimedia | 680x453 | 52.8 | Wikimedia Commons contributor | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Tegenungan_Waterfall_(222403843).jpeg |
 | `tirta-empul.webp` | local-verified | 720x540 | 53.5 | Melali With Wayan existing asset library | Project asset | public/images/destinations/tirta-empul.jpg |
 | `tirta-gangga.webp` | wikimedia | 720x541 | 57.9 | yeowatzup | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Water_Palace,_Tirtagangga,_Bali_(492067414).jpg |
 | `tukad-cepung.webp` | wikimedia | 480x320 | 35.1 | Anggabuana | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Air_Terjun_Sumampan_Banwiki.jpg |

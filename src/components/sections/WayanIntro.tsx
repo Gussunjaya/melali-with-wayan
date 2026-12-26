@@ -15,17 +15,13 @@ export function WayanIntro() {
           <div className="lg:col-span-5">
             <ClipReveal>
               <figure className="space-y-2.5">
-                <div className="relative aspect-[16/10] lg:aspect-[4/5] w-full overflow-hidden rounded-md border border-border bg-linen">
+                <div className="relative aspect-[4/5] w-full max-w-[420px] mx-auto lg:mx-0 overflow-hidden rounded-md border border-border bg-linen">
                   <Image
                     src={introImage.src}
                     alt={introImage.alt}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className={
-                      hasVerifiedPortrait
-                        ? "object-cover object-top"
-                        : "object-cover object-center"
-                    }
+                    sizes="(max-width: 1024px) 90vw, 420px"
+                    className="object-cover object-center"
                   />
                 </div>
                 <figcaption className="flex items-center justify-between text-xs text-ink-muted">

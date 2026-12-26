@@ -42,18 +42,14 @@ export default function AboutPage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
               <ClipReveal>
-                <figure className="overflow-hidden rounded-md border border-border bg-surface">
-                  <div className="relative aspect-[4/3] sm:aspect-[4/5] w-full bg-linen">
+                <figure className="mx-auto max-w-[420px] overflow-hidden rounded-md border border-border bg-surface lg:mx-0">
+                  <div className="relative aspect-[4/5] w-full bg-linen">
                     <Image
                       src={profileImage.src}
                       alt={profileImage.alt}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className={
-                        hasVerifiedPortrait
-                          ? "object-cover object-top"
-                          : "object-cover object-center"
-                      }
+                      sizes="(max-width: 1024px) 90vw, 420px"
+                      className="object-cover object-center"
                     />
                   </div>
                   <figcaption className="flex items-center justify-between border-t border-border px-4 py-3 text-xs text-ink-muted">

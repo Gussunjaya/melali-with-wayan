@@ -73,8 +73,8 @@ export function TourDetailContent({
           eagerFirst
           aspect={
             variant === "page"
-              ? "aspect-[16/10] sm:aspect-[16/9]"
-              : "aspect-[16/10]"
+              ? "aspect-[4/3] sm:aspect-[3/2]"
+              : "aspect-[4/3]"
           }
           sizes={
             variant === "page"

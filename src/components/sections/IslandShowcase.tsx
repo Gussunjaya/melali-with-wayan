@@ -38,89 +38,93 @@ export function IslandShowcase() {
           </h2>
         </div>
 
-        <div className="overflow-hidden rounded-md border border-white/15 bg-black/25">
-          <AutoSlider
-            images={sliderImages}
-            interval={HOME_SLIDER.interval}
-            transition={HOME_SLIDER.transition}
-            pauseOnHover
-            showDots
-            showProgress
-            showArrows
-            showCounter
-            showPauseButton
-            zoomActive
-            aspect="aspect-[16/10] sm:aspect-[16/9]"
-            sizes="(max-width: 768px) 100vw, 1152px"
-            ariaLabel="On the road with Wayan photo slider"
-            activeIndex={activeIndex}
-            onIndexChange={setActiveIndex}
-            className="bg-black/25"
-          />
-
-          <div className="flex flex-col gap-1 border-t border-white/12 bg-charcoal/95 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-            <p className="font-display text-base sm:text-xl font-semibold text-white leading-snug">
-              {activeItem.caption}
-            </p>
-            <p className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#C3D1A8]">
-              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{activeItem.location}</span>
-            </p>
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7 overflow-hidden rounded-md border border-white/15 bg-black/25">
+            <AutoSlider
+              images={sliderImages}
+              interval={HOME_SLIDER.interval}
+              transition={HOME_SLIDER.transition}
+              pauseOnHover
+              showDots
+              showProgress
+              showArrows
+              showCounter
+              showPauseButton
+              zoomActive
+              aspect="aspect-[4/3]"
+              sizes="(max-width: 1024px) 100vw, 660px"
+              ariaLabel="On the road with Wayan photo slider"
+              activeIndex={activeIndex}
+              onIndexChange={setActiveIndex}
+              className="bg-black/25"
+            />
           </div>
-        </div>
 
-        <div
-          className="no-scrollbar flex gap-3 overflow-x-auto pb-1 snap-x snap-mandatory"
-          role="tablist"
-          aria-label="Select Bali scene"
-        >
-          {galleryImages.map((item, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => setActiveIndex(idx)}
-                className="group relative w-40 sm:w-48 shrink-0 snap-start text-left cursor-pointer focus-visible:outline-offset-2"
-              >
-                <div className="relative aspect-[3/2] overflow-hidden rounded-sm border border-white/15 bg-white/5">
-                  <Image
-                    src={item.image.src}
-                    alt={item.image.alt}
-                    fill
-                    sizes="192px"
-                    className={`object-cover object-center transition-[opacity,transform] duration-300 ${
-                      isActive
-                        ? "opacity-100 scale-[1.03]"
-                        : "opacity-60 group-hover:opacity-90"
-                    }`}
-                  />
-                  {isActive ? (
-                    <m.div
-                      layoutId="showcase-active-frame"
-                      transition={{
-                        type: "spring",
-                        stiffness: 420,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 rounded-sm border-2 border-[#C3D1A8] pointer-events-none"
-                    />
-                  ) : null}
-                </div>
-                <p
-                  className={`mt-2 truncate text-xs font-medium transition-colors ${
-                    isActive
-                      ? "text-white"
-                      : "text-ivory/65 group-hover:text-ivory"
-                  }`}
-                >
-                  {item.location}
-                </p>
-              </button>
-            );
-          })}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <div className="border-b border-white/15 pb-4 space-y-2 min-h-[5.5rem]">
+              <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#C3D1A8]">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{activeItem.location}</span>
+              </p>
+              <p className="font-display text-xl sm:text-2xl font-semibold text-white leading-snug">
+                {activeItem.caption}
+              </p>
+            </div>
+
+            <div
+              className="grid grid-cols-3 lg:grid-cols-2 gap-2.5"
+              role="tablist"
+              aria-label="Select Bali scene"
+            >
+              {galleryImages.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIndex(idx)}
+                    className="group relative text-left cursor-pointer focus-visible:outline-offset-2"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden rounded-sm border border-white/15 bg-white/5">
+                      <Image
+                        src={item.image.src}
+                        alt={item.image.alt}
+                        fill
+                        sizes="(max-width: 1024px) 32vw, 220px"
+                        className={`object-cover object-center transition-[opacity,transform] duration-300 ${
+                          isActive
+                            ? "opacity-100 scale-[1.03]"
+                            : "opacity-65 group-hover:opacity-95"
+                        }`}
+                      />
+                      {isActive ? (
+                        <m.div
+                          layoutId="showcase-active-frame"
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-sm border-2 border-[#C3D1A8] pointer-events-none"
+                        />
+                      ) : null}
+                    </div>
+                    <p
+                      className={`mt-1.5 truncate text-[11px] sm:text-xs font-medium transition-colors ${
+                        isActive
+                          ? "text-white"
+                          : "text-ivory/65 group-hover:text-ivory"
+                      }`}
+                    >
+                      {item.location}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>

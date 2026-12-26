@@ -14,12 +14,10 @@ import {
 function RotatingAlbumCard({
   slot,
   index,
-  isWide,
   albumPaused,
 }: {
   slot: RotatingAlbumSlot;
   index: number;
-  isWide: boolean;
   albumPaused: boolean;
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -37,10 +35,7 @@ function RotatingAlbumCard({
   );
 
   return (
-    <ClipReveal
-      delay={index * 0.04}
-      className={isWide ? "lg:col-span-6" : "lg:col-span-3"}
-    >
+    <ClipReveal delay={index * 0.04}>
       <figure className="group space-y-2.5">
         <div className="overflow-hidden rounded-md border border-border bg-surface">
           <AutoSlider
@@ -51,12 +46,8 @@ function RotatingAlbumCard({
             pauseOnHover
             paused={albumPaused}
             showDots={slot.items.length > 1}
-            aspect={isWide ? "aspect-[16/10]" : "aspect-[4/3]"}
-            sizes={
-              isWide
-                ? "(max-width: 1024px) 100vw, 50vw"
-                : "(max-width: 640px) 100vw, 25vw"
-            }
+            aspect="aspect-[4/3]"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             ariaLabel={`Guest photo album frame ${index + 1}: ${currentItem.location}`}
             onIndexChange={setActiveIdx}
           />
@@ -90,7 +81,7 @@ export function Gallery() {
               Real moments with Wayan&apos;s guests
             </h2>
             <p className="text-base text-ink-muted">
-              Fourteen real photos with different guest groups from private day
+              Thirteen real photos with different guest groups from private day
               tours, airport pickups, sunrise jeeps, river rafting, and coastal
               trips. Each frame switches smoothly to show more moments.
             </p>
@@ -114,13 +105,12 @@ export function Gallery() {
           ) : null}
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-12">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rotatingAlbumSlots.map((slot, idx) => (
             <RotatingAlbumCard
               key={slot.id}
               slot={slot}
               index={idx}
-              isWide={idx === 0 || idx === 5}
               albumPaused={albumPaused}
             />
           ))}

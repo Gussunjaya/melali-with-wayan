@@ -115,7 +115,7 @@ export const galleryImages: GalleryItem[] = [
   },
 ];
 
-// 14 distinct guest groups rotating across 6 album frames on /about/
+// 13 distinct sharp guest groups rotating across 6 album frames on /about/
 export const rotatingAlbumSlots: RotatingAlbumSlot[] = [
   {
     id: "slot-1",
@@ -224,17 +224,6 @@ export const rotatingAlbumSlots: RotatingAlbumSlot[] = [
         image: {
           src: "/images/dokumentasi/album/tamu-10-river-rafting-couple.webp",
           alt: "Smiling couple wearing helmets and life jackets holding paddles before river rafting in Bali",
-          width: 720,
-          height: 450,
-        },
-      },
-      {
-        id: "gal-14",
-        caption: "High above the palm trees on an Ubud jungle swing",
-        location: "Ubud, Central Bali",
-        image: {
-          src: "/images/dokumentasi/album/tamu-14-ubud-jungle-swing.webp",
-          alt: "Guest in a flowing red dress riding a jungle swing overlooking green palm trees in Ubud",
           width: 720,
           height: 450,
         },
