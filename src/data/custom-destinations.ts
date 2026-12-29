@@ -8,6 +8,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "nature",
     hours: 1.5,
+    lat: -8.4312,
+    lng: 115.2793,
     image: "/images/destinations/tegallalang.webp",
     description:
       "Walk along stepped green rice fields shaded by coconut palms north of Ubud, with small valley paths and cafe viewpoints.",
@@ -19,6 +21,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "temple",
     hours: 1.5,
+    lat: -8.4157,
+    lng: 115.3153,
     image: "/images/destinations/tirta-empul.webp",
     description:
       "Historic Balinese Hindu spring water temple in Tampaksiring where visitors see traditional purification fountains and shaded temple courtyards.",
@@ -30,6 +34,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "temple",
     hours: 1.5,
+    lat: -8.4237,
+    lng: 115.2913,
     image: "/images/destinations/gunung-kawi-sebatu.webp",
     description:
       "Quiet mountain water temple surrounded by clear koi ponds, green gardens, and cool spring pools away from big crowds.",
@@ -41,6 +47,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "nature",
     hours: 1.5,
+    lat: -8.5194,
+    lng: 115.2606,
     image: "/images/destinations/monkey-forest.webp",
     description:
       "Cool jungle sanctuary right in central Ubud with tall banyan trees, mossy stone bridges, ancient temple gates, and wild long-tailed macaques.",
@@ -52,6 +60,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "adventure",
     hours: 1.5,
+    lat: -8.4408,
+    lng: 115.2785,
     image: "/images/destinations/ubud-jungle-swing.webp",
     description:
       "Swing high above coconut palms and rice valleys near Tegallalang with harness safety gear and classic Bali photo spots.",
@@ -63,6 +73,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "waterfall",
     hours: 1.5,
+    lat: -8.4487,
+    lng: 115.298,
     image: "/images/destinations/ulu-petanu.webp",
     description:
       "Peaceful jungle waterfall reached by an easy walk through palms and ferns north of Ubud, with cool misty air at the pool below.",
@@ -74,6 +86,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "waterfall",
     hours: 1.5,
+    lat: -8.5753,
+    lng: 115.2889,
     image: "/images/destinations/tegenungan.webp",
     description:
       "One of Bali's easiest waterfalls to reach near Ubud, offering upper terrace views and stairs down to the wide river basin.",
@@ -85,6 +99,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "waterfall",
     hours: 1.5,
+    lat: -8.5327,
+    lng: 115.3313,
     image: "/images/destinations/kanto-lampo.webp",
     description:
       "Layered black rock waterfall in a forest ravine in Gianyar where guests often wade into shallow water for photos.",
@@ -96,6 +112,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "culture",
     hours: 1.5,
+    lat: -8.6226,
+    lng: 115.2557,
     image: "/images/destinations/barong-dance.webp",
     description:
       "Morning Balinese stage performance with live gamelan music telling the traditional story of Barong and Rangda.",
@@ -107,6 +125,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "culture",
     hours: 1,
+    lat: -8.6061,
+    lng: 115.272,
     image: "/images/destinations/celuk-silver.webp",
     description:
       "Family-run artisan workshops in Celuk where silversmiths shape fine silver rings, bracelets, and Balinese filigree jewelry by hand.",
@@ -118,6 +138,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "culture",
     hours: 1,
+    lat: -8.6134,
+    lng: 115.2638,
     image: "/images/destinations/batik-workshop.webp",
     description:
       "Watch local makers draw warm wax patterns with a traditional canting tool on cotton and silk cloth before dyeing.",
@@ -129,6 +151,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "culture",
     hours: 1,
+    lat: -8.5453,
+    lng: 115.2712,
     image: "/images/destinations/mas-woodcarving.webp",
     description:
       "Craft studios in Mas Village known for hand-carved masks, Balinese figures, and smooth suar wood panels.",
@@ -140,6 +164,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "temple",
     hours: 1,
+    lat: -8.5831,
+    lng: 115.2768,
     image: "/images/destinations/batuan-temple.webp",
     description:
       "Thousand-year-old village temple south of Ubud praised for detailed black stone carvings, split gates, and thatched shrines.",
@@ -151,6 +177,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "food",
     hours: 1,
+    lat: -8.434,
+    lng: 115.3025,
     image: "/images/destinations/coffee-plantation.webp",
     description:
       "Garden stop in the hills to see cacao, lemongrass, and coffee trees, watch pan roasting, and sample Bali herbal teas and optional luwak coffee.",
@@ -162,6 +190,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "adventure",
     hours: 2,
+    lat: -8.4745,
+    lng: 115.249,
     image: "/images/destinations/ubud-atv.webp",
     description:
       "Guided quad bike ride over Ubud mud tracks, bamboo woods, river splashes, and tunnel trails (single or tandem bike).",
@@ -173,6 +203,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "adventure",
     hours: 2.5,
+    lat: -8.497,
+    lng: 115.24,
     image: "/images/destinations/ayung-rafting.webp",
     description:
       "Fun beginner-friendly white-water rafting down the green Ayung River gorge past carved cliff reliefs and small jungle waterfalls.",
@@ -184,6 +216,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "culture",
     hours: 1.5,
+    lat: -8.5069,
+    lng: 115.2625,
     image: "/images/destinations/ubud-palace.webp",
     description:
       "Royal carved stone courtyards in the heart of Ubud right across the street from the lively traditional art and craft market.",
@@ -195,6 +229,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "temple",
     hours: 1,
+    lat: -8.5065,
+    lng: 115.261,
     image: "/images/destinations/saraswati-temple.webp",
     description:
       "Central Ubud water temple famous for its pink lotus pond walkway leading up to ornate Balinese sandstone gates.",
@@ -206,6 +242,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "nature",
     hours: 1.5,
+    lat: -8.5037,
+    lng: 115.2546,
     image: "/images/destinations/campuhan-ridge.webp",
     description:
       "Open paved footpath along a breezy green ridge between two river valleys near Ubud, best walked in the cooler morning.",
@@ -217,6 +255,8 @@ export const customDestinations: CustomDestination[] = [
     region: "ubud",
     kind: "temple",
     hours: 1,
+    lat: -8.5234,
+    lng: 115.2872,
     image: "/images/destinations/goa-gajah.webp",
     description:
       "Eleventh-century archaeological site with a carved demon-mouth cave entrance, ancient stone bathing pools, and quiet garden stairs.",
@@ -230,6 +270,8 @@ export const customDestinations: CustomDestination[] = [
     region: "highlands",
     kind: "viewpoint",
     hours: 1.5,
+    lat: -8.282,
+    lng: 115.3652,
     image: "/images/destinations/kintamani-batur.webp",
     description:
       "Cool highland ridge overlooking the volcanic cone of Mount Batur, old dark lava flows, and the wide blue crater lake below.",
@@ -241,6 +283,8 @@ export const customDestinations: CustomDestination[] = [
     region: "highlands",
     kind: "culture",
     hours: 1.5,
+    lat: -8.4222,
+    lng: 115.3596,
     image: "/images/destinations/penglipuran.webp",
     description:
       "Neat, traffic-free highland village known for matching traditional family entrance gates, flower-lined paths, and an old bamboo forest.",
@@ -252,6 +296,8 @@ export const customDestinations: CustomDestination[] = [
     region: "highlands",
     kind: "adventure",
     hours: 6,
+    lat: -8.2421,
+    lng: 115.3753,
     image: "/images/destinations/batur-sunrise-trek.webp",
     description:
       "Pre-dawn guided hike up the active Mount Batur volcano (1,717 m) to see the sun rise above Mount Agung and Lake Batur.",
@@ -263,6 +309,8 @@ export const customDestinations: CustomDestination[] = [
     region: "highlands",
     kind: "adventure",
     hours: 4,
+    lat: -8.245,
+    lng: 115.367,
     image: "/images/destinations/batur-sunrise-jeep.webp",
     description:
       "No-hiking sunrise option using a local 4WD jeep up Mount Batur viewpoint and across volcanic black lava and black sand fields.",
@@ -274,6 +322,8 @@ export const customDestinations: CustomDestination[] = [
     region: "highlands",
     kind: "nature",
     hours: 2,
+    lat: -8.2489,
+    lng: 115.4009,
     image: "/images/destinations/batur-hot-spring.webp",
     description:
       "Warm natural mineral pools right beside Lake Batur with clear views toward Mount Abang, relaxing after a sunrise trek or jeep ride.",
@@ -287,6 +337,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "temple",
     hours: 2.5,
+    lat: -8.3915,
+    lng: 115.6311,
     image: "/images/destinations/lempuyang.webp",
     description:
       "Mountain temple in Karangasem famous for its split stone Gate of Heaven facing Mount Agung on clear mornings.",
@@ -298,6 +350,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "temple",
     hours: 1.5,
+    lat: -8.4123,
+    lng: 115.5873,
     image: "/images/destinations/tirta-gangga.webp",
     description:
       "Former royal water garden in East Bali with stone stepping blocks across spring pools filled with bright koi fish and statues.",
@@ -309,6 +363,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "temple",
     hours: 1.5,
+    lat: -8.4631,
+    lng: 115.6307,
     image: "/images/destinations/taman-ujung.webp",
     description:
       "Spacious lakeside heritage palace near Karangasem coast mixing Balinese and European arches with panoramic ocean and volcano views.",
@@ -320,6 +376,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "beach",
     hours: 2,
+    lat: -8.5008,
+    lng: 115.6105,
     image: "/images/destinations/virgin-beach.webp",
     description:
       "Peaceful pale sand cove tucked between two green hills near Candidasa with gentle waves, beach chairs, and simple seafood grills.",
@@ -331,6 +389,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "adventure",
     hours: 8,
+    lat: -8.3433,
+    lng: 115.5071,
     image: "/images/destinations/mount-agung-trek.webp",
     description:
       "Challenging overnight climb up Bali's highest volcano with a local mountain guide for panoramic dawn views over Lombok and Java.",
@@ -342,6 +402,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "temple",
     hours: 2,
+    lat: -8.3743,
+    lng: 115.4509,
     image: "/images/destinations/besakih.webp",
     description:
       "Bali's largest and holiest Hindu temple complex, spread across stone terraces along the southern slope of Mount Agung.",
@@ -353,6 +415,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "viewpoint",
     hours: 2,
+    lat: -8.481,
+    lng: 115.444,
     image: "/images/destinations/sidemen-valley.webp",
     description:
       "Quiet rural valley of rice paddies, traditional weaving homes, and river views looking straight up toward Mount Agung.",
@@ -364,6 +428,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "waterfall",
     hours: 1.5,
+    lat: -8.4408,
+    lng: 115.387,
     image: "/images/destinations/tukad-cepung.webp",
     description:
       "Scenic canyon waterfall streaming inside an open rock cavern in Bangli where mid-morning sunlight creates bright beams.",
@@ -375,6 +441,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "temple",
     hours: 1,
+    lat: -8.5515,
+    lng: 115.4688,
     image: "/images/destinations/goa-lawah.webp",
     description:
       "Coastal East Bali sea temple built directly in front of a natural cliff cave home to thousands of fruit bats.",
@@ -386,6 +454,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "beach",
     hours: 2,
+    lat: -8.5085,
+    lng: 115.5669,
     image: "/images/destinations/padangbai-candidasa.webp",
     description:
       "Laid-back eastern coastline with Blue Lagoon coral coves, calm Candidasa lotus lagoon views, and coastal stops.",
@@ -397,6 +467,8 @@ export const customDestinations: CustomDestination[] = [
     region: "east",
     kind: "beach",
     hours: 3,
+    lat: -8.334,
+    lng: 115.6478,
     image: "/images/destinations/amed-beach.webp",
     description:
       "Calm black volcanic sand bays lined with traditional fishing outriggers, coral snorkeling off Jemeluk Bay, and sunset Mount Agung views.",
@@ -410,6 +482,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "waterfall",
     hours: 1.5,
+    lat: -8.3612,
+    lng: 115.1725,
     image: "/images/destinations/leke-leke.webp",
     description:
       "Tall single-ribbon jungle waterfall accessed by a bamboo trail and wooden bridges north of Ubud toward Bedugul.",
@@ -421,6 +495,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "temple",
     hours: 1.5,
+    lat: -8.2752,
+    lng: 115.1668,
     image: "/images/destinations/ulun-danu.webp",
     description:
       "Iconic thatched water temple floating along the edge of Lake Beratan in cool misty Bedugul highlands.",
@@ -432,6 +508,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "nature",
     hours: 2,
+    lat: -8.3688,
+    lng: 115.131,
     image: "/images/destinations/jatiluwih.webp",
     description:
       "Vast UNESCO-listed amphitheater of green rice terraces irrigated by centuries-old Balinese subak water canals.",
@@ -443,6 +521,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "adventure",
     hours: 3.5,
+    lat: -8.152,
+    lng: 115.0256,
     image: "/images/destinations/lovina-dolphins.webp",
     description:
       "Early sunrise boat trip off North Bali's calm black sand coast to watch wild dolphins swim, followed by reef snorkeling.",
@@ -454,6 +534,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "viewpoint",
     hours: 1,
+    lat: -8.2469,
+    lng: 115.1578,
     image: "/images/destinations/handara-gate.webp",
     description:
       "Tall traditional Balinese split stone gateway framed by green mountain trees along the road north from Lake Beratan.",
@@ -465,6 +547,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "waterfall",
     hours: 2,
+    lat: -8.2173,
+    lng: 115.1016,
     image: "/images/destinations/banyumala.webp",
     description:
       "Two side-by-side waterfalls pouring down mossy cliffs into a clear, calm natural swimming pool in North Bali.",
@@ -476,6 +560,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "waterfall",
     hours: 2.5,
+    lat: -8.1707,
+    lng: 115.1859,
     image: "/images/destinations/sekumpul.webp",
     description:
       "Bali's tallest waterfall cluster set deep inside a lush northern gorge with tall cascades side by side.",
@@ -487,6 +573,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "waterfall",
     hours: 1.5,
+    lat: -8.1947,
+    lng: 115.1342,
     image: "/images/destinations/gitgit.webp",
     description:
       "Classic northern Bali rainforest waterfall along a shaded clove-tree walkway near Singaraja with easy viewing platforms.",
@@ -498,6 +586,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "viewpoint",
     hours: 1,
+    lat: -8.2414,
+    lng: 115.118,
     image: "/images/destinations/wanagiri-lakes.webp",
     description:
       "Highland roadside viewpoint above twin caldera lakes Buyan and Tamblingan with panoramic platforms and mountain coffee stalls.",
@@ -509,6 +599,8 @@ export const customDestinations: CustomDestination[] = [
     region: "north",
     kind: "waterfall",
     hours: 2,
+    lat: -8.2683,
+    lng: 115.0706,
     image: "/images/destinations/munduk-waterfalls.webp",
     description:
       "Cool highland forest walks connecting scenic cascades surrounded by wild coffee, nutmeg, and clove plantations.",
@@ -522,6 +614,8 @@ export const customDestinations: CustomDestination[] = [
     region: "west",
     kind: "temple",
     hours: 1.5,
+    lat: -8.5417,
+    lng: 115.1726,
     image: "/images/destinations/taman-ayun.webp",
     description:
       "Graceful seventeenth-century royal Mengwi family temple encircled by wide lotus moats, manicured lawns, and tiered meru towers.",
@@ -533,6 +627,8 @@ export const customDestinations: CustomDestination[] = [
     region: "west",
     kind: "waterfall",
     hours: 1,
+    lat: -8.3772,
+    lng: 115.1365,
     image: "/images/destinations/yeh-hoo.webp",
     description:
       "Quiet little jungle waterfall tucked down bamboo steps right beside the Jatiluwih rice terraces, free of heavy tourist crowds.",
@@ -544,6 +640,8 @@ export const customDestinations: CustomDestination[] = [
     region: "west",
     kind: "temple",
     hours: 2,
+    lat: -8.6212,
+    lng: 115.0868,
     image: "/images/destinations/tanah-lot.webp",
     description:
       "Dramatic offshore sea temple perched on volcanic rock in West Bali, famous for golden ocean sunset silhouettes.",
@@ -557,6 +655,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "adventure",
     hours: 2.5,
+    lat: -8.7582,
+    lng: 115.2225,
     image: "/images/destinations/tanjung-benoa.webp",
     description:
       "Calm southern peninsula bay popular for parasailing, banana boat rides, jet skiing, and glass-bottom boat trips.",
@@ -568,6 +668,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "beach",
     hours: 2,
+    lat: -8.8482,
+    lng: 115.1607,
     image: "/images/destinations/melasti-beach.webp",
     description:
       "White-sand cove under tall carved limestone cliffs in Ungasan with clear turquoise water and easy car access down cliffside roads.",
@@ -579,6 +681,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "culture",
     hours: 2,
+    lat: -8.8104,
+    lng: 115.1676,
     image: "/images/destinations/gwk-cultural-park.webp",
     description:
       "Limestone cultural park in Jimbaran featuring a massive 121-meter brass statue of Vishnu riding Garuda and open amphitheaters.",
@@ -590,6 +694,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "temple",
     hours: 2,
+    lat: -8.8291,
+    lng: 115.0849,
     image: "/images/destinations/uluwatu-temple.webp",
     description:
       "Eleventh-century clifftop sea temple sitting 70 meters above Indian Ocean waves with dramatic coastal walking paths.",
@@ -601,6 +707,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "culture",
     hours: 1.5,
+    lat: -8.8294,
+    lng: 115.0854,
     image: "/images/destinations/kecak-dance.webp",
     description:
       "Open-air cliffside sunset performance at Uluwatu featuring rhythmic vocal chanting, Ramayana storytelling, and fire finale.",
@@ -612,6 +720,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "food",
     hours: 1.5,
+    lat: -8.778,
+    lng: 115.1665,
     image: "/images/destinations/jimbaran-seafood.webp",
     description:
       "Fresh grilled snapper, prawns, and local sides served right on candlelit sand tables along calm Jimbaran Bay after sunset.",
@@ -623,6 +733,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "beach",
     hours: 1.5,
+    lat: -8.8112,
+    lng: 115.1037,
     image: "/images/destinations/padang-padang.webp",
     description:
       "Small sheltered surf and swimming cove reached through a narrow limestone cave stairway along the Uluwatu cliff coast.",
@@ -634,6 +746,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "beach",
     hours: 1.5,
+    lat: -8.8453,
+    lng: 115.1872,
     image: "/images/destinations/pandawa-beach.webp",
     description:
       "Wide southern white-sand shore lined by towering white cliff arches and carved statues, calm for swimming and kayaking.",
@@ -645,6 +759,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "beach",
     hours: 2,
+    lat: -8.8005,
+    lng: 115.2333,
     image: "/images/destinations/nusa-dua-coast.webp",
     description:
       "Clean landscaped palm promenade and gentle reef-protected beaches in southern Bali, ideal for families and relaxed walks.",
@@ -656,6 +772,8 @@ export const customDestinations: CustomDestination[] = [
     region: "south",
     kind: "beach",
     hours: 2,
+    lat: -8.6594,
+    lng: 115.1385,
     image: "/images/destinations/canggu-seminyak.webp",
     description:
       "Long sandy west-coast surf beaches dotted with beach clubs, sunset beanbags, boutique lanes, and casual seaside cafes.",

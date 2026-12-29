@@ -3,6 +3,10 @@ import type {
   Region,
   TripType,
 } from "@/data/types";
+import {
+  MAX_SAME_DAY_LEG_KM,
+  MAX_SAME_DAY_TOTAL_KM,
+} from "./route-distance";
 
 export const ZONE_LABELS: Record<Region, string> = {
   ubud: "Ubud & Central Bali",
@@ -57,13 +61,6 @@ export function evaluateSingleDayCandidate(
   }
 
   const nextRegions = Array.from(new Set([...uniqueCurrent, candidateRegion]));
-  if (nextRegions.length === 2) {
-    const [a, b] = nextRegions;
-    if (ZONE_ADJACENCY[a].includes(b)) {
-      return { isFar: false, recommendedDays: 1, regions: nextRegions };
-    }
-  }
-
   return {
     isFar: true,
     recommendedDays: Math.min(14, Math.max(2, nextRegions.length)),
@@ -77,11 +74,22 @@ export function analyzeRoute(
     duration: DurationPreference;
     tripType: TripType;
     stopCount?: number;
+    routeTotalKm?: number;
+    maxLegKm?: number;
   }
 ): RouteAnalysis {
   const zones = Array.from(new Set(selectedRegions));
   const stopCount = opts.stopCount ?? selectedRegions.length;
   const hasTooManyStops = opts.tripType === "single" && stopCount > 5;
+  const exceedsLegLimit =
+    opts.tripType === "single" &&
+    typeof opts.maxLegKm === "number" &&
+    opts.maxLegKm > MAX_SAME_DAY_LEG_KM;
+  const exceedsTotalLimit =
+    opts.tripType === "single" &&
+    typeof opts.routeTotalKm === "number" &&
+    opts.routeTotalKm > MAX_SAME_DAY_TOTAL_KM;
+  const exceedsDistanceLimit = exceedsLegLimit || exceedsTotalLimit;
 
   if (zones.length === 0) {
     return {
@@ -89,7 +97,7 @@ export function analyzeRoute(
       zones: [],
       title: "Select destinations below",
       message:
-        "Tap any spots on your Bali wishlist to see how smoothly they fit together on the road.",
+        "Tap any spots on your Bali wishlist to check road distance and keep each day inside one comfortable Bali region.",
       suggestFullDay: false,
       hasTooManyStops: false,
       isFarApart: false,
@@ -99,6 +107,23 @@ export function analyzeRoute(
   }
 
   if (zones.length === 1) {
+    if (exceedsDistanceLimit) {
+      const distanceNote = exceedsLegLimit
+        ? `A leg in this day is ~${opts.maxLegKm} km by road (over the ${MAX_SAME_DAY_LEG_KM} km same-day limit).`
+        : `This day adds up to ~${opts.routeTotalKm} km by road (over the ${MAX_SAME_DAY_TOTAL_KM} km same-day limit).`;
+      return {
+        level: "spread",
+        zones,
+        title: "Too far for a 1-day tour",
+        message: `${distanceNote} Split these stops into 2 days so driving stays relaxed.`,
+        suggestFullDay: false,
+        hasTooManyStops,
+        isFarApart: true,
+        isBlockedSingleDay: true,
+        recommendedDays: 2,
+      };
+    }
+
     return {
       level: hasTooManyStops ? "spread" : "single-zone",
       zones,
@@ -107,39 +132,13 @@ export function analyzeRoute(
         : "Great single-day flow",
       message: hasTooManyStops
         ? `You picked ${stopCount} stops in ${ZONE_LABELS[zones[0]]}. Most relaxed days fit up to 5 stops cleanly, or split into 2 days for a slower pace.`
-        : `All selected spots are in ${ZONE_LABELS[zones[0]]}, keeping driving time short and relaxed.`,
+        : `All selected spots stay in ${ZONE_LABELS[zones[0]]}, keeping driving short and relaxed.`,
       suggestFullDay: false,
       hasTooManyStops,
       isFarApart: false,
       isBlockedSingleDay: false,
       recommendedDays: 1,
     };
-  }
-
-  if (zones.length === 2) {
-    const [a, b] = zones;
-    const isAdjacent = ZONE_ADJACENCY[a].includes(b);
-    if (isAdjacent) {
-      const suggestFullDay =
-        opts.tripType === "single" && opts.duration === "half";
-      return {
-        level: hasTooManyStops ? "spread" : "adjacent",
-        zones,
-        title: hasTooManyStops
-          ? "More than 5 stops in one day"
-          : "Doable in one Full Day",
-        message: hasTooManyStops
-          ? `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} sit next to each other, though ${stopCount} stops is a busy day. Wayan can help prioritize or split them.`
-          : suggestFullDay
-            ? `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} sit next to each other. Switching to Full-Day (~10h) gives you enough breathing room.`
-            : `${ZONE_LABELS[a]} and ${ZONE_LABELS[b]} pair well on a Full-Day loop with Wayan.`,
-        suggestFullDay,
-        hasTooManyStops,
-        isFarApart: false,
-        isBlockedSingleDay: false,
-        recommendedDays: 1,
-      };
-    }
   }
 
   const recommendedDays = Math.min(14, Math.max(2, zones.length));
@@ -149,12 +148,12 @@ export function analyzeRoute(
     level: "spread",
     zones,
     title: isBlockedSingleDay
-      ? "Too far apart for a 1-day tour"
+      ? "Separate days required for different regions"
       : "Multi-day route across Bali regions",
     message:
       opts.tripType === "multi"
-        ? "These spots span distinct Bali regions. Group nearby areas into separate days so you spend less time in traffic."
-        : "Combining far-apart Bali regions in one day (like Ubud with East or North Bali) means hours in heavy traffic, rushed stops, and a higher quote for distance and petrol. Switch to Multi-Day to continue.",
+        ? "Each Bali region is grouped onto its own day to avoid long cross-island drives and keep every stop relaxed."
+        : "Each Bali region needs its own day even on a Full-Day tour (max 45 km between stops, max 75 km total per day). Switch to Multi-Day to keep both regions.",
     suggestFullDay: false,
     hasTooManyStops,
     isFarApart: true,

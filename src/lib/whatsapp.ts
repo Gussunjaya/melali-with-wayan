@@ -104,6 +104,7 @@ export function buildTourDossierMessage(
 export interface CustomTourDayInput {
   day: number;
   destinations: string[];
+  approxKm?: number;
 }
 
 export interface CustomTourMessageInput {
@@ -116,6 +117,7 @@ export interface CustomTourMessageInput {
   pickupLocation: string;
   destinations: string[];
   dayGroups?: CustomTourDayInput[];
+  approxRouteKm?: number;
   notes?: string;
 }
 
@@ -144,7 +146,11 @@ export function buildCustomTourMessage(input: CustomTourMessageInput): string {
   if (hasGroupedStops && input.dayGroups) {
     lines.push("Itinerary Plan:");
     for (const group of input.dayGroups) {
-      lines.push(`Day ${group.day}:`);
+      const kmNote =
+        typeof group.approxKm === "number" && group.approxKm > 0
+          ? ` (~${group.approxKm} km approx.)`
+          : "";
+      lines.push(`Day ${group.day}${kmNote}:`);
       if (group.destinations.length > 0) {
         for (const dest of group.destinations) {
           lines.push(`• ${dest}`);
@@ -154,7 +160,11 @@ export function buildCustomTourMessage(input: CustomTourMessageInput): string {
       }
     }
   } else {
-    lines.push("Wishlist Destinations:");
+    const totalNote =
+      typeof input.approxRouteKm === "number" && input.approxRouteKm > 0
+        ? ` (~${input.approxRouteKm} km approx.)`
+        : "";
+    lines.push(`Wishlist Destinations${totalNote}:`);
     if (input.destinations.length > 0) {
       for (const d of input.destinations) {
         lines.push(`• ${d}`);

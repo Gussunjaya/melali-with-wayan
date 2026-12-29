@@ -58,7 +58,7 @@ To update content without touching UI code, edit the files in `src/data/` and `p
 
 ### `PLACEHOLDER` Checklist Before Paid Ads Launch
 Search the repo for `PLACEHOLDER` and replace every marked item:
-1. `src/data/site-config.ts`: Confirm `whatsappNumber: "6283142749328"` (or update to Wayan's final production number if changed before launch).
+1. `src/data/site-config.ts`: Confirm `whatsappNumber: "6282138762791"` (or update to Wayan's final production number if changed before launch).
 2. `public/images/about/wayan-placeholder.jpg`: Replace with a real, smiling portrait of Wayan.
 3. `public/images/about/apv-placeholder.jpg`: Replace with a real photo of Wayan's Suzuki APV.
 4. `public/images/gallery/guest-1.jpg` .. `guest-6.jpg` & `src/data/testimonials-gallery.ts`: Replace with real guest photos and authentic reviews.

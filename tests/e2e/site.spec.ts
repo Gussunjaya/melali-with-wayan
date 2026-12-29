@@ -340,7 +340,7 @@ test.describe("Tours grid, AutoSlider, and Package Detail View", () => {
     const waHref = await modal
       .getByRole("link", { name: "Ask Wayan for a quote" })
       .getAttribute("href");
-    expect(waHref).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/6282138762791\?text=.+/);
     expect(decodeURIComponent(waHref!)).toContain(
       "Best of Ubud with Jungle Swing"
     );
@@ -406,20 +406,26 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
       .click();
     await expect(destModal).toBeHidden();
 
-    // Picking far-apart stop (Lempuyang in East while Ubud is selected for 1 day) opens FarRouteAlertModal
+    // Far-apart stop (Lempuyang in East while Ubud is selected for 1 day Full-Day) is blocked on checkbox
     await page.locator("#custom-destination-search").fill("Lempuyang");
+    const lempuyangCard = page.locator('[data-dest-card="dest-lempuyang"]');
+    await expect(lempuyangCard).toContainText(/~\d+ km/);
+    await expect(lempuyangCard).toContainText(/Too far for 1 day/i);
+    await expect(lempuyangCard.getByRole("checkbox")).toBeDisabled();
+
+    // Opening details modal lets the guest auto-split into 2 days and add Lempuyang on Day 2
     await page
-      .getByRole("checkbox", {
-        name: /Select Lempuyang Temple \(Gate of Heaven\)/i,
+      .getByRole("button", {
+        name: /View details for Lempuyang Temple \(Gate of Heaven\)/i,
       })
       .click();
-    const farModal = page.locator("[data-far-route-modal]");
-    await expect(farModal).toBeVisible();
-    await expect(farModal).toContainText("Too far apart for a 1-day trip");
-    await farModal
+    const farDetailModal = page.locator("[data-destination-modal]");
+    await expect(farDetailModal).toBeVisible();
+    await expect(farDetailModal).toContainText("45 km same-day limit");
+    await farDetailModal
       .getByRole("button", { name: /Auto-Split into 2 Days/i })
       .click();
-    await expect(farModal).toBeHidden();
+    await expect(farDetailModal).toBeHidden();
     await expect(page.locator("[data-auto-config-notice]")).toContainText(
       "2-day trip"
     );
@@ -450,10 +456,10 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
       () => (window as unknown as { __waOpened: string[] }).__waOpened
     );
     expect(openedUrls.length).toBe(1);
-    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
+    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6282138762791\?text=/);
   });
 
-  test("airport transfer coverage includes all Bali areas & harbor transfers and submits to 6283142749328", async ({
+  test("airport transfer coverage includes all Bali areas & harbor transfers and submits to 6282138762791", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
@@ -512,13 +518,13 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
       () => (window as unknown as { __waOpened: string[] }).__waOpened
     );
     expect(openedUrls.length).toBe(1);
-    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=/);
+    expect(openedUrls[0]).toMatch(/^https:\/\/wa\.me\/6282138762791\?text=/);
     const decoded = decodeURIComponent(openedUrls[0]);
     expect(decoded).toContain("Pickup From: Sanur Fast Boat Harbor");
     expect(decoded).toContain("Drop-off To: Ubud Villa");
   });
 
-  test("all direct WhatsApp links site-wide use 6283142749328", async ({
+  test("all direct WhatsApp links site-wide use 6282138762791", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
@@ -528,7 +534,7 @@ test.describe("Expanded Custom Tour, Airport Coverage, Contact & Direct WA", () 
     expect(count).toBeGreaterThanOrEqual(6);
     for (let i = 0; i < count; i++) {
       const href = await links.nth(i).getAttribute("href");
-      expect(href).toMatch(/^https:\/\/wa\.me\/6283142749328\?text=.+/);
+      expect(href).toMatch(/^https:\/\/wa\.me\/6282138762791\?text=.+/);
     }
   });
 

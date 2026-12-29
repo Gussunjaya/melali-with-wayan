@@ -12,6 +12,8 @@ import { ZONE_LABELS } from "@/lib/route-zones";
 export interface DestinationDetailModalProps {
   destination: CustomDestination | null;
   selected: boolean;
+  distanceKm?: number | null;
+  distanceBlockReason?: string | null;
   farDaysRecommended?: number | null;
   onAutoSplitAndAdd?: (recommendedDays: number, destId: string) => void;
   onToggle: (id: string) => void;
@@ -21,6 +23,8 @@ export interface DestinationDetailModalProps {
 export function DestinationDetailModal({
   destination,
   selected,
+  distanceKm,
+  distanceBlockReason,
   farDaysRecommended,
   onAutoSplitAndAdd,
   onToggle,
@@ -112,8 +116,11 @@ export function DestinationDetailModal({
                   aria-hidden="true"
                 />
                 <span>
-                  Typical visit: ~{destination.hours} hrs at stop. Driving time
-                  depends on Bali traffic.
+                  Typical visit: ~{destination.hours} hrs at stop
+                  {typeof distanceKm === "number" && distanceKm > 0 && !selected
+                    ? ` / Approx. ~${distanceKm} km by road from your current route`
+                    : ""}
+                  . Driving time depends on Bali traffic.
                 </span>
               </div>
 
@@ -131,10 +138,12 @@ export function DestinationDetailModal({
                     aria-hidden="true"
                   />
                   <span>
-                    This stop is in a far-apart region from your current 1-day
-                    stops. Adding it will switch your plan to{" "}
-                    <strong>{farDaysRecommended} days</strong> to avoid heavy
-                    driving and higher distance/fuel cost.
+                    {distanceBlockReason
+                      ? `${distanceBlockReason}. `
+                      : "This stop is in a different Bali region from your current 1-day stops. "}
+                    Adding it will switch your plan to{" "}
+                    <strong>{farDaysRecommended} days</strong> and place it on a
+                    separate day to keep driving comfortable.
                   </span>
                 </div>
               ) : null}

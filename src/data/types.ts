@@ -53,7 +53,7 @@ export interface SiteConfig {
   tagline: string;
   /**
    * Active WhatsApp number in E.164 digits-only format with country code
-   * (e.g. "6283142749328", no "+" or spaces).
+   * (e.g. "6282138762791", no "+" or spaces).
    */
   whatsappNumber: string;
   baseLocation: string;
@@ -135,6 +135,8 @@ export interface CustomDestination {
   region: Region;
   kind: DestinationKind;
   hours: number;
+  lat: number;
+  lng: number;
   image: string;
   description: string;
   source: "catalog" | "added";

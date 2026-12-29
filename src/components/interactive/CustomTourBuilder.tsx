@@ -27,6 +27,12 @@ import {
 import { evaluateDayTourCapacity } from "@/lib/fleet-capacity";
 import { focusFirstFieldError } from "@/lib/focus-error";
 import {
+  calculateRouteLegs,
+  evaluateCandidateDistance,
+  findDayForCandidate,
+  MAX_SAME_DAY_LEG_KM,
+} from "@/lib/route-distance";
+import {
   analyzeRoute,
   evaluateSingleDayCandidate,
   REGION_SHORT_LABELS,
@@ -163,9 +169,26 @@ export function CustomTourBuilder() {
     if (validDests.length === 0) return;
 
     const frame = window.requestAnimationFrame(() => {
+      const uniqueRegions = Array.from(new Set(validDests.map((d) => d.region)));
+      const legs = calculateRouteLegs(validDests);
+      const needsMulti =
+        uniqueRegions.length > 1 ||
+        legs.maxLegKm > MAX_SAME_DAY_LEG_KM ||
+        legs.totalKm > 75;
       setSelectedIds(validDests.map((d) => d.id));
-      setDuration(matched.durationLabel.toLowerCase().includes("half") ? "half" : "full");
-      setOpenZones(Array.from(new Set(validDests.map((d) => d.region))));
+      if (needsMulti) {
+        const nextDays = Math.min(14, Math.max(2, uniqueRegions.length));
+        setTripType("multi");
+        setDays(nextDays);
+        setDayById(autoGroupStopsByRegion(validDests, nextDays));
+      } else {
+        setTripType("single");
+        setDayById({});
+      }
+      setDuration(
+        matched.durationLabel.toLowerCase().includes("half") ? "half" : "full"
+      );
+      setOpenZones(uniqueRegions);
       setStarterSlug(matched.slug);
       setLoadedFromTourTitle(matched.title);
     });
@@ -241,25 +264,52 @@ export function CustomTourBuilder() {
     return counts;
   }, [selectedDestinations]);
 
+  const groupedStops = useMemo(
+    () =>
+      groupStopsByDay(
+        selectedDestinations,
+        normalizedDayById,
+        tripType === "multi" ? Math.max(2, days) : 1
+      ),
+    [selectedDestinations, normalizedDayById, tripType, days]
+  );
+
+  const singleDayLegs = useMemo(
+    () => calculateRouteLegs(selectedDestinations),
+    [selectedDestinations]
+  );
+
+  const totalRouteKm = useMemo(
+    () =>
+      groupedStops.reduce(
+        (sum, g) => sum + calculateRouteLegs(g.stops).totalKm,
+        0
+      ),
+    [groupedStops]
+  );
+
   const dayGroupsInput = useMemo(() => {
     if (tripType !== "multi") return undefined;
-    return groupStopsByDay(
-      selectedDestinations,
-      normalizedDayById,
-      Math.max(2, days)
-    ).map((g) => ({
+    return groupedStops.map((g) => ({
       day: g.day,
       destinations: g.stops.map((s) => s.name),
+      approxKm: calculateRouteLegs(g.stops).totalKm,
     }));
-  }, [tripType, selectedDestinations, normalizedDayById, days]);
+  }, [tripType, groupedStops]);
 
   const routeAnalysis = useMemo(
     () =>
       analyzeRoute(
         selectedDestinations.map((d) => d.region),
-        { duration, tripType, stopCount: selectedDestinations.length }
+        {
+          duration,
+          tripType,
+          stopCount: selectedDestinations.length,
+          routeTotalKm: singleDayLegs.totalKm,
+          maxLegKm: singleDayLegs.maxLegKm,
+        }
       ),
-    [selectedDestinations, duration, tripType]
+    [selectedDestinations, duration, tripType, singleDayLegs]
   );
 
   const capacityAdvice = useMemo(() => evaluateDayTourCapacity(pax), [pax]);
@@ -276,6 +326,7 @@ export function CustomTourBuilder() {
         pickupLocation,
         destinations: selectedDestinations.map((d) => d.name),
         dayGroups: dayGroupsInput,
+        approxRouteKm: tripType === "single" ? singleDayLegs.totalKm : undefined,
         notes,
       }),
     [
@@ -288,6 +339,7 @@ export function CustomTourBuilder() {
       pickupLocation,
       selectedDestinations,
       dayGroupsInput,
+      singleDayLegs.totalKm,
       notes,
     ]
   );
@@ -338,13 +390,32 @@ export function CustomTourBuilder() {
     if (!dest) return;
 
     if (tripType === "single" && selectedDestinations.length > 0) {
-      const candidate = evaluateSingleDayCandidate(
-        selectedDestinations.map((d) => d.region),
-        dest.region
-      );
-      if (candidate.isFar) {
+      const distEval = evaluateCandidateDistance(selectedDestinations, dest);
+      if (distEval.exceedsDistanceLimit) {
         setPreviewDestination(null);
         setPendingFarDestination(dest);
+        return;
+      }
+
+      if (distEval.isDifferentRegion) {
+        const nextIds = [...selectedIds, id];
+        const nextDests = [...selectedDestinations, dest];
+        const prevStop = selectedDestinations[selectedDestinations.length - 1];
+        const finalDays = 2;
+        setTripType("multi");
+        setDays(finalDays);
+        setSelectedIds(nextIds);
+        setDayById(autoGroupStopsByRegion(nextDests, finalDays));
+        setAutoConfigNotice(
+          `Switched to a 2-day trip automatically: ${dest.name} is in ${ZONE_LABELS[dest.region]} (~${distEval.distanceFromLastKm} km from ${prevStop.name}), so each Bali region stays on its own day.`
+        );
+        if (attempted1) {
+          validateStep1({
+            tripType: "multi",
+            days: finalDays,
+            selectedIds: nextIds,
+          });
+        }
         return;
       }
     }
@@ -353,18 +424,31 @@ export function CustomTourBuilder() {
     setSelectedIds(nextIds);
 
     if (tripType === "multi") {
-      const destMap = new Map(customDestinations.map((d) => [d.id, d]));
-      const nextDests = nextIds
-        .map((item) => destMap.get(item))
-        .filter((d): d is CustomDestination => Boolean(d));
-      const uniqueZones = Array.from(new Set(nextDests.map((d) => d.region)));
-      if (uniqueZones.length > days) {
-        const bumpedDays = Math.min(14, uniqueZones.length);
-        setDays(bumpedDays);
-        setDayById(autoGroupStopsByRegion(nextDests, bumpedDays));
+      const dayLists = groupedStops.map((g) => g.stops);
+      const { targetDay, needsNewDay } = findDayForCandidate(dayLists, dest);
+      if (needsNewDay && targetDay > 14) {
         setAutoConfigNotice(
-          `Adjusted to ${bumpedDays} consecutive days to fit ${uniqueZones.length} Bali regions cleanly.`
+          "Maximum 14 days reached. Remove a stop before adding another Bali region."
         );
+        return;
+      }
+      const nextDays = needsNewDay ? Math.min(14, Math.max(days, targetDay)) : days;
+      if (needsNewDay) {
+        setDays(nextDays);
+      }
+      setDayById((prev) => ({
+        ...prev,
+        [id]: Math.min(14, targetDay),
+      }));
+      if (needsNewDay || targetDay > 1) {
+        const isNewRegion = !selectedDestinations.some(
+          (s) => s.region === dest.region
+        );
+        if (isNewRegion) {
+          setAutoConfigNotice(
+            `Placed ${dest.name} (${ZONE_LABELS[dest.region]}) on Day ${targetDay} so each Bali region stays on its own day.`
+          );
+        }
       }
     }
 
@@ -430,15 +514,28 @@ export function CustomTourBuilder() {
     if (validDests.length === 0) return;
 
     const nextIds = validDests.map((d) => d.id);
+    const uniqueRegions = Array.from(new Set(validDests.map((d) => d.region)));
+    const legs = calculateRouteLegs(validDests);
+    const needsMulti =
+      uniqueRegions.length > 1 ||
+      legs.maxLegKm > MAX_SAME_DAY_LEG_KM ||
+      legs.totalKm > 75;
     setSelectedIds(nextIds);
-    setDayById((prev) => {
-      const updated = { ...prev };
-      for (const id of nextIds) updated[id] = 1;
-      return updated;
-    });
+    if (needsMulti) {
+      const nextDays = Math.min(14, Math.max(2, uniqueRegions.length));
+      setTripType("multi");
+      setDays(nextDays);
+      setDayById(autoGroupStopsByRegion(validDests, nextDays));
+      setAutoConfigNotice(
+        `Loaded ${pkg.title} as a ${nextDays}-day plan because it crosses multiple Bali regions or exceeds the 45 km same-day limit.`
+      );
+    } else {
+      setTripType("single");
+      setDayById({});
+    }
     setRegionFilter("all");
     setCategoryFilter("All");
-    setOpenZones(Array.from(new Set(validDests.map((d) => d.region))));
+    setOpenZones(uniqueRegions);
     setLoadedFromTourTitle(pkg.title);
     if (attempted1) {
       validateStep1({ selectedIds: nextIds });
@@ -594,6 +691,19 @@ export function CustomTourBuilder() {
                     <button
                       type="button"
                       onClick={() => {
+                        const uniqueRegions = Array.from(
+                          new Set(selectedDestinations.map((d) => d.region))
+                        );
+                        if (
+                          uniqueRegions.length > 1 ||
+                          singleDayLegs.maxLegKm > MAX_SAME_DAY_LEG_KM ||
+                          singleDayLegs.totalKm > 75
+                        ) {
+                          setAutoConfigNotice(
+                            "Keeping Multi-Day mode: your current stops span different Bali regions or exceed the 45 km / 75 km daily distance limit. Remove extra regions first to switch to a 1-day tour."
+                          );
+                          return;
+                        }
                         setTripType("single");
                         if (attempted1) validateStep1({ tripType: "single" });
                       }}
@@ -770,6 +880,7 @@ export function CustomTourBuilder() {
                 <RouteZoneIndicator
                   analysis={routeAnalysis}
                   zoneCounts={zoneCounts}
+                  totalRouteKm={totalRouteKm}
                   onZoneSelect={handleZoneSelect}
                   onSwitchToFullDay={() => setDuration("full")}
                   onAutoSplitMultiDay={(recDays) =>
@@ -1032,16 +1143,22 @@ export function CustomTourBuilder() {
                             <div className="grid gap-2.5 sm:grid-cols-2">
                             {items.map((dest) => {
                               const selected = selectedIds.includes(dest.id);
-                              const farCheck =
-                                !selected &&
-                                tripType === "single" &&
-                                selectedDestinations.length > 0
-                                  ? evaluateSingleDayCandidate(
-                                      selectedDestinations.map((d) => d.region),
-                                      dest.region
+                              const distEval =
+                                !selected && selectedDestinations.length > 0
+                                  ? evaluateCandidateDistance(
+                                      selectedDestinations,
+                                      dest
                                     )
                                   : null;
-                              const isFarFor1Day = Boolean(farCheck?.isFar);
+                              const isBlockedDistance = Boolean(
+                                tripType === "single" &&
+                                  distEval?.exceedsDistanceLimit
+                              );
+                              const isDiffRegionSingle = Boolean(
+                                tripType === "single" &&
+                                  !isBlockedDistance &&
+                                  distEval?.isDifferentRegion
+                              );
                               return (
                                 <div
                                   key={dest.id}
@@ -1049,9 +1166,11 @@ export function CustomTourBuilder() {
                                   className={`flex min-w-0 overflow-hidden items-stretch rounded-md border transition-colors ${
                                     selected
                                       ? "border-segara bg-segara/8 shadow-xs"
-                                      : isFarFor1Day
-                                        ? "border-terracotta/40 bg-terracotta/5 hover:bg-terracotta/10"
-                                        : "border-border bg-surface hover:bg-paper-deep/55"
+                                      : isBlockedDistance
+                                        ? "border-terracotta/45 bg-terracotta/5 opacity-90"
+                                        : isDiffRegionSingle
+                                          ? "border-olive/50 bg-[#EFF2E8]/60 hover:bg-[#EFF2E8]"
+                                          : "border-border bg-surface hover:bg-paper-deep/55"
                                   }`}
                                 >
                                   <button
@@ -1075,17 +1194,35 @@ export function CustomTourBuilder() {
                                       <span className="block text-sm font-semibold text-ink leading-snug">
                                         {dest.name}
                                       </span>
-                                      <span className="block text-[11px] text-ink-muted capitalize">
+                                      <span className="block text-[11px] text-ink-muted capitalize tabular-nums">
                                         {dest.kind} / ~{dest.hours} hrs
-                                        {isFarFor1Day ? (
-                                          <span className="ml-1.5 font-semibold normal-case text-terracotta">
-                                            · Far for 1 day (2+ days)
+                                        {distEval && distEval.distanceFromLastKm > 0 ? (
+                                          <span
+                                            className={`ml-1.5 font-semibold normal-case ${
+                                              isBlockedDistance
+                                                ? "text-terracotta"
+                                                : isDiffRegionSingle
+                                                  ? "text-olive"
+                                                  : "text-forest"
+                                            }`}
+                                          >
+                                            · ~{distEval.distanceFromLastKm} km
                                           </span>
                                         ) : null}
                                       </span>
-                                      <span className="block truncate text-xs text-ink-muted/90">
-                                        {dest.description}
-                                      </span>
+                                      {isBlockedDistance ? (
+                                        <span className="block text-[11px] font-semibold text-terracotta leading-snug">
+                                          Too far for 1 day (max {MAX_SAME_DAY_LEG_KM} km)
+                                        </span>
+                                      ) : isDiffRegionSingle ? (
+                                        <span className="block text-[11px] font-semibold text-olive leading-snug">
+                                          Different region: auto-moves to Day 2
+                                        </span>
+                                      ) : (
+                                        <span className="block truncate text-xs text-ink-muted/90">
+                                          {dest.description}
+                                        </span>
+                                      )}
                                     </span>
                                   </button>
 
@@ -1093,9 +1230,24 @@ export function CustomTourBuilder() {
                                     type="button"
                                     role="checkbox"
                                     aria-checked={selected}
-                                    aria-label={`Select ${dest.name}`}
+                                    aria-disabled={isBlockedDistance || undefined}
+                                    disabled={isBlockedDistance}
+                                    aria-label={
+                                      isBlockedDistance
+                                        ? `${dest.name} unavailable on 1-day tour (over ${MAX_SAME_DAY_LEG_KM} km away)`
+                                        : `Select ${dest.name}`
+                                    }
+                                    title={
+                                      isBlockedDistance
+                                        ? distEval?.blockReason ?? "Too far for 1 day"
+                                        : undefined
+                                    }
                                     onClick={() => toggleDestination(dest.id)}
-                                    className="flex min-w-[48px] shrink-0 items-center justify-center border-l border-border/70 px-2.5 cursor-pointer hover:bg-linen/70 transition-colors"
+                                    className={`flex min-w-[48px] shrink-0 items-center justify-center border-l border-border/70 px-2.5 transition-colors ${
+                                      isBlockedDistance
+                                        ? "cursor-not-allowed bg-terracotta/10 opacity-60"
+                                        : "cursor-pointer hover:bg-linen/70"
+                                    }`}
                                   >
                                     <m.span
                                       animate={{
@@ -1110,7 +1262,9 @@ export function CustomTourBuilder() {
                                       className={`inline-flex h-5 w-5 items-center justify-center rounded-sm border transition-colors ${
                                         selected
                                           ? "border-segara bg-segara text-white"
-                                          : "border-border bg-paper text-transparent"
+                                          : isBlockedDistance
+                                            ? "border-terracotta/50 bg-ivory text-transparent"
+                                            : "border-border bg-paper text-transparent"
                                       }`}
                                     >
                                       <Check
@@ -1231,8 +1385,9 @@ export function CustomTourBuilder() {
             <div className="min-w-0">
               <p className="text-xs font-semibold text-ink tabular-nums">
                 {selectedIds.length}{" "}
-                {selectedIds.length === 1 ? "stop" : "stops"} selected (~
-                {Number(totalSelectedHours.toFixed(1))} hrs)
+                {selectedIds.length === 1 ? "stop" : "stops"} (~
+                {Number(totalSelectedHours.toFixed(1))} hrs
+                {totalRouteKm > 0 ? ` / ~${totalRouteKm} km` : ""})
               </p>
               <p className="truncate text-[11px] text-ink-muted">
                 {routeAnalysis.title}
@@ -1269,6 +1424,23 @@ export function CustomTourBuilder() {
             ? selectedIds.includes(previewDestination.id)
             : false
         }
+        distanceKm={
+          previewDestination &&
+          selectedDestinations.length > 0 &&
+          !selectedIds.includes(previewDestination.id)
+            ? evaluateCandidateDistance(selectedDestinations, previewDestination)
+                .distanceFromLastKm
+            : null
+        }
+        distanceBlockReason={
+          previewDestination &&
+          tripType === "single" &&
+          selectedDestinations.length > 0 &&
+          !selectedIds.includes(previewDestination.id)
+            ? evaluateCandidateDistance(selectedDestinations, previewDestination)
+                .blockReason
+            : null
+        }
         farDaysRecommended={
           previewDestination &&
           tripType === "single" &&
@@ -1277,11 +1449,16 @@ export function CustomTourBuilder() {
             ? evaluateSingleDayCandidate(
                 selectedDestinations.map((d) => d.region),
                 previewDestination.region
-              ).isFar
-              ? evaluateSingleDayCandidate(
-                  selectedDestinations.map((d) => d.region),
-                  previewDestination.region
-                ).recommendedDays
+              ).isFar ||
+              evaluateCandidateDistance(selectedDestinations, previewDestination)
+                .exceedsDistanceLimit
+              ? Math.max(
+                  2,
+                  evaluateSingleDayCandidate(
+                    selectedDestinations.map((d) => d.region),
+                    previewDestination.region
+                  ).recommendedDays
+                )
               : null
             : null
         }

@@ -10,6 +10,7 @@ import { BaliRegionMap } from "./custom-tour/BaliRegionMap";
 export interface RouteZoneIndicatorProps {
   analysis: RouteAnalysis;
   zoneCounts?: Partial<Record<RouteZone, number>>;
+  totalRouteKm?: number;
   onZoneSelect?: (zone: RouteZone) => void;
   onSwitchToFullDay?: () => void;
   onAutoSplitMultiDay?: (recommendedDays: number) => void;
@@ -41,6 +42,7 @@ const STYLE_BY_LEVEL = {
 export function RouteZoneIndicator({
   analysis,
   zoneCounts,
+  totalRouteKm,
   onZoneSelect,
   onSwitchToFullDay,
   onAutoSplitMultiDay,
@@ -86,6 +88,11 @@ export function RouteZoneIndicator({
                 {analysis.zones.length > 0 ? (
                   <span className="text-xs font-medium text-ink-muted">
                     ({analysis.zones.map((z) => ZONE_LABELS[z]).join(" + ")})
+                  </span>
+                ) : null}
+                {typeof totalRouteKm === "number" && totalRouteKm > 0 ? (
+                  <span className="rounded-sm border border-border bg-surface px-2 py-0.5 text-[11px] font-semibold text-charcoal tabular-nums">
+                    ~{totalRouteKm} km by road (approx.)
                   </span>
                 ) : null}
               </div>

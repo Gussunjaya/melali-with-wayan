@@ -157,9 +157,9 @@ describe("whatsapp message builders", () => {
   });
 
   it("sanitizes formatted WhatsApp numbers to E.164 digits and builds active wa.me URLs", () => {
-    expect(siteConfig.whatsappNumber).toBe("6283142749328");
-    expect(sanitizeWhatsAppNumber("+62 831-4274-9328")).toBe("6283142749328");
-    expect(sanitizeWhatsAppNumber("  (62) 831 4274 9328 ")).toBe("6283142749328");
+    expect(siteConfig.whatsappNumber).toBe("6282138762791");
+    expect(sanitizeWhatsAppNumber("+62 821-3876-2791")).toBe("6282138762791");
+    expect(sanitizeWhatsAppNumber("  (62) 821 3876 2791 ")).toBe("6282138762791");
   });
 
   it("round-trips special characters, emoji, newlines, and active number across all 4 inquiry types", () => {
@@ -247,7 +247,7 @@ describe("whatsapp message builders", () => {
       contactMsg,
     ]) {
       const url = buildWhatsAppUrl(siteConfig.whatsappNumber, rawMsg);
-      expect(url.startsWith("https://wa.me/6283142749328?text=")).toBe(true);
+      expect(url.startsWith("https://wa.me/6282138762791?text=")).toBe(true);
       const parsed = new URL(url);
       expect(parsed.searchParams.get("text")).toBe(rawMsg);
       expect(decodeURIComponent(url.split("?text=")[1])).toBe(rawMsg);
